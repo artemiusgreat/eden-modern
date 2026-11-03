@@ -503,3 +503,26 @@
 .muted { color: var(--muted); }
 .infoText { color: var(--muted); font-size: 14px; line-height: 1.4rem; }
 .errorText { color: #e8a0a0; }
+
+html:not([data-theme='dark']) .input.input[aria-invalid="true"] {
+  border-color: #c1493e;
+}
+html:not([data-theme='dark']) .fieldError,
+html:not([data-theme='dark']) .errorText,
+html:not([data-theme='dark']) .notice_error {
+  color: #c1493e;
+}
+html:not([data-theme='dark']) .notice_error {
+  border-color: rgba(193, 73, 62, 0.42);
+  background: rgba(193, 73, 62, 0.12);
+}
+html:not([data-theme='dark']) .orderWrap {
+  border-color: rgba(31, 44, 68, 0.16);
+  background: #ffffff;
+}
+html:not([data-theme='dark']) .orderDetail {
+  border-top-color: rgba(31, 44, 68, 0.14);
+}
+html:not([data-theme='dark']) .lineItem {
+  border-bottom-color: rgba(31, 44, 68, 0.14);
+}

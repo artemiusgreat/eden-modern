@@ -27,3 +27,16 @@
   opacity: 0.35;
   cursor: not-allowed;
 }
+
+html:not([data-theme='dark']) .cartBtn.cartBtn {
+  background: linear-gradient(135deg, #d9b46c, #b08a2e);
+  border-color: #a27e29;
+  color: #ffffff;
+  box-shadow: none;
+  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+}
+html:not([data-theme='dark']) .cartBtn.cartBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #cda457, #9f7722);
+  border-color: #8f6e22;
+  color: #ffffff;
+}

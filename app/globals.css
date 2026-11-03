@@ -55,7 +55,7 @@ html body {
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   font-weight: 300;
-  color-scheme: dark;
+  color-scheme: light;
   /* App-wide default text rhythm. Headings keep their own (see above);
      header/footer set 1.2rem on their scopes. */
   line-height: 1.4rem;
@@ -67,12 +67,40 @@ html body {
   --font-card-title: var(--font-prata);
 }
 
+html[data-theme='dark'] body {
+  color-scheme: dark;
+}
+
 /* Lifts all page content above the fixed SiteBackdrop (z-index 0).
    One wrapper = one stacking context; sticky nav, fixed drawers and
    modals keep working exactly as before inside it. */
 .site-content {
   position: relative;
   z-index: 1;
+}
+
+/* Light mode only: content area tokens and contrast.
+   Dark mode remains the existing base theme variables. */
+html:not([data-theme='dark']) body {
+  background: #fbfdff;
+  color: #202a3d;
+}
+html:not([data-theme='dark']) main {
+  --bg: #fbfdff;
+  --bg-soft: #f4f8fd;
+  --surface: #ffffff;
+  --surface-2: #f6f9fd;
+  --ink: #202a3d;
+  --muted: #4f617f;
+  --faint: #6a7892;
+  --line: rgba(31, 44, 68, 0.14);
+  --line-strong: rgba(31, 44, 68, 0.24);
+  --gold: #b08a2e;
+  --gold-deep: #8f6e22;
+  --gold-soft: #d2b06d;
+  --paper: #ffffff;
+  --paper-ink: #17140f;
+  --danger: #c1493e;
 }
 
 .font-serif,
@@ -213,6 +241,54 @@ em {
   font-weight: 300;
 }
 
+/* Light mode only: content-area button unification.
+   Header/footer button styles are intentionally excluded by scoping to main. */
+html:not([data-theme='dark']) main .btn-noir.btn-noir,
+html:not([data-theme='dark']) main .btn-noir-dark.btn-noir-dark,
+html:not([data-theme='dark']) main .btn-outline-noir.btn-outline-noir,
+html:not([data-theme='dark']) main .btn-gold.btn-gold,
+html:not([data-theme='dark']) main .btn-outline-site.btn-outline-site,
+html:not([data-theme='dark']) main .btn-primary.btn-primary,
+html:not([data-theme='dark']) main .btn.btn-outline-light,
+html:not([data-theme='dark']) main .newsletter-shell button,
+html:not([data-theme='dark']) main .prose-wp button,
+html:not([data-theme='dark']) main .prose-wp .wp-block-button__link,
+html:not([data-theme='dark']) main .prose-wp .add_to_cart_button,
+html:not([data-theme='dark']) main .prose-wp .single_add_to_cart_button {
+  background: linear-gradient(135deg, #d9b46c, #b08a2e);
+  border-color: #a27e29;
+  color: #ffffff;
+  box-shadow: none;
+  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+}
+html:not([data-theme='dark']) main .btn-noir.btn-noir:hover,
+html:not([data-theme='dark']) main .btn-noir-dark.btn-noir-dark:hover,
+html:not([data-theme='dark']) main .btn-outline-noir.btn-outline-noir:hover,
+html:not([data-theme='dark']) main .btn-gold.btn-gold:hover,
+html:not([data-theme='dark']) main .btn-outline-site.btn-outline-site:hover,
+html:not([data-theme='dark']) main .btn-primary.btn-primary:hover,
+html:not([data-theme='dark']) main .btn.btn-outline-light:hover,
+html:not([data-theme='dark']) main .newsletter-shell button:hover,
+html:not([data-theme='dark']) main .prose-wp button:hover,
+html:not([data-theme='dark']) main .prose-wp .wp-block-button__link:hover,
+html:not([data-theme='dark']) main .prose-wp .add_to_cart_button:hover,
+html:not([data-theme='dark']) main .prose-wp .single_add_to_cart_button:hover {
+  background: linear-gradient(135deg, #cda457, #9f7722);
+  border-color: #8f6e22;
+  color: #ffffff;
+}
+
+html:not([data-theme='dark']) main input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']),
+html:not([data-theme='dark']) main textarea,
+html:not([data-theme='dark']) main select {
+  background: #ffffff;
+  color: #202a3d;
+}
+html:not([data-theme='dark']) main input::placeholder,
+html:not([data-theme='dark']) main textarea::placeholder {
+  color: #6a7892;
+}
+
 .announcement-bar {
   background: #080d17;
   color: #b5b5b5;
@@ -281,6 +357,9 @@ em {
 .newsletter-shell.invalid {
   border-color: #e0655f;
 }
+html:not([data-theme='dark']) main .newsletter-shell.invalid {
+  border-color: #c1493e;
+}
 .newsletter-shell input {
   background: transparent;
   border: 0;
@@ -326,6 +405,12 @@ em {
 .badge-sale {
   background: #386BC0;
   color: var(--ink);
+}
+html:not([data-theme='dark']) .badge-sale {
+  background: linear-gradient(135deg, #d9b46c, #b08a2e);
+  border: 1px solid #a27e29;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
 }
 .badge-new {
   background: #386BC0;
@@ -385,6 +470,23 @@ em {
   color: var(--ink);
 }
 
+html:not([data-theme='dark']) .qty-stepper {
+  border-color: rgba(31, 44, 68, 0.2);
+}
+html:not([data-theme='dark']) .qty-stepper button {
+  background: #eef2f8;
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .qty-stepper button:hover {
+  background: #e2e8f2;
+}
+html:not([data-theme='dark']) .qty-stepper span {
+  background: #f7f8fb;
+  border-left-color: rgba(31, 44, 68, 0.16);
+  border-right-color: rgba(31, 44, 68, 0.16);
+  color: #202a3d;
+}
+
 /* ---------- unified page hero (breadcrumbs / heading / caption) ---------- */
 .page-hero-title {
   font-family: var(--font-serif);
@@ -418,6 +520,24 @@ nav .breadcrumb {
 }
 .info-hero h1 {
   color: var(--ink);
+}
+
+html:not([data-theme='dark']) .info-hero {
+  background: linear-gradient(120deg, #eef4ff, #f8fbff);
+  border-bottom-color: rgba(31, 44, 68, 0.16);
+}
+html:not([data-theme='dark']) .info-hero .page-hero-title {
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .info-hero .page-hero-caption {
+  color: #4f617f;
+}
+html:not([data-theme='dark']) .info-hero .breadcrumb-item,
+html:not([data-theme='dark']) .info-hero .breadcrumb-item a {
+  color: #4f617f;
+}
+html:not([data-theme='dark']) .info-hero .breadcrumb-item.active {
+  color: #202a3d;
 }
 .prose-wp {
   line-height: 1.4rem;

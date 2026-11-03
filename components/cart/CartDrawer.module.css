@@ -142,3 +142,35 @@
   font-size: 0.82rem;
   text-transform: uppercase;
 }
+
+html:not([data-theme='dark']) .drawer {
+  background: #f7f8fb;
+  border-left-color: rgba(31, 44, 68, 0.18);
+  box-shadow: -20px 0 50px rgba(17, 26, 42, 0.2);
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .line {
+  border-bottom-color: rgba(31, 44, 68, 0.14);
+}
+html:not([data-theme='dark']) .thumb {
+  background: #ffffff;
+  border-color: rgba(31, 44, 68, 0.2);
+}
+html:not([data-theme='dark']) .itemName,
+html:not([data-theme='dark']) .itemPrice,
+html:not([data-theme='dark']) .subtotalLabel,
+html:not([data-theme='dark']) .totalPrice {
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .muted,
+html:not([data-theme='dark']) .shippingLabel,
+html:not([data-theme='dark']) .closeBtn.closeBtn,
+html:not([data-theme='dark']) .removeBtn.removeBtn {
+  color: #5d6b84;
+}
+html:not([data-theme='dark']) .closeBtn.closeBtn:hover,
+html:not([data-theme='dark']) .closeBtn.closeBtn:focus-visible,
+html:not([data-theme='dark']) .removeBtn.removeBtn:hover,
+html:not([data-theme='dark']) .removeBtn.removeBtn:focus-visible {
+  color: #202a3d;
+}

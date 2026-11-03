@@ -453,3 +453,44 @@
   transform: scale(0.8);
   transform-origin: left center;
 }
+
+html:not([data-theme='dark']) .error {
+  color: #c1493e;
+  border-color: rgba(193, 73, 62, 0.42);
+  background: rgba(193, 73, 62, 0.12);
+}
+
+html:not([data-theme='dark']) .ghostBtn,
+html:not([data-theme='dark']) .placeBtn.placeBtn,
+html:not([data-theme='dark']) .goldBtn,
+html:not([data-theme='dark']) .calcBtn {
+  background: linear-gradient(135deg, #d9b46c, #b08a2e);
+  border-color: #a27e29;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: none;
+  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+}
+html:not([data-theme='dark']) .ghostBtn:hover,
+html:not([data-theme='dark']) .ghostBtn:focus,
+html:not([data-theme='dark']) .placeBtn.placeBtn:hover:not(:disabled),
+html:not([data-theme='dark']) .placeBtn.placeBtn:focus:not(:disabled),
+html:not([data-theme='dark']) .goldBtn:hover,
+html:not([data-theme='dark']) .calcBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #cda457, #9f7722);
+  border-color: #8f6e22;
+  color: #ffffff;
+}
+html:not([data-theme='dark']) .manualToggle {
+  background: transparent;
+  border: none;
+  color: #202a3d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  box-shadow: none;
+  text-shadow: none;
+}
+html:not([data-theme='dark']) .manualToggle:hover {
+  background: transparent;
+  color: #111a2a;
+}

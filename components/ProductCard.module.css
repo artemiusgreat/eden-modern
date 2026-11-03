@@ -110,3 +110,19 @@
 }
 
 .noImage { color: var(--faint); }
+
+html:not([data-theme='dark']) .card.card {
+  background: #ffffff;
+  border-color: rgba(28, 41, 64, 0.16);
+  box-shadow: 0 10px 22px rgba(24, 35, 56, 0.08);
+}
+html:not([data-theme='dark']) .card.card:hover {
+  box-shadow: 0 16px 28px rgba(24, 35, 56, 0.14);
+  border-color: rgba(176, 138, 46, 0.45);
+}
+html:not([data-theme='dark']) .card.card::before {
+  background: linear-gradient(180deg, rgba(227, 201, 143, 0.12), transparent);
+}
+html:not([data-theme='dark']) .media {
+  background: #fbfdff;
+}

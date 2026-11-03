@@ -22,6 +22,11 @@
   font-size: 0.95rem;
   font-family: var(--font-sans);
 }
+html:not([data-theme='dark']) .input {
+  background: #ffffff;
+  border-color: rgba(31, 44, 68, 0.24);
+  color: #202a3d;
+}
 
 .input:focus {
   outline: none;
@@ -31,6 +36,9 @@
 .input::placeholder {
   color: var(--muted);
   opacity: 0.7;
+}
+html:not([data-theme='dark']) .input::placeholder {
+  color: #6a7892;
 }
 
 .loading {
@@ -68,6 +76,11 @@
   max-height: 240px;
   overflow-y: auto;
 }
+html:not([data-theme='dark']) .dropdown {
+  background: #ffffff;
+  border-color: rgba(31, 44, 68, 0.24);
+  box-shadow: 0 10px 24px rgba(18, 27, 44, 0.14);
+}
 
 .option {
   padding: 0.6rem 0.75rem;
@@ -81,6 +94,10 @@
 .option:hover,
 .option.active {
   background: rgba(201, 162, 75, 0.12);
+}
+html:not([data-theme='dark']) .option:hover,
+html:not([data-theme='dark']) .option.active {
+  background: rgba(31, 44, 68, 0.08);
 }
 
 .main {

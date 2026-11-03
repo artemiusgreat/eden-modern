@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -85,8 +85,25 @@ const MENU: MenuEntry[] = [
 export default function SiteNavbar() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const router = useRouter();
   const { cart, setDrawerOpen } = useCart();
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem('theme');
+    const initialTheme = savedTheme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = initialTheme;
+    setTheme(initialTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme((current) => {
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      window.localStorage.setItem('theme', next);
+      return next;
+    });
+  };
 
   /** Close the mobile menu and any open desktop dropdown. The navbar
       persists across SPA navigations, so without blurring, :focus-within
@@ -185,6 +202,13 @@ export default function SiteNavbar() {
               <Link href="/catalog?on_sale=1" className={`btn-outline-noir ${styles.cta}`} onClick={closeAll}>
                 Shop Sale
               </Link>
+              <MDBBtn
+                color="link"
+                className={styles.iconBtn}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                onClick={toggleTheme}>
+                <MDBIcon fas icon={theme === 'dark' ? 'sun' : 'moon'} />
+              </MDBBtn>
               <Link href="/account" onClick={closeAll}>
                 <MDBBtn tag="span" color="link" className={styles.iconBtn} aria-label="My account">
                   <MDBIcon far icon="user" />

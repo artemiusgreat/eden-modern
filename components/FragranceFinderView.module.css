@@ -51,6 +51,15 @@
   outline: none;
   border-color: var(--gold-soft);
 }
+
+html:not([data-theme='dark']) .searchInput.searchInput {
+  background: #ffffff;
+  color: #202a3d;
+  border-color: rgba(31, 44, 68, 0.24);
+}
+html:not([data-theme='dark']) .searchInput.searchInput::placeholder {
+  color: #6a7892;
+}
 .searchBtn.searchBtn {
   text-transform: none;
   font-size: 1rem;
@@ -123,4 +132,33 @@
 .empty.empty p {
   color: var(--muted);
   font-weight: 300;
+}
+
+html:not([data-theme='dark']) .error {
+  color: #c1493e;
+}
+
+html:not([data-theme='dark']) .searchBtn.searchBtn {
+  background: linear-gradient(135deg, #d9b46c, #b08a2e);
+  border-color: #a27e29;
+  color: #ffffff;
+  box-shadow: none;
+  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+}
+html:not([data-theme='dark']) .searchBtn.searchBtn:hover,
+html:not([data-theme='dark']) .searchBtn.searchBtn:focus {
+  background: linear-gradient(135deg, #cda457, #9f7722);
+  border-color: #8f6e22;
+  color: #ffffff;
+}
+html:not([data-theme='dark']) .chip.chip {
+  background: transparent;
+  border-color: rgba(31, 44, 68, 0.3);
+  color: #202a3d;
+  box-shadow: none;
+}
+html:not([data-theme='dark']) .chip.chip:hover {
+  background: rgba(31, 44, 68, 0.06);
+  border-color: rgba(31, 44, 68, 0.45);
+  color: #202a3d;
 }

@@ -27,6 +27,16 @@
   font-size: 0.95rem;
   font-family: var(--font-sans);
 }
+html:not([data-theme='dark']) .field input,
+html:not([data-theme='dark']) .field textarea {
+  background: #ffffff;
+  border-color: rgba(31, 44, 68, 0.24);
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .field input::placeholder,
+html:not([data-theme='dark']) .field textarea::placeholder {
+  color: #6a7892;
+}
 
 .field textarea {
   resize: vertical;
@@ -86,6 +96,27 @@
 .submit:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+html:not([data-theme='dark']) .field input[aria-invalid="true"],
+html:not([data-theme='dark']) .field textarea[aria-invalid="true"] {
+  border-color: #c1493e;
+}
+html:not([data-theme='dark']) .error {
+  color: #c1493e;
+}
+
+html:not([data-theme='dark']) .submit {
+  background: linear-gradient(135deg, #d9b46c, #b08a2e);
+  color: #ffffff;
+  border-color: #a27e29;
+  box-shadow: none;
+  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+}
+html:not([data-theme='dark']) .submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, #cda457, #9f7722);
+  color: #ffffff;
+  border-color: #8f6e22;
 }
 
 .sent {

@@ -169,3 +169,18 @@
 .inStockLabel { color: #7fb08a; font-size: 0.9rem; }
 .perkBorder { border-bottom: 1px solid var(--line); }
 .attrNameCell { width: 40%; }
+
+html:not([data-theme='dark']) .varBtn,
+html:not([data-theme='dark']) .varBtnSelected {
+  background: transparent;
+  border-color: rgba(31, 44, 68, 0.3);
+  color: #202a3d;
+  box-shadow: none;
+  text-shadow: none;
+}
+html:not([data-theme='dark']) .varBtn:hover,
+html:not([data-theme='dark']) .varBtnSelected:hover {
+  background: rgba(31, 44, 68, 0.06);
+  border-color: rgba(31, 44, 68, 0.45);
+  color: #202a3d;
+}
