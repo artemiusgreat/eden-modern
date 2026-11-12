@@ -14,8 +14,7 @@ import styles from './HomeView.module.css';
 const PROMISES = [
   { icon: 'certificate', title: '100% Authentic', text: 'Genuine designer fragrances and beauty, sourced from trusted brands.', href: '/catalog' },
   { icon: 'truck-fast', title: 'Free Shipping', text: 'Complimentary shipping on all orders over $50, tracked door to door.', href: '/refunds-and-returns' },
-  { icon: 'lock', title: 'Secure Checkout', text: 'Encrypted payments and buyer protection on every single order.', href: '/privacy' },
-  { icon: 'headset', title: 'Responsive Support', text: 'Real people, fast answers - here to help before and after you buy.', href: '/contacts' },
+  { icon: 'lock', title: 'Personal Assistant', text: 'Personal online assistane available to you 24/7.', href: '/product-finder' },
 ];
 
 const STEPS = [
@@ -194,11 +193,10 @@ export default function HomeView({
       {/* ============ PROMISE ============ */}
       <section className="noir-section">
         <MDBContainer>
-          <p className="noir-kicker">Why shop with us</p>
-          <h2 className="noir-title">Authentic. Curated. Elevated.</h2>
+          <h2 className="noir-title">Why shop with us</h2>
           <MDBRow>
             {PROMISES.map((p) => (
-              <MDBCol md="3" sm="6" className="mb-4" key={p.title}>
+              <MDBCol md="4" sm="6" className="mb-4" key={p.title}>
                 <Link href={p.href} className={styles.promiseCard}>
                   <h3 className="d-flex align-items-center">
                     <MDBIcon fas icon={p.icon} className="me-3" />
@@ -237,7 +235,7 @@ export default function HomeView({
       <section className={"noir-section " + styles.pt2}>
         <MDBContainer>
           <div className="noir-head-split">
-            <h2>Featured collections</h2>
+            <h2>Collections</h2>
             <Link href="/catalog">
               View all <MDBIcon fas icon="arrow-right" className="ms-1" />
             </Link>
@@ -312,31 +310,6 @@ export default function HomeView({
           </MDBContainer>
         </section>
       )}
-
-      {/* ============ PROCESS ============ */}
-      <section className={"noir-section " + styles.pt2}>
-        <MDBContainer>
-          <p className="noir-kicker">Easy by design</p>
-          <h2 className="noir-title">From discovery to your doorstep</h2>
-          <div className={styles.processTrack}>
-            <MDBRow>
-              {STEPS.map((s) => (
-                <MDBCol key={s.num} className={"mb-4 " + styles.flex110} xs="6" md="auto">
-                  <div className={styles.processStep}>
-                    <span className={styles.stepIcon}>
-                      <MDBIcon fas icon={s.icon} />
-                    </span>
-                    <h3>
-                      {s.num}. {s.title}
-                    </h3>
-                    <p>{s.text}</p>
-                  </div>
-                </MDBCol>
-              ))}
-            </MDBRow>
-          </div>
-        </MDBContainer>
-      </section>
 
       {/* ============ MAGAZINE ============ */}
       <section className={"noir-section " + styles.pt2}>

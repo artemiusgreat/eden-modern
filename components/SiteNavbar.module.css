@@ -325,3 +325,58 @@
   color: var(--bg);
 }
 .chevronSm { font-size: 0.6rem; }
+
+html:not([data-theme='dark']) .navbar {
+  background: rgba(247, 248, 251, 0.97);
+  border-bottom-color: rgba(31, 44, 68, 0.16);
+}
+html:not([data-theme='dark']) .menu .links .navLink,
+html:not([data-theme='dark']) .navbarInner .brand,
+html:not([data-theme='dark']) .actions .iconBtn,
+html:not([data-theme='dark']) .navbarInner :global(.navbar-toggler.navbar-toggler) {
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .navbarInner .brand small,
+html:not([data-theme='dark']) .searchShell input::placeholder {
+  color: #6a7892;
+}
+html:not([data-theme='dark']) .menu .links .navLink::after {
+  background: #202a3d;
+}
+html:not([data-theme='dark']) .menu .links .dropMenu {
+  background: #ffffff;
+  border-color: rgba(31, 44, 68, 0.16);
+  box-shadow: 0 14px 32px rgba(18, 27, 44, 0.14);
+}
+html:not([data-theme='dark']) .menu .links .dropMenu a {
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .menu .links .dropMenu .dropLabel {
+  color: #6a7892;
+}
+html:not([data-theme='dark']) .menu .links .dropMenu a:hover {
+  background: rgba(31, 44, 68, 0.05);
+}
+html:not([data-theme='dark']) .searchShell {
+  background: #ffffff;
+  border-color: rgba(31, 44, 68, 0.2);
+}
+html:not([data-theme='dark']) .searchShell input {
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .searchShell .searchBtn {
+  background: #f1f4f9;
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .searchShell .searchBtn:hover {
+  background: #e5ebf5;
+  color: #202a3d;
+}
+html:not([data-theme='dark']) .actions .iconBtn {
+  border-color: rgba(31, 44, 68, 0.2);
+}
+html:not([data-theme='dark']) .actions .iconBtn:hover,
+html:not([data-theme='dark']) .actions .iconBtn:focus-visible {
+  border-color: #a27e29;
+  color: #9f7722;
+}
