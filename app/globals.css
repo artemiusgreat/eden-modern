@@ -278,6 +278,26 @@ html:not([data-theme='dark']) main .prose-wp .single_add_to_cart_button:hover {
   color: #ffffff;
 }
 
+html:not([data-theme='dark']) main .hero .btn-noir.btn-noir,
+html:not([data-theme='dark']) main .hero .btn-noir-dark.btn-noir-dark,
+html:not([data-theme='dark']) main .hero .btn-gold.btn-gold,
+html:not([data-theme='dark']) main .hero .btn-outline-site.btn-outline-site,
+html:not([data-theme='dark']) main .hero .btn-primary.btn-primary {
+  background: #0b1220;
+  border: 1px solid rgba(156, 171, 196, 0.35);
+  color: #f2f4f8;
+  text-shadow: none;
+}
+html:not([data-theme='dark']) main .hero .btn-noir.btn-noir:hover,
+html:not([data-theme='dark']) main .hero .btn-noir-dark.btn-noir-dark:hover,
+html:not([data-theme='dark']) main .hero .btn-gold.btn-gold:hover,
+html:not([data-theme='dark']) main .hero .btn-outline-site.btn-outline-site:hover,
+html:not([data-theme='dark']) main .hero .btn-primary.btn-primary:hover {
+  background: #101a2c;
+  border-color: rgba(182, 196, 218, 0.48);
+  color: #f2f4f8;
+}
+
 html:not([data-theme='dark']) main input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']),
 html:not([data-theme='dark']) main textarea,
 html:not([data-theme='dark']) main select {

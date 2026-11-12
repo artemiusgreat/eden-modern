@@ -583,6 +583,17 @@ html:not([data-theme='dark']) .storyPanel h2 {
 html:not([data-theme='dark']) .storyPanel p {
   color: #9aa3b5;
 }
+html:not([data-theme='dark']) .storyPanel :global(.btn-outline-noir.btn-outline-noir) {
+  background: #0b1220;
+  border-color: rgba(156, 171, 196, 0.35);
+  color: #f2f4f8;
+  text-shadow: none;
+}
+html:not([data-theme='dark']) .storyPanel :global(.btn-outline-noir.btn-outline-noir:hover) {
+  background: #101a2c;
+  border-color: rgba(182, 196, 218, 0.48);
+  color: #f2f4f8;
+}
 html:not([data-theme='dark']) .errorSmall {
   color: #c1493e;
 }

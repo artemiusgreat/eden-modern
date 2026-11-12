@@ -85,7 +85,7 @@ export default function SiteFooter({ categories }: { categories: StoreCategory[]
               <span>Store 1250, 701 State Route 440 Ste 16, Jersey City, NJ 07304</span>
             </div>
             <Link href="/catalog?on_sale=1" className="btn-outline-noir mt-3">
-              Shop the sale
+              Shop sale
             </Link>
           </MDBCol>
         </MDBRow>

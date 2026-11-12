@@ -10,11 +10,3 @@
   text-decoration: none;
 }
 
-html:not([data-theme='dark']) .bar {
-  background: #f4f7fc;
-  color: #4f5f79;
-  border-bottom-color: rgba(31, 44, 68, 0.14);
-}
-html:not([data-theme='dark']) .bar a {
-  color: #9f7722;
-}
