@@ -56,13 +56,13 @@
 }
 
 html:not([data-theme='dark']) .retry {
-  background: linear-gradient(135deg, #d9b46c, #b08a2e);
-  color: #ffffff;
-  border-color: #a27e29;
+  background: #0b1220;
+  color: #f2f4f8;
+  border-color: rgba(156, 171, 196, 0.35);
   box-shadow: none;
-  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+  text-shadow: none;
 }
 html:not([data-theme='dark']) .retry:hover {
-  background: linear-gradient(135deg, #cda457, #9f7722);
-  color: #ffffff;
+  background: #101a2c;
+  color: #f2f4f8;
 }

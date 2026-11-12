@@ -139,17 +139,17 @@ html:not([data-theme='dark']) .error {
 }
 
 html:not([data-theme='dark']) .searchBtn.searchBtn {
-  background: linear-gradient(135deg, #d9b46c, #b08a2e);
-  border-color: #a27e29;
-  color: #ffffff;
+  background: #0b1220;
+  border-color: rgba(156, 171, 196, 0.35);
+  color: #f2f4f8;
   box-shadow: none;
-  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+  text-shadow: none;
 }
 html:not([data-theme='dark']) .searchBtn.searchBtn:hover,
 html:not([data-theme='dark']) .searchBtn.searchBtn:focus {
-  background: linear-gradient(135deg, #cda457, #9f7722);
-  border-color: #8f6e22;
-  color: #ffffff;
+  background: #101a2c;
+  border-color: rgba(182, 196, 218, 0.48);
+  color: #f2f4f8;
 }
 html:not([data-theme='dark']) .chip.chip {
   background: transparent;
