@@ -81,8 +81,8 @@ export default function SiteFooter({ categories }: { categories: StoreCategory[]
               <a href="mailto:service@indemos.com">service@indemos.com</a>
             </div>
             <div className={styles.contactLine}>
-              <MDBIcon fas icon="location-dot" />
-              <span>Store 1250, 701 State Route 440 Ste 16, Jersey City, NJ 07304</span>
+              <MDBIcon fas icon="tablet-screen-button" />
+              <a href="tel:+12258002005">+1 (225) 800-2005</a>
             </div>
             <Link href="/catalog?on_sale=1" className="btn-outline-noir mt-3">
               Shop sale

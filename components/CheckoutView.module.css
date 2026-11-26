@@ -464,9 +464,9 @@ html:not([data-theme='dark']) .ghostBtn,
 html:not([data-theme='dark']) .placeBtn.placeBtn,
 html:not([data-theme='dark']) .goldBtn,
 html:not([data-theme='dark']) .calcBtn {
-  background: #0b1220;
-  border-color: rgba(156, 171, 196, 0.35);
-  color: #f2f4f8;
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
   text-decoration: none;
   box-shadow: none;
   text-shadow: none;
@@ -477,9 +477,9 @@ html:not([data-theme='dark']) .placeBtn.placeBtn:hover:not(:disabled),
 html:not([data-theme='dark']) .placeBtn.placeBtn:focus:not(:disabled),
 html:not([data-theme='dark']) .goldBtn:hover,
 html:not([data-theme='dark']) .calcBtn:hover:not(:disabled) {
-  background: #101a2c;
-  border-color: rgba(182, 196, 218, 0.48);
-  color: #f2f4f8;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 html:not([data-theme='dark']) .manualToggle {
   background: transparent;

@@ -7,7 +7,6 @@ import type { StoreProduct, StoreCategory, WpPost } from '@/lib/woo';
 import { stripHtml } from '@/lib/format';
 import { emailError } from '@/lib/validation';
 import ProductCard from './ProductCard';
-import HeroFeatured from './HeroFeatured';
 import HeroParallax from './HeroParallax';
 import styles from './HomeView.module.css';
 
@@ -68,7 +67,7 @@ function NewsletterCta() {
   return (
     <section className={styles.ctaBand}>
       <MDBContainer>
-        <h2>Ready to find your signature scent?</h2>
+        <h2>Subscribe to special offers</h2>
         <p>Join the list for exclusive offers and new arrivals.</p>
         {done ? (
           <p className={"mb-0 " + styles.inkBold}>
@@ -155,10 +154,6 @@ export default function HomeView({
   const heroProduct = newest[0] ?? onSale[0];
   const heroImg = heroProduct?.images[0];
   const storyCat = topCats.find((c) => c.image) ?? topCats[0];
-  // Featured slideshow for the hero's right column — newest after the
-  // hero product, falling back to on-sale items.
-  const featured = newest.length > 2 ? newest.slice(1, 5) : onSale.slice(0, 4);
-
   return (
     <>
       {/* ============ HERO ============ */}
@@ -181,55 +176,9 @@ export default function HomeView({
                 Shop bestsellers
               </Link>
             </MDBCol>
-            {featured.length > 0 && (
-              <MDBCol lg="5">
-                <HeroFeatured products={featured} />
-              </MDBCol>
-            )}
           </MDBRow>
         </MDBContainer>
       </section>
-
-      {/* ============ PROMISE ============ */}
-      <section className="noir-section">
-        <MDBContainer>
-          <h2 className="noir-title">Why shop with us</h2>
-          <MDBRow>
-            {PROMISES.map((p) => (
-              <MDBCol md="4" sm="6" className="mb-4" key={p.title}>
-                <Link href={p.href} className={styles.promiseCard}>
-                  <h3 className="d-flex align-items-center">
-                    <MDBIcon fas icon={p.icon} className="me-3" />
-                    {p.title}
-                  </h3>
-                  <p>{p.text}</p>
-                </Link>
-              </MDBCol>
-            ))}
-          </MDBRow>
-        </MDBContainer>
-      </section>
-
-      {/* ============ BEST SELLERS ============ */}
-      {newest.length > 0 && (
-        <section className={"pb-5 " + styles.scrollMt} id="bestsellers">
-          <MDBContainer>
-            <div className="noir-head-split">
-              <h2>Best sellers</h2>
-              <Link href="/catalog">
-                View all <MDBIcon fas icon="arrow-right" className="ms-1" />
-              </Link>
-            </div>
-            <MDBRow>
-              {newest.slice(0, 3).map((p) => (
-                <MDBCol md="4" sm="6" className="mb-4" key={p.id}>
-                  <ProductCard product={p} badge="bestseller" />
-                </MDBCol>
-              ))}
-            </MDBRow>
-          </MDBContainer>
-        </section>
-      )}
 
       {/* ============ COLLECTIONS ============ */}
       <section className={"noir-section " + styles.pt2}>
@@ -315,7 +264,11 @@ export default function HomeView({
       <section className={"noir-section " + styles.pt2}>
         <MDBContainer>
           <p className="noir-kicker">From the magazine</p>
-          <h2 className="noir-title">Stories & rituals</h2>
+          <h2 className="noir-title">
+            <Link href="/magazine">
+              Stories & rituals
+            </Link>
+          </h2>
           {posts.length > 0 && (
             <MDBRow>
               {posts.map((p) => (
@@ -325,11 +278,6 @@ export default function HomeView({
               ))}
             </MDBRow>
           )}
-          <div className="text-center mt-4">
-            <Link href="/magazine" className={"text-gold text-decoration-none " + styles.readMore}>
-              View all stories <MDBIcon fas icon="arrow-right" className="ms-1" />
-            </Link>
-          </div>
         </MDBContainer>
       </section>
 

@@ -113,13 +113,13 @@
 }
 
 html:not([data-theme='dark']) .footer :global(.btn-outline-noir) {
-  background: #0b1220;
-  border-color: rgba(156, 171, 196, 0.35);
-  color: #f2f4f8;
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
   text-shadow: none;
 }
 html:not([data-theme='dark']) .footer :global(.btn-outline-noir:hover) {
-  background: #101a2c;
-  border-color: rgba(182, 196, 218, 0.48);
-  color: #f2f4f8;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }

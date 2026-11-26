@@ -23,6 +23,28 @@
   --paper: #ece7db;
   --paper-ink: #17140f;
   --danger: #d4695f;
+  --brand-blue: #386bc0;
+  --gold-btn-bg: linear-gradient(135deg, #d9b46c, #b08a2e);
+  --gold-btn-bg-hover: linear-gradient(135deg, #cda457, #9f7722);
+  --gold-btn-border: #a27e29;
+  --gold-btn-border-hover: #8f6e22;
+  --hero-btn-bg: transparent;
+  --hero-btn-border: rgba(180, 195, 220, 0.26);
+  --hero-btn-color: #f4f1ea;
+  --hero-btn-hover-bg: #f4f1ea;
+  --hero-btn-hover-color: #0b1220;
+  --space-btn-px: 2.2rem;
+  --space-btn-py: 0.95rem;
+  --space-btn-outline-px: 1.8rem;
+  --space-btn-outline-py: 0.85rem;
+  --radius-2: 2px;
+  --font-size-btn: 0.78rem;
+  --fw-thin: 100;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   /* Review pick 2026-09-29: Prata for all prices and card headings. */
@@ -54,7 +76,7 @@ html body {
   background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  font-weight: 300;
+  font-weight: var(--fw-light);
   color-scheme: light;
   /* App-wide default text rhythm. Headings keep their own (see above);
      header/footer set 1.2rem on their scopes. */
@@ -101,12 +123,20 @@ html:not([data-theme='dark']) main {
   --paper: #ffffff;
   --paper-ink: #17140f;
   --danger: #c1493e;
+  --gold-btn-border: #a27e29;
+  --gold-btn-border-hover: #8f6e22;
+  --hero-btn-bg: transparent;
+  --hero-btn-border: rgba(180, 195, 220, 0.26);
+  --hero-btn-color: #f4f1ea;
+  --hero-btn-hover-bg: #f4f1ea;
+  --hero-btn-hover-color: #0b1220;
+  --brand-blue: #386bc0;
 }
 
 .font-serif,
 h1, h2, h3, .display-serif {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: var(--fw-light);
 }
 
 em {
@@ -118,7 +148,7 @@ em {
   font-size: 0.75rem;
   text-transform: uppercase;
   color: var(--gold);
-  font-weight: 300;
+  font-weight: var(--fw-light);
 }
 
 /* ---------- buttons ---------- */
@@ -127,10 +157,10 @@ em {
   color: var(--bg);
   border: none;
   text-transform: uppercase;
-  font-size: 0.78rem;
-  font-weight: 300;
-  padding: 0.95rem 2.2rem;
-  border-radius: 2px;
+  font-size: var(--font-size-btn);
+  font-weight: var(--fw-light);
+  padding: var(--space-btn-py) var(--space-btn-px);
+  border-radius: var(--radius-2);
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -147,10 +177,10 @@ em {
   color: var(--ink);
   border: none;
   text-transform: uppercase;
-  font-size: 0.78rem;
-  font-weight: 300;
-  padding: 0.95rem 2.2rem;
-  border-radius: 2px;
+  font-size: var(--font-size-btn);
+  font-weight: var(--fw-light);
+  padding: var(--space-btn-py) var(--space-btn-px);
+  border-radius: var(--radius-2);
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -166,10 +196,10 @@ em {
   border: 1px solid var(--line-strong);
   color: var(--ink);
   text-transform: uppercase;
-  font-size: 0.78rem;
-  font-weight: 300;
-  padding: 0.85rem 1.8rem;
-  border-radius: 2px;
+  font-size: var(--font-size-btn);
+  font-weight: var(--fw-light);
+  padding: var(--space-btn-outline-py) var(--space-btn-outline-px);
+  border-radius: var(--radius-2);
   background: transparent;
   text-decoration: none;
   display: inline-flex;
@@ -187,14 +217,14 @@ em {
   justify-self: stretch;
 }
 .btn-gold.btn-gold {
-  background: linear-gradient(135deg, #d9b46c, #b08a2e);
+  background: var(--gold-btn-bg);
   color: #14100b;
   border: none;
   text-transform: uppercase;
-  font-size: 0.78rem;
-  font-weight: 300;
-  padding: 0.95rem 2.2rem;
-  border-radius: 2px;
+  font-size: var(--font-size-btn);
+  font-weight: var(--fw-light);
+  padding: var(--space-btn-py) var(--space-btn-px);
+  border-radius: var(--radius-2);
   display: block;
   align-items: center;
   gap: 0.6rem;
@@ -206,16 +236,20 @@ em {
   filter: brightness(1.06);
   color: #14100b;
 }
+html:not([data-theme='dark']) .btn-gold.btn-gold,
+html:not([data-theme='dark']) .btn-gold.btn-gold:hover {
+  color: #ffffff;
+}
 /* Outline companion to btn-gold: same metrics, for paired buttons. */
 .btn-outline-site.btn-outline-site {
   background: transparent;
   color: var(--ink);
   border: 1px solid var(--line-strong);
   text-transform: uppercase;
-  font-size: 0.78rem;
-  font-weight: 300;
-  padding: 0.95rem 2.2rem;
-  border-radius: 2px;
+  font-size: var(--font-size-btn);
+  font-weight: var(--fw-light);
+  padding: var(--space-btn-py) var(--space-btn-px);
+  border-radius: var(--radius-2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -231,14 +265,14 @@ em {
   border-color: var(--gold);
   color: #14100b;
   text-transform: uppercase;
-  font-size: 0.78rem;
-  font-weight: 300;
+  font-size: var(--font-size-btn);
+  font-weight: var(--fw-light);
 }
 
 /* Link-style buttons get the same 300-weight treatment as the other
    buttons. (0,2,0) beats MDB's .btn-link (0,1,0). */
 .btn-link.btn-link {
-  font-weight: 300;
+  font-weight: var(--fw-light);
 }
 
 /* Light mode only: content-area button unification.
@@ -255,9 +289,9 @@ html:not([data-theme='dark']) main .prose-wp button,
 html:not([data-theme='dark']) main .prose-wp .wp-block-button__link,
 html:not([data-theme='dark']) main .prose-wp .add_to_cart_button,
 html:not([data-theme='dark']) main .prose-wp .single_add_to_cart_button {
-  background: #0b1220;
-  border-color: rgba(156, 171, 196, 0.35);
-  color: #f2f4f8;
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
   box-shadow: none;
   text-shadow: none;
 }
@@ -273,29 +307,22 @@ html:not([data-theme='dark']) main .prose-wp button:hover,
 html:not([data-theme='dark']) main .prose-wp .wp-block-button__link:hover,
 html:not([data-theme='dark']) main .prose-wp .add_to_cart_button:hover,
 html:not([data-theme='dark']) main .prose-wp .single_add_to_cart_button:hover {
-  background: #101a2c;
-  border-color: rgba(182, 196, 218, 0.48);
-  color: #f2f4f8;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
-html:not([data-theme='dark']) main .hero .btn-noir.btn-noir,
-html:not([data-theme='dark']) main .hero .btn-noir-dark.btn-noir-dark,
-html:not([data-theme='dark']) main .hero .btn-gold.btn-gold,
-html:not([data-theme='dark']) main .hero .btn-outline-site.btn-outline-site,
-html:not([data-theme='dark']) main .hero .btn-primary.btn-primary {
-  background: #0b1220;
-  border: 1px solid rgba(156, 171, 196, 0.35);
-  color: #f2f4f8;
+html:not([data-theme='dark']) main .hero .btn-noir.btn-noir {
+  background: #f4f1ea;
+  border: none;
+  color: #0b1220;
   text-shadow: none;
 }
-html:not([data-theme='dark']) main .hero .btn-noir.btn-noir:hover,
-html:not([data-theme='dark']) main .hero .btn-noir-dark.btn-noir-dark:hover,
-html:not([data-theme='dark']) main .hero .btn-gold.btn-gold:hover,
-html:not([data-theme='dark']) main .hero .btn-outline-site.btn-outline-site:hover,
-html:not([data-theme='dark']) main .hero .btn-primary.btn-primary:hover {
-  background: #101a2c;
-  border-color: rgba(182, 196, 218, 0.48);
-  color: #f2f4f8;
+html:not([data-theme='dark']) main .hero .btn-noir.btn-noir:hover {
+  transform: scale(1.03);
+  background: #ffffff;
+  border: none;
+  color: #0b1220;
 }
 
 html:not([data-theme='dark']) main input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']),
@@ -396,13 +423,13 @@ html:not([data-theme='dark']) main .newsletter-shell.invalid {
   box-shadow: none;
 }
 .newsletter-shell button {
-  background: linear-gradient(135deg, #d9b46c, #b08a2e);
+  background: var(--gold-btn-bg);
   color: #14100b;
   border: none;
-  padding: 0 1.8rem;
-  font-size: 0.78rem;
+  padding: 0 var(--space-btn-outline-px);
+  font-size: var(--font-size-btn);
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: var(--fw-light);
   white-space: nowrap;
 }
 
@@ -418,22 +445,22 @@ html:not([data-theme='dark']) main .newsletter-shell.invalid {
   z-index: 2;
   font-size: 0.66rem;
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   padding: 4px 10px;
-  border-radius: 2px;
+  border-radius: var(--radius-2);
 }
 .badge-sale {
-  background: #386BC0;
-  color: var(--ink);
+  background: var(--brand-blue);
+  color: #ffffff;
 }
 html:not([data-theme='dark']) .badge-sale {
-  background: linear-gradient(135deg, #d9b46c, #b08a2e);
-  border: 1px solid #a27e29;
+  background: var(--brand-blue);
+  border: 1px solid var(--brand-blue);
   color: #ffffff;
-  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+  text-shadow: none;
 }
 .badge-new {
-  background: #386BC0;
+  background: var(--brand-blue);
   color: var(--ink);
   border: 1px solid var(--bg);
 }

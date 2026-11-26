@@ -13,8 +13,6 @@ import {
   MDBIcon,
   MDBAccordion,
   MDBAccordionItem,
-  MDBTable,
-  MDBTableBody,
 } from 'mdb-react-ui-kit';
 import type { StoreProduct } from '@/lib/woo';
 import { isSellable } from '@/lib/woo';
@@ -159,9 +157,9 @@ export default function ProductView({
                   {formatPrice(prices.sale_price, prices.currency_minor_unit, prices.currency_symbol)}
                 </span>
                 {discount !== null && (
-                  <MDBBadge className={`product-badge badge-sale ${styles.badgeStatic}`}>
+                  <span className={`product-badge badge-sale ${styles.badgeStatic}`}>
                     Save {discount}%
-                  </MDBBadge>
+                  </span>
                 )}
               </>
             ) : (
@@ -261,16 +259,14 @@ export default function ProductView({
             )}
             {product.attributes.length > 0 && (
               <MDBAccordionItem collapseId={2} headerTitle="Details">
-                <MDBTable>
-                  <MDBTableBody>
-                    {product.attributes.map((a) => (
-                      <tr key={a.id}>
-                        <td className={`fw-bold ${styles.attrNameCell}`}>{a.name}</td>
-                        <td>{a.terms.map((t) => t.name).join(', ')}</td>
-                      </tr>
-                    ))}
-                  </MDBTableBody>
-                </MDBTable>
+                <ul className={styles.attrList}>
+                  {product.attributes.map((a) => (
+                    <li key={a.id} className={styles.attrItem}>
+                      <span className={styles.attrName}>{a.name}:</span>{' '}
+                      <span className={styles.attrValue}>{a.terms.map((t) => t.name).join(', ')}</span>
+                    </li>
+                  ))}
+                </ul>
               </MDBAccordionItem>
             )}
             <MDBAccordionItem collapseId={3} headerTitle="Shipping & Returns">
@@ -290,7 +286,6 @@ export default function ProductView({
       {related.length > 0 && (
         <section className="mt-5">
           <div className="text-center mb-4">
-            <p className="kicker mb-2">Pairs well with</p>
             <h2 className="section-title">You may also like</h2>
             <div className="divider-gold" />
           </div>

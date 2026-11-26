@@ -381,14 +381,15 @@ html:not([data-theme='dark']) .actions .iconBtn:focus-visible {
   color: #9f7722;
 }
 html:not([data-theme='dark']) .actions :global(.btn-outline-noir) {
-  background: #0b1220;
-  border: 1px solid rgba(156, 171, 196, 0.35);
-  color: #f2f4f8;
-  text-shadow: none;
+  background: var(--gold-btn-bg);
+  border: 1px solid var(--gold-btn-border);
+  color: #ffffff;
+  font-weight: var(--fw-light);
+  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
 }
 html:not([data-theme='dark']) .actions :global(.btn-outline-noir:hover),
 html:not([data-theme='dark']) .actions :global(.btn-outline-noir:focus-visible) {
-  background: #101a2c;
-  border-color: rgba(182, 196, 218, 0.48);
-  color: #f2f4f8;
+  background: var(--gold-btn-bg-hover);
+  border-color: var(--gold-btn-border-hover);
+  color: #ffffff;
 }

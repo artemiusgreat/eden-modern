@@ -56,13 +56,14 @@
 }
 
 html:not([data-theme='dark']) .retry {
-  background: #0b1220;
-  color: #f2f4f8;
-  border-color: rgba(156, 171, 196, 0.35);
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) .retry:hover {
-  background: #101a2c;
-  color: #f2f4f8;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }

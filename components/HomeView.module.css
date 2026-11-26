@@ -470,8 +470,7 @@
   margin-bottom: 0.8rem;
 }
 .ctaBand p {
-  text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: var(--muted);
   margin-bottom: 2rem;
 }
@@ -530,48 +529,16 @@
 }
 .clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-html:not([data-theme='dark']) .hero {
-  background: #eef3fa;
+html:not([data-theme='dark']) .hero :global(.btn-noir.btn-noir) {
+  background: #f4f1ea;
+  border: none;
+  color: #0b1220;
+  text-shadow: none;
 }
-html:not([data-theme='dark']) .hero .heroBg img {
-  opacity: 0.48;
-  filter: brightness(1.28) saturate(0.85);
-}
-html:not([data-theme='dark']) .hero .heroShade {
-  background: linear-gradient(100deg, rgba(245, 248, 253, 0.94) 0%, rgba(245, 248, 253, 0.78) 55%, rgba(245, 248, 253, 0.45) 100%);
-}
-html:not([data-theme='dark']) .hero h1 {
-  color: #1f2c44;
-}
-html:not([data-theme='dark']) .hero .heroRule {
-  background: #b08a2e;
-}
-html:not([data-theme='dark']) .hero .heroSub {
-  color: #4f5f79;
-}
-html:not([data-theme='dark']) .heroArrow {
-  color: #5d6b84;
-  border-color: rgba(31, 44, 68, 0.2);
-}
-html:not([data-theme='dark']) .heroArrow:hover {
-  color: #202a3d;
-  border-color: rgba(31, 44, 68, 0.35);
-}
-html:not([data-theme='dark']) .heroDot {
-  background: #9da9be;
-}
-
-html:not([data-theme='dark']) .heroSlideInner {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(28, 41, 64, 0.2);
-  box-shadow: 0 10px 24px rgba(24, 35, 56, 0.1);
-}
-html:not([data-theme='dark']) .heroSlideInner:hover {
-  border-color: rgba(176, 138, 46, 0.45);
-  box-shadow: 0 14px 30px rgba(24, 35, 56, 0.14);
-}
-html:not([data-theme='dark']) .heroSlideInner img {
-  background: #fbfdff;
+html:not([data-theme='dark']) .hero :global(.btn-noir.btn-noir:hover) {
+  background: #ffffff;
+  border: none;
+  color: #0b1220;
 }
 
 html:not([data-theme='dark']) .storyPanel .kicker {
@@ -584,15 +551,27 @@ html:not([data-theme='dark']) .storyPanel p {
   color: #9aa3b5;
 }
 html:not([data-theme='dark']) .storyPanel :global(.btn-outline-noir.btn-outline-noir) {
-  background: #0b1220;
-  border-color: rgba(156, 171, 196, 0.35);
-  color: #f2f4f8;
+  background: transparent;
+  border-color: rgba(180, 195, 220, 0.26);
+  color: #f4f1ea;
   text-shadow: none;
 }
 html:not([data-theme='dark']) .storyPanel :global(.btn-outline-noir.btn-outline-noir:hover) {
-  background: #101a2c;
-  border-color: rgba(182, 196, 218, 0.48);
-  color: #f2f4f8;
+  background: #f4f1ea;
+  border-color: #f4f1ea;
+  color: #0b1220;
+}
+html:not([data-theme='dark']) .ctaBand :global(.newsletter-shell) button {
+  background: var(--gold-btn-bg);
+  border-color: var(--gold-btn-border);
+  color: #ffffff;
+  font-weight: var(--fw-light);
+}
+html:not([data-theme='dark']) .ctaBand :global(.newsletter-shell) button:hover {
+  background: var(--gold-btn-bg-hover);
+  border-color: var(--gold-btn-border-hover);
+  color: #ffffff;
+  font-weight: var(--fw-light);
 }
 html:not([data-theme='dark']) .errorSmall {
   color: #c1493e;

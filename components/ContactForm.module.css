@@ -107,16 +107,16 @@ html:not([data-theme='dark']) .error {
 }
 
 html:not([data-theme='dark']) .submit {
-  background: #0b1220;
-  color: #f2f4f8;
-  border-color: rgba(156, 171, 196, 0.35);
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) .submit:hover:not(:disabled) {
-  background: #101a2c;
-  color: #f2f4f8;
-  border-color: rgba(182, 196, 218, 0.48);
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 
 .sent {
