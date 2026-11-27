@@ -350,7 +350,7 @@ html:not([data-theme='dark']) main textarea::placeholder {
 
 /* ---------- section scaffolding ---------- */
 .noir-section {
-  padding: 5rem 0;
+  padding: 2rem 0;
 }
 .noir-kicker {
   text-align: center;

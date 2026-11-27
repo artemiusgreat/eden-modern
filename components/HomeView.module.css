@@ -291,6 +291,112 @@
   line-height: 1.7;
 }
 
+/* ---------- featured brands ---------- */
+.brandsSection {
+  padding: clamp(3rem, 5vw, 4.25rem) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.brandsSection :global(.noir-kicker) {
+  margin-bottom: 0.55rem;
+}
+.brandsSection :global(.noir-head-split) {
+  margin-bottom: 1.6rem;
+}
+.brandGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.brandCard {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+.brandCard:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  color: var(--ink);
+}
+.brandCard:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.brandMark {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: block;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.brandMark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.brandCard:hover .brandMark img {
+  transform: scale(1.04);
+}
+.brandLabel {
+  padding: 0.8rem 1rem 0.9rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+}
+@media (max-width: 767.98px) {
+  .brandGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brandCard,
+  .brandMark img {
+    transition: none;
+  }
+}
+
+/* ---------- featured collections ---------- */
+.featuredCollections {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.featuredCollections :global(.noir-kicker) {
+  margin-bottom: 0.55rem;
+}
+.featuredCollections :global(.noir-head-split) {
+  margin-bottom: 2rem;
+}
+.featuredCollections .collectionMedia img {
+  transition: transform 0.6s ease, opacity 0.35s ease;
+}
+.featuredCollections .collectionCard:hover .collectionMedia img {
+  transform: scale(1.045);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .featuredCollections .collectionMedia img {
+    transition: none;
+  }
+}
+
 /* ---------- collection cards ---------- */
 .collectionCard {
   display: block;
@@ -323,7 +429,7 @@
    lifts with a deeper shadow, and picks up the gold hairline border. */
 .collectionCard:hover .collectionMedia {
   transform: scale(1.015);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 20px 42px rgba(11, 18, 32, 0.2);
   border-color: rgba(201, 163, 95, 0.45);
 }
 .collectionCard h3 {
@@ -382,10 +488,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(100deg, rgba(5, 8, 15, 0.62) 0%, rgba(5, 8, 15, 0.18) 38%, transparent 62%),
-    linear-gradient(0deg, rgba(5, 8, 15, 0.55) 0%, transparent 42%),
-    linear-gradient(270deg, rgba(6, 11, 21, 0.85) 0%, transparent 22%);
 }
 /* Extra dim layer over the story photo.
    === IMAGE BRIGHTNESS KNOB: 0 = full brightness, 1 = image fully dark ===
@@ -394,8 +496,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.25;
-  background: linear-gradient(180deg, #03060c 0%, #0a1120 50%, #03060c 100%);
+  opacity: 1;
+  background: linear-gradient(to left, #060b15 5%, #060b1555 50%, #060b1500 100%);
 }
 .storyMedia img {
   width: 100%;
