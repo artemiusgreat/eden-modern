@@ -596,9 +596,35 @@ html:not([data-theme='dark']) .catBtnSelected.catBtnSelected {
   border-color: var(--ink);
   color: var(--bg);
 }
-html:not([data-theme='dark']) .ddChevron,
+/* The hover/selected state above is a dark navy button, so the text
+   inside it is light — but ONLY there. The label, count and chevron
+   used to be forced white in every state, which made top-level
+   category rows and dropdown chevrons white-on-white on the light
+   page. In the resting state they are dark ink / muted on white. */
 html:not([data-theme='dark']) .catBtnLabel,
-html:not([data-theme='dark']) .catBtnLabel:hover .checkLabel,
 html:not([data-theme='dark']) .catBtn .checkCount {
-  color: #ffffff;
+  color: var(--ink);
+}
+html:not([data-theme='dark']) .catBtn .checkCount {
+  color: var(--muted);
+}
+html:not([data-theme='dark']) .ddChevron {
+  color: var(--muted);
+}
+html:not([data-theme='dark']) .catBtn:hover .catBtnLabel,
+html:not([data-theme='dark']) .catBtnSelected .catBtnLabel,
+html:not([data-theme='dark']) .catBtn:hover .checkLabel,
+html:not([data-theme='dark']) .catBtnSelected .checkLabel {
+  color: var(--bg);
+}
+html:not([data-theme='dark']) .catBtn:hover .checkCount,
+html:not([data-theme='dark']) .catBtnSelected .checkCount {
+  color: rgba(251, 253, 255, 0.8);
+}
+html:not([data-theme='dark']) .catBtn:hover .catExpander,
+html:not([data-theme='dark']) .catBtnSelected .catExpander {
+  color: var(--bg);
+}
+html:not([data-theme='dark']) .ddBtn.ddBtn:hover .ddChevron {
+  color: var(--bg);
 }

@@ -1,8 +1,9 @@
 /* Clean, image-led product card (cf. bypalim.com/collections/all):
    the photo is the card — square, edge to edge — and the text below is
-   quiet: brand, name, price, one dark button. No grain, no sheen,
-   no hover zoom, no wishlist icon. The warm off-white card is intentional
-   in both themes, like the reference cards on a dark page. */
+   quiet: brand, name, price. No grain, no sheen, no hover zoom,
+   no wishlist icon.
+   Light mode: warm off-white card. Dark mode: the old dark card —
+   deep navy body, gold accents, black Add to Bag button. */
 
 .card.card {
   position: relative;
@@ -23,7 +24,7 @@
 }
 
 /* Text area: tight, even rhythm; the name reserves two lines so prices
-   and buttons line up across a row of cards. */
+   line up across a row of cards. */
 .cardBody {
   display: flex;
   flex-direction: column;
@@ -110,14 +111,42 @@
   font-family: var(--font-price, var(--font-serif));
 }
 
-/* One full-width dark button at the bottom of the card. */
-.buyRow {
-  margin-top: 0.55rem;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+/* Add to Bag: a solid bar at the bottom of the image, shown only on
+   hover (desktop). It stays focusable while hidden so keyboard users
+   can tab to it — :focus-within reveals it — and it is always visible
+   on touch devices, where there is no hover. */
+.overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 12px 12px;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
 }
-/* Button label: cart icon + "Add to Bag" text, always visible. */
+.card:hover .overlay,
+.card:focus-within .overlay,
+.overlay:focus-within {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .overlay {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    transition: none;
+  }
+}
+/* Button label: cart icon + "Add to Bag" text. */
 .cartLabel {
   display: inline;
   margin-left: 0.55rem;
@@ -127,3 +156,56 @@
 }
 
 .noImage { color: #8a8378; }
+
+/* ---------- Dark mode: the old dark card ---------- */
+html[data-theme='dark'] .card.card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+html[data-theme='dark'] .card.card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  border-color: var(--line-strong);
+}
+/* Dark media: the photo sits inset on a deep navy field, as before. */
+html[data-theme='dark'] .media {
+  background: radial-gradient(120% 100% at 50% 0%, #1a2438 0%, #0e1626 70%);
+  padding: 12px;
+}
+html[data-theme='dark'] .mediaImg {
+  object-fit: contain;
+}
+html[data-theme='dark'] .brand {
+  color: var(--gold-soft);
+}
+html[data-theme='dark'] .name {
+  color: var(--ink);
+}
+html[data-theme='dark'] .name a:hover {
+  color: var(--gold-soft);
+}
+html[data-theme='dark'] .ratingRow {
+  color: var(--muted);
+}
+html[data-theme='dark'] .priceSale,
+html[data-theme='dark'] .priceNow {
+  color: var(--gold-soft);
+}
+html[data-theme='dark'] .priceRegular {
+  color: var(--faint);
+}
+html[data-theme='dark'] .noImage {
+  color: var(--faint);
+}
+/* Dark Add to Bag: black button, light text, as on the live site. */
+html[data-theme='dark'] .card .overlay button,
+html[data-theme='dark'] .card .overlay a {
+  background: #060b15;
+  color: #f4f1ea;
+  border-radius: 2px;
+}
+html[data-theme='dark'] .card .overlay button:hover:not(:disabled),
+html[data-theme='dark'] .card .overlay a:hover {
+  background: #1a2438;
+  color: #f4f1ea;
+}

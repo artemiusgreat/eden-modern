@@ -207,18 +207,19 @@ html:not([data-theme='dark']) .varBtnSelected:hover {
 html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold) {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  color: #ffffff;
-  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+  /* Dark text on the gold gradient: white was 1.96:1 on its light end. */
+  color: #14100b;
+  text-shadow: none;
 }
 html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold:hover:not(:disabled)) {
   background: var(--gold-btn-bg-hover);
   border-color: var(--gold-btn-border-hover);
-  color: #ffffff;
+  color: #14100b;
 }
 html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold:disabled) {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  color: #ffffff;
+  color: #14100b;
   opacity: 0.6;
   cursor: not-allowed;
 }

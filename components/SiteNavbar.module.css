@@ -383,13 +383,14 @@ html:not([data-theme='dark']) .actions .iconBtn:focus-visible {
 html:not([data-theme='dark']) .actions :global(.btn-outline-noir) {
   background: var(--gold-btn-bg);
   border: 1px solid var(--gold-btn-border);
-  color: #ffffff;
+  /* Dark text on the gold gradient: white was 1.96:1 on its light end. */
+  color: #14100b;
   font-weight: var(--fw-light);
-  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
+  text-shadow: none;
 }
 html:not([data-theme='dark']) .actions :global(.btn-outline-noir:hover),
 html:not([data-theme='dark']) .actions :global(.btn-outline-noir:focus-visible) {
   background: var(--gold-btn-bg-hover);
   border-color: var(--gold-btn-border-hover);
-  color: #ffffff;
+  color: #14100b;
 }

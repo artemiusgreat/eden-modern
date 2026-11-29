@@ -666,13 +666,14 @@ html:not([data-theme='dark']) .storyPanel :global(.btn-outline-noir.btn-outline-
 html:not([data-theme='dark']) .ctaBand :global(.newsletter-shell) button {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  color: #ffffff;
+  /* Dark text on the gold gradient: white was 1.96:1 on its light end. */
+  color: #14100b;
   font-weight: var(--fw-light);
 }
 html:not([data-theme='dark']) .ctaBand :global(.newsletter-shell) button:hover {
   background: var(--gold-btn-bg-hover);
   border-color: var(--gold-btn-border-hover);
-  color: #ffffff;
+  color: #14100b;
   font-weight: var(--fw-light);
 }
 html:not([data-theme='dark']) .errorSmall {

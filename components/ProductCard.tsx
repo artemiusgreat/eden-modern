@@ -61,6 +61,24 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
             </span>
           )}
         </Link>
+        <div className={styles.overlay}>
+          {product.type === 'variable' ? (
+            <Link href={`/products/${product.slug}`} className={btnStyles.cartBtn} aria-label={`Select options for ${product.name}`}>
+              <MDBIcon fas icon="list-check" />
+              <span className={styles.cartLabel}>Select Options</span>
+            </Link>
+          ) : (
+          <AddToCartButton
+            productId={product.id}
+            disabled={!purchasable}
+            className={btnStyles.cartBtn}
+            ariaLabel={purchasable ? `Add ${product.name} to bag` : 'Out of stock'}
+          >
+            <MDBIcon fas icon="cart-shopping" />
+            <span className={styles.cartLabel}>Add to Bag</span>
+          </AddToCartButton>
+          )}
+        </div>
       </div>
       <MDBCardBody className={styles.cardBody}>
         {brand && <p className={styles.brand}>{brand}</p>}
@@ -87,24 +105,6 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
             <span className={styles.priceNow}>
               {formatPrice(prices.price, prices.currency_minor_unit, prices.currency_symbol)}
             </span>
-          )}
-        </div>
-        <div className={styles.buyRow}>
-          {product.type === 'variable' ? (
-            <Link href={`/products/${product.slug}`} className={btnStyles.cartBtn} aria-label={`Select options for ${product.name}`}>
-              <MDBIcon fas icon="list-check" />
-              <span className={styles.cartLabel}>Select Options</span>
-            </Link>
-          ) : (
-          <AddToCartButton
-            productId={product.id}
-            disabled={!purchasable}
-            className={btnStyles.cartBtn}
-            ariaLabel={purchasable ? `Add ${product.name} to bag` : 'Out of stock'}
-          >
-            <MDBIcon fas icon="cart-shopping" />
-            <span className={styles.cartLabel}>Add to Bag</span>
-          </AddToCartButton>
           )}
         </div>
       </MDBCardBody>
