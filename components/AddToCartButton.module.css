@@ -1,15 +1,15 @@
-/* Full-width add-to-bag button used on product cards: prices sit above, this
-   button spans the card below — the same layout on every screen size.
+/* Compact add-to-bag button used on product cards: a small gold "Add"
+   button pinned to the bottom-right corner of the image, always visible.
    Doubled class (0,2,0) beats MDB's .btn-primary (0,1,0) without !important.
    Gold in both themes, using the app's standard gold-button tokens, so it
    reads on any photo — black packaging included. Dark text on the gold
    gradient: 9.65:1 on the light end, 5.88:1 on the deep end. */
 
 .cartBtn.cartBtn {
-  width: 100%;
+  width: auto;
   height: 40px;
   flex: none;
-  padding: 0;
+  padding: 0 1.1rem;
   border-radius: 2px;
   border: none;
   background: var(--gold-btn-bg);

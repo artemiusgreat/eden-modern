@@ -114,42 +114,13 @@
   font-family: var(--font-sans);
 }
 
-/* Add to Bag: a solid bar floating at the bottom of the image, shown
-   only on hover (desktop). It is inset 16px on every side, so the
-   photo shows around it in both themes. It stays focusable while
-   hidden so keyboard users can tab to it — :focus-within reveals
-   it — and it is always visible on touch devices, where there is
-   no hover. */
+/* "Add" button: a compact gold button pinned to the bottom-right corner
+   of the image, always visible in both themes — no hover reveal. */
 .overlay {
   position: absolute;
-  left: 16px;
   right: 16px;
   bottom: 16px;
-  padding: 0;
   z-index: 3;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  pointer-events: none;
-}
-.card:hover .overlay,
-.card:focus-within .overlay,
-.overlay:focus-within {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-@media (hover: none) {
-  .overlay {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .overlay {
-    transition: none;
-  }
 }
 /* Button label: bag icon + "Add to Bag" text. */
 .cartLabel {
