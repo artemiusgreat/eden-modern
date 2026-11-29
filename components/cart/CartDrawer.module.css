@@ -75,11 +75,13 @@
 /* Remove (trash) button: generous tap target with breathing room; the
    negative margins keep the visual alignment unchanged. Doubled class
    (0,2,0) beats MDB's .btn-link (0,1,0) without !important. */
-/* Drawer line-item name: real link to the product page, same serif look. */
+/* Drawer line-item name: real link to the product page, same sans look
+   as the product cards (Inter, 0.9rem, weight 400). */
 .itemName {
-  font-family: var(--font-card-title);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--ink);
   text-decoration: none;
   cursor: pointer;
@@ -117,25 +119,27 @@
 .muted {
   color: var(--muted);
 }
-.itemName {
-  font-size: 1.05rem;
-  font-weight: 600;
-}
 .qtyScale {
   transform: scale(0.85);
   transform-origin: left;
 }
+/* Line price: same sans style as the product card sale price —
+   1rem, weight 400, gold in dark mode. */
 .itemPrice {
-  font-family: var(--font-price);
-  font-weight: 100;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--gold-soft);
 }
 .subtotalLabel {
   font-family: var(--font-card-title);
 }
+/* Subtotal: same sans price style, kept larger for hierarchy. */
 .totalPrice {
   font-size: 1.3rem;
-  font-family: var(--font-price);
-  font-weight: 100;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--gold-soft);
 }
 .shippingLabel {
   color: var(--muted);
@@ -156,10 +160,14 @@ html:not([data-theme='dark']) .thumb {
   background: #ffffff;
   border-color: rgba(31, 44, 68, 0.2);
 }
+/* Light mode: cart title and prices match the product cards (#333),
+   while the Subtotal label keeps the drawer ink. */
 html:not([data-theme='dark']) .itemName,
 html:not([data-theme='dark']) .itemPrice,
-html:not([data-theme='dark']) .subtotalLabel,
 html:not([data-theme='dark']) .totalPrice {
+  color: #333;
+}
+html:not([data-theme='dark']) .subtotalLabel {
   color: #202a3d;
 }
 html:not([data-theme='dark']) .muted,

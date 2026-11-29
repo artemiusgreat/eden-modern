@@ -205,6 +205,16 @@
   background-color: transparent;
 }
 
+/* Bag count badge: solid gold pill with dark text in both themes, so the
+   count reads on the white light header and the dark navy header alike.
+   Doubled class (0,2,0) beats MDB's light .badge-danger (0,1,0) —
+   dark-red text on near-white pink — without !important. */
+.cartCount.cartCount {
+  background: var(--gold-btn-bg);
+  color: #14100b;
+  font-weight: 600;
+}
+
 /* Mobile-first: the open menu stacks vertically with breathing room. */
 .menu {
   display: flex;

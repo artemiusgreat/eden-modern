@@ -224,7 +224,7 @@ export default function SiteNavbar() {
                 }}>
                 <MDBIcon fas icon="bag-shopping" />
                 {cart && cart.items_count > 0 && (
-                  <MDBBadge color="danger" className="ms-2 position-static">
+                  <MDBBadge color="danger" className={`ms-2 position-static ${styles.cartCount}`}>
                     {cart.items_count}
                   </MDBBadge>
                 )}

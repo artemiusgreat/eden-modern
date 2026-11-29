@@ -209,7 +209,7 @@ function CartDrawer() {
                           {decodeEntities(item.name)}
                         </Link>
                       ) : (
-                        <strong className={"font-serif " + styles.itemName}>
+                        <strong className={styles.itemName}>
                           {decodeEntities(item.name)}
                         </strong>
                       );
@@ -232,7 +232,7 @@ function CartDrawer() {
                         +
                       </button>
                     </div>
-                    <strong className={"font-serif " + styles.itemPrice}>
+                    <strong className={styles.itemPrice}>
                       {formatPrice(
                         item.totals.line_total,
                         item.prices.currency_minor_unit,
@@ -250,7 +250,7 @@ function CartDrawer() {
           <div className="p-4 border-top">
             <div className="d-flex justify-content-between mb-1">
               <span className={styles.subtotalLabel}>Subtotal</span>
-              <strong className={"font-serif " + styles.totalPrice}>
+              <strong className={styles.totalPrice}>
                 {formatPrice(cart.totals.total_items, cart.totals.currency_minor_unit, cart.totals.currency_symbol)}
               </strong>
             </div>
