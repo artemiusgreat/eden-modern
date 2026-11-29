@@ -3,8 +3,9 @@
    quiet: brand, name, price. No grain, no sheen, no hover zoom,
    no wishlist icon.
    Light mode: warm off-white card. Dark mode: the old dark card —
-   deep navy body, gold accents. The Add to Bag button is gold with
-   dark text in both themes, so it reads on any photo. */
+   deep navy body, gold accents. The Add button is gold with dark text
+   in both themes, sitting in the price row at the bottom-right of
+   the card, next to the price. */
 
 .card.card {
   position: relative;
@@ -92,13 +93,21 @@
   color: #6b655a;
 }
 
-/* Price: current price first and prominent, old price crossed out after it.
-   Sans-serif like everything else on the card. */
+/* Price and Add button share one row at the bottom of the card: the price
+   on the left, the compact gold Add button on the right. Sans-serif like
+   everything else on the card. */
 .priceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+.priceGroup {
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
-  margin-top: 0.15rem;
+  min-width: 0;
 }
 .priceSale,
 .priceNow {
@@ -114,15 +123,7 @@
   font-family: var(--font-sans);
 }
 
-/* "Add" button: a compact gold button pinned to the bottom-right corner
-   of the image, always visible in both themes — no hover reveal. */
-.overlay {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  z-index: 3;
-}
-/* Button label: bag icon + "Add to Bag" text. */
+/* Button label: bag icon + "Add" text. */
 .cartLabel {
   display: inline;
   margin-left: 0.55rem;

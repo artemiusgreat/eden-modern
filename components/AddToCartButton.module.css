@@ -1,5 +1,6 @@
 /* Compact add-to-bag button used on product cards: a small gold "Add"
-   button pinned to the bottom-right corner of the image, always visible.
+   button in the price row, at the bottom-right of the card, next to
+   the price. Always visible.
    Doubled class (0,2,0) beats MDB's .btn-primary (0,1,0) without !important.
    Gold in both themes, using the app's standard gold-button tokens, so it
    reads on any photo — black packaging included. Dark text on the gold
