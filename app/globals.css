@@ -461,6 +461,7 @@ html:not([data-theme='dark']) main .newsletter-shell.invalid {
 .badge-sale {
   background: #c0392b;
   color: #ffffff;
+  font-weight: 300;
 }
 html:not([data-theme='dark']) .badge-sale {
   background: #c0392b;
