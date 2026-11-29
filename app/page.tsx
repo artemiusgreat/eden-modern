@@ -10,9 +10,12 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const [onSale, newest, categories, posts] = await Promise.all([
+  const [onSale, newest, featured, categories, posts] = await Promise.all([
     getProducts({ on_sale: true, per_page: 4, min_price: 1 }).catch(() => []),
     getProducts({ orderby: 'date', per_page: 8, min_price: 1 }).catch(() => []),
+    // WooCommerce has no `featured` flag set on any product (Store API
+    // ?featured=true returns 0), so "featured" = most popular / best-selling.
+    getProducts({ orderby: 'popularity', per_page: 4, min_price: 1 }).catch(() => []),
     getCategories().catch(() => []),
     getPosts(3).catch(() => []),
   ]);
@@ -28,6 +31,7 @@ export default async function HomePage() {
       <HomeView
       onSale={onSale}
       newest={newest}
+      featured={featured}
       topCats={topCats}
       posts={posts}
     />

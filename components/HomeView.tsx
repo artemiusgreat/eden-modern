@@ -34,10 +34,15 @@ const BRANDS = [
   { name: 'Hermès', image: '/images/brands/hermes-twilly.webp', href: '/catalog?pa_brand=hermes', sub: 'Luxury goods · fragrance' },
 ];
 
+/* Shop-by-intent cards, right under the hero (cf. theperfumespot.com).
+   Links verified against the live catalog: pa_gender men/women are real
+   WooCommerce attribute terms (917 / 1,383 products), and max_price=50 is
+   a supported catalog filter. Images reuse existing local assets. */
 const COLLECTIONS = [
-  { name: 'Fragrances', image: '/images/categories/fragrances-category.jpg', href: '/catalog?category=perfumes-colognes', sub: 'Perfumes · Colognes · Home fragrance' },
-  { name: 'Skincare', image: '/images/categories/beauty-category.jpg', href: '/catalog?category=skin-care-cosmetics', sub: 'Face · Body · Bath' },
-  { name: 'Sale', image: '/images/categories/sale-category.jpg', href: '/catalog?on_sale=1', sub: 'Limited-time offers' },
+  { name: 'Best Sellers', image: '/images/ambient-perfume.jpg', href: '/catalog?orderby=popularity', sub: 'Our most-loved scents' },
+  { name: 'Fragrances for men', image: '/images/categories/fragrances-category.jpg', href: '/catalog?category=perfumes-colognes&pa_gender=men', sub: 'Perfumes · Colognes' },
+  { name: 'Fragrances for women', image: '/images/categories/beauty-category.jpg', href: '/catalog?category=perfumes-colognes&pa_gender=women', sub: 'Perfumes · Colognes' },
+  { name: 'Gifts under $50', image: '/images/categories/sale-category.jpg', href: '/catalog?max_price=50', sub: 'Thoughtful gifts · Under $50' },
 ];
 
 function NewsletterCta() {
@@ -147,15 +152,18 @@ function MagazineCard({ post }: { post: WpPost }) {
 export default function HomeView({
   onSale,
   newest,
+  featured,
   topCats,
   posts,
 }: {
   onSale: StoreProduct[];
   newest: StoreProduct[];
+  featured: StoreProduct[];
   topCats: StoreCategory[];
   posts: WpPost[];
 }) {
   const heroProduct = newest[0] ?? onSale[0];
+  const featuredProducts = featured.length > 0 ? featured : newest.slice(0, 4);
   const heroImg = heroProduct?.images[0];
   const storyCat = topCats.find((c) => c.image) ?? topCats[0];
   return (
@@ -176,34 +184,13 @@ export default function HomeView({
               <p className={`${styles.heroSub} me-3`}>
                 We offer organic skincare and signature perfumes designed to enhance your natural glow and leave a lasting impression.
               </p>
-              <Link href="#bestsellers" className="btn-noir">
+              <Link href="#featured-products" className="btn-noir">
                 Shop bestsellers
               </Link>
             </MDBCol>
           </MDBRow>
         </MDBContainer>
       </section>
-
-      {/* ============ BEST SELLERS ============ */}
-      {newest.length > 0 && (
-        <section className={"noir-section pb-5 " + styles.scrollMt} id="bestsellers">
-          <MDBContainer>
-            <div className="noir-head-split">
-              <h2>Best sellers</h2>
-              <Link href="/catalog">
-                View all <MDBIcon fas icon="arrow-right" className="ms-1" />
-              </Link>
-            </div>
-            <MDBRow>
-              {newest.slice(0, 3).map((p) => (
-                <MDBCol md="4" sm="6" className="mb-4" key={p.id}>
-                  <ProductCard product={p} badge="bestseller" />
-                </MDBCol>
-              ))}
-            </MDBRow>
-          </MDBContainer>
-        </section>
-      )}
 
       {/* ============ COLLECTIONS ============ */}
       <section className={`noir-section ${styles.featuredCollections}`} aria-labelledby="featured-collections-heading">
@@ -216,7 +203,7 @@ export default function HomeView({
             {COLLECTIONS.map((collection) => {
               const image = collection.image;
               return (
-                <MDBCol md="4" sm="6" className="mb-4" key={collection.name}>
+                <MDBCol md="3" sm="6" className="mb-4" key={collection.name}>
                   <Link href={collection.href} className={styles.collectionCard}>
                     <div className={styles.collectionMedia}>
                       <img src={image} alt={collection.name} loading="lazy" />
@@ -227,6 +214,50 @@ export default function HomeView({
                 </MDBCol>
               );
             })}
+          </MDBRow>
+        </MDBContainer>
+      </section>
+
+      {/* ============ FEATURED PRODUCTS ============ */}
+      {featuredProducts.length > 0 && (
+        <section className={"noir-section pb-5 " + styles.scrollMt} id="featured-products">
+          <MDBContainer>
+            <div className="noir-head-split">
+              <h2>Featured products</h2>
+              <Link href="/catalog">
+                View all <MDBIcon fas icon="arrow-right" className="ms-1" />
+              </Link>
+            </div>
+            <MDBRow>
+              {featuredProducts.slice(0, 4).map((p) => (
+                <MDBCol md="3" sm="6" className="mb-4" key={p.id}>
+                  <ProductCard product={p} />
+                </MDBCol>
+              ))}
+            </MDBRow>
+          </MDBContainer>
+        </section>
+      )}
+
+      {/* ============ BRANDS ============ */}
+      <section className={`noir-section ${styles.featuredCollections}`} aria-labelledby="brands-heading">
+        <MDBContainer>
+          <div className="noir-head-split">
+            <h2 id="brands-heading">Brands</h2>
+            <Link href="/catalog">View all <MDBIcon fas icon="arrow-right" className="ms-1" /></Link>
+          </div>
+          <MDBRow>
+            {BRANDS.map((brand) => (
+              <MDBCol md="4" sm="6" className="mb-4" key={brand.name}>
+                <Link href={brand.href} className={styles.collectionCard}>
+                  <div className={styles.collectionMedia}>
+                    <img src={brand.image} alt={`${brand.name} fragrance collection`} loading="lazy" />
+                  </div>
+                  <h3 className={styles.collectionCaption}>{brand.name}</h3>
+                  <p>{brand.sub}</p>
+                </Link>
+              </MDBCol>
+            ))}
           </MDBRow>
         </MDBContainer>
       </section>
@@ -276,28 +307,6 @@ export default function HomeView({
         </section>
       )}
 
-      {/* ============ BRANDS ============ */}
-      <section className={`noir-section ${styles.collectionSection}`} aria-labelledby="brands-heading">
-        <MDBContainer>
-          <div className="noir-head-split">
-            <h2 id="brands-heading">Brands</h2>
-            <Link href="/catalog">View all <MDBIcon fas icon="arrow-right" className="ms-1" /></Link>
-          </div>
-          <MDBRow>
-            {BRANDS.map((brand) => (
-              <MDBCol md="4" sm="6" className="mb-4" key={brand.name}>
-                <Link href={brand.href} className={styles.collectionCard}>
-                  <div className={styles.collectionMedia}>
-                    <img src={brand.image} alt={`${brand.name} fragrance collection`} loading="lazy" />
-                  </div>
-                  <h3 className={styles.collectionCaption}>{brand.name}</h3>
-                  <p>{brand.sub}</p>
-                </Link>
-              </MDBCol>
-            ))}
-          </MDBRow>
-        </MDBContainer>
-      </section>
 
       {/* ============ MAGAZINE ============ */}
       <section className={"noir-section " + styles.pt2}>
