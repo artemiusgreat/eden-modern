@@ -12,7 +12,7 @@ import styles from './HomeView.module.css';
 
 const PROMISES = [
   { icon: 'certificate', title: '100% Authentic', text: 'Genuine designer fragrances and beauty, sourced from trusted brands.', href: '/catalog' },
-  { icon: 'truck-fast', title: 'Free Shipping', text: 'Complimentary shipping on all orders over $50, tracked door to door.', href: '/refunds-and-returns' },
+  { icon: 'truck-fast', title: 'Free Shipping', text: 'Free shipping on all orders over $50, tracked door to door.', href: '/refunds-and-returns' },
   { icon: 'lock', title: 'Personal Assistant', text: 'Personal online assistane available to you 24/7.', href: '/product-finder' },
 ];
 

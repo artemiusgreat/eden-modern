@@ -9,7 +9,7 @@ export default function AnnouncementBar() {
   return (
     <div className={styles.bar}>
       <MDBContainer className="d-flex justify-content-between align-items-center py-2">
-        <span className="d-none d-md-inline">Complimentary shipping on orders over $50</span>
+        <span className="d-none d-md-inline">Free shipping on orders over $50</span>
         <span className="d-md-none">Free shipping over $50</span>
         <a
           href="https://www.trustpilot.com/review/eden.indemos.com"

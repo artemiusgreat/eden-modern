@@ -241,7 +241,7 @@ export default function ProductView({
 
           <div className="mb-4">
             <div className={styles.perkRow}>
-              <MDBIcon fas icon="truck-fast" /> Complimentary shipping on orders over $50
+              <MDBIcon fas icon="truck-fast" /> Free shipping on orders over $50
             </div>
             <div className={styles.perkRow}>
               <MDBIcon fas icon="rotate-left" /> 15-day returns on eligible items
@@ -272,7 +272,7 @@ export default function ProductView({
             <MDBAccordionItem collapseId={3} headerTitle="Shipping & Returns">
               <div className="prose-wp">
                 <p>
-                  Orders ship within 1–2 business days. Complimentary shipping on orders over
+                  Orders ship within 1–2 business days. Free shipping on orders over
                   $50. If an item arrives damaged or incorrect, contact us within 15 days at{' '}
                   <a href="mailto:service@indemos.com">service@indemos.com</a>. See our{' '}
                   <Link href="/refunds-and-returns">Refunds and Returns</Link> page for the full policy.
