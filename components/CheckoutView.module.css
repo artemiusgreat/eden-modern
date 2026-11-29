@@ -157,6 +157,8 @@
   accent-color: var(--gold);
   width: 1rem;
   height: 1rem;
+  /* Breathing room so the checkbox's left border never touches the edge. */
+  margin-left: 2px;
 }
 
 .stripeBox {

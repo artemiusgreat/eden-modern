@@ -29,15 +29,20 @@
   cursor: not-allowed;
 }
 
-/* Solid dark button in light mode too, as on the reference card. */
-html:not([data-theme='dark']) .cartBtn.cartBtn {
+/* Solid dark button in light mode too, as on the reference card.
+   This must beat the light-mode button unification in globals.css,
+   which sets `main .btn-primary { background: transparent }` at
+   (0,3,2) — the tripled class plus `main` scores (0,4,2) for the base
+   rule and (0,6,2) on hover, so the background survives in light mode.
+   Without this, the button rendered as bare text on the photo. */
+html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn {
   background: #0b1220;
   border: none;
   color: #e3c98f;
   box-shadow: none;
   text-shadow: none;
 }
-html:not([data-theme='dark']) .cartBtn.cartBtn:hover:not(:disabled) {
+html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn:hover:not(:disabled) {
   background: #1a2438;
   border: none;
   color: #e3c98f;

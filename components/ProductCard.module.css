@@ -64,7 +64,7 @@
 }
 
 .name {
-  font-family: var(--font-card-title, var(--font-serif));
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 300;
   line-height: 1.35;
@@ -111,16 +111,18 @@
   font-family: var(--font-price, var(--font-serif));
 }
 
-/* Add to Bag: a solid bar at the bottom of the image, shown only on
-   hover (desktop). It stays focusable while hidden so keyboard users
-   can tab to it — :focus-within reveals it — and it is always visible
-   on touch devices, where there is no hover. */
+/* Add to Bag: a solid bar floating at the bottom of the image, shown
+   only on hover (desktop). It is inset 12px on every side, so the
+   photo shows around it in both themes. It stays focusable while
+   hidden so keyboard users can tab to it — :focus-within reveals
+   it — and it is always visible on touch devices, where there is
+   no hover. */
 .overlay {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0 12px 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 0;
   z-index: 3;
   opacity: 0;
   transform: translateY(6px);

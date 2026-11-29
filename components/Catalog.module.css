@@ -129,7 +129,9 @@
   font-size: 0.88rem;
   color: var(--ink);
   font-weight: 300;
-  overflow: hidden;
+  /* No overflow:hidden here: the control sits flush at the label's left
+     edge and its border was getting clipped. Text truncation lives on
+     .checkLabel below, which keeps its own overflow. */
 }
 .check input {
   accent-color: var(--gold);
@@ -137,6 +139,8 @@
   height: 1rem;
   flex-shrink: 0;
   cursor: pointer;
+  /* Breathing room so the control's left border never touches the edge. */
+  margin-left: 2px;
 }
 .checkCount {
   color: var(--muted);
@@ -484,6 +488,8 @@
   height: 1rem;
   flex-shrink: 0;
   cursor: pointer;
+  /* Breathing room so the checkbox's left border never touches the edge. */
+  margin-left: 2px;
 }
 .catBtnLabel:hover .checkLabel {
   color: var(--gold-soft);
