@@ -1,8 +1,9 @@
 /* Full-width add-to-bag button used on product cards: prices sit above, this
    button spans the card below — the same layout on every screen size.
    Doubled class (0,2,0) beats MDB's .btn-primary (0,1,0) without !important.
-   The button is identical in both themes: black background, light text,
-   2px corners, matching the dark-mode style. */
+   Gold in both themes, using the app's standard gold-button tokens, so it
+   reads on any photo — black packaging included. Dark text on the gold
+   gradient: 9.65:1 on the light end, 5.88:1 on the deep end. */
 
 .cartBtn.cartBtn {
   width: 100%;
@@ -11,8 +12,8 @@
   padding: 0;
   border-radius: 2px;
   border: none;
-  background: #060b15;
-  color: #f4f1ea;
+  background: var(--gold-btn-bg);
+  color: #14100b;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -22,30 +23,30 @@
   text-transform: none;
 }
 .cartBtn.cartBtn:hover:not(:disabled) {
-  background: #1a2438;
+  background: var(--gold-btn-bg-hover);
   border: none;
-  color: #f4f1ea;
+  color: #14100b;
 }
 .cartBtn.cartBtn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-/* Solid dark button in light mode too, matching the dark-mode style.
+/* Gold button in light mode too, matching the standard gold button.
    This must beat the light-mode button unification in globals.css,
    which sets `main .btn-primary { background: transparent }` at
    (0,3,2) — the tripled class plus `main` scores (0,4,2) for the base
    rule and (0,6,2) on hover, so the background survives in light mode.
    Without this, the button rendered as bare text on the photo. */
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn {
-  background: #060b15;
+  background: var(--gold-btn-bg);
   border: none;
-  color: #f4f1ea;
+  color: #14100b;
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn:hover:not(:disabled) {
-  background: #1a2438;
+  background: var(--gold-btn-bg-hover);
   border: none;
-  color: #f4f1ea;
+  color: #14100b;
 }

@@ -3,8 +3,8 @@
    quiet: brand, name, price. No grain, no sheen, no hover zoom,
    no wishlist icon.
    Light mode: warm off-white card. Dark mode: the old dark card —
-   deep navy body, gold accents. The Add to Bag button is black with
-   light text and 2px corners in both themes. */
+   deep navy body, gold accents. The Add to Bag button is gold with
+   dark text in both themes, so it reads on any photo. */
 
 .card.card {
   position: relative;
