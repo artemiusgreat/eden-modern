@@ -10,6 +10,9 @@
   width: auto;
   height: 40px;
   flex: none;
+  /* Pushes the button to the right end of the price row, and keeps it
+     right-aligned if the row ever wraps on a very narrow card. */
+  margin-left: auto;
   padding: 0 1.1rem;
   border-radius: 2px;
   border: none;

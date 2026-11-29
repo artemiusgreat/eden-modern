@@ -230,7 +230,7 @@ export default function HomeView({
             </div>
             <MDBRow>
               {featuredProducts.slice(0, 4).map((p) => (
-                <MDBCol md="3" sm="6" className="mb-4" key={p.id}>
+                <MDBCol xl="3" lg="6" md="6" sm="6" className="mb-4" key={p.id}>
                   <ProductCard product={p} />
                 </MDBCol>
               ))}
