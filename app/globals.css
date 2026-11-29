@@ -440,22 +440,23 @@ html:not([data-theme='dark']) main .newsletter-shell.invalid {
 
 .product-badge {
   position: absolute;
-  top: 15px;
-  left: 15px;
+  top: 12px;
+  left: 12px;
   z-index: 2;
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
   font-weight: var(--fw-bold);
-  padding: 4px 10px;
-  border-radius: var(--radius-2);
+  padding: 5px 11px;
+  border-radius: 999px;
 }
+/* Discount badge: red pill, as on the reference card (-35%). */
 .badge-sale {
-  background: var(--brand-blue);
+  background: #c0392b;
   color: #ffffff;
 }
 html:not([data-theme='dark']) .badge-sale {
-  background: var(--brand-blue);
-  border: 1px solid var(--brand-blue);
+  background: #c0392b;
+  border: 1px solid #c0392b;
   color: #ffffff;
   text-shadow: none;
 }

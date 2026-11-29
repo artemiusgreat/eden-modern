@@ -7,9 +7,10 @@
   height: 48px;
   flex: none;
   padding: 0;
-  border-radius: 2px;
-  background: #060b15;
-  color: var(--ink);
+  border-radius: 8px;
+  border: none;
+  background: #0b1220;
+  color: #e3c98f;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -19,24 +20,25 @@
   text-transform: none;
 }
 .cartBtn.cartBtn:hover:not(:disabled) {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
+  background: #1a2438;
+  border: none;
+  color: #e3c98f;
 }
 .cartBtn.cartBtn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
+/* Solid dark button in light mode too, as on the reference card. */
 html:not([data-theme='dark']) .cartBtn.cartBtn {
-  background: transparent;
-  border-color: var(--line-strong);
-  color: var(--ink);
+  background: #0b1220;
+  border: none;
+  color: #e3c98f;
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) .cartBtn.cartBtn:hover:not(:disabled) {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
+  background: #1a2438;
+  border: none;
+  color: #e3c98f;
 }

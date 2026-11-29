@@ -20,17 +20,24 @@ function discountPct(p: StoreProduct): number | null {
   return null;
 }
 
+/** Brand from the WooCommerce pa_brand attribute, e.g. "Hugo Boss". */
+function brandName(p: StoreProduct): string | null {
+  const attr = p.attributes.find((a) => a.taxonomy === 'pa_brand');
+  return attr?.terms[0]?.name ?? null;
+}
+
 export default function ProductCard({ product, badge }: { product: StoreProduct; badge?: 'new' | 'bestseller' }) {
   const img = product.images[0];
   const { prices } = product;
   const rating = parseFloat(product.average_rating || '0');
   const pct = discountPct(product);
   const purchasable = isSellable(product);
+  const brand = brandName(product);
 
   return (
     <MDBCard className={`h-100 ${styles.card}`}>
       <div className={styles.media}>
-        <Link href={`/products/${product.slug}`} aria-label={product.name} className="position-relative">
+        <Link href={`/products/${product.slug}`} aria-label={product.name} className={styles.mediaLink}>
           {pct !== null ? (
             <span className="product-badge badge-sale">-{pct}%</span>
           ) : badge === 'new' ? (
@@ -42,10 +49,11 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
             <Image
               src={img.src}
               alt={img.alt || product.name}
-              width={500}
-              height={625}
+              width={800}
+              height={800}
               loading="lazy"
               sizes="(max-width: 768px) 50vw, 360px"
+              className={styles.mediaImg}
             />
           ) : (
             <span className={styles.noImage}>
@@ -54,27 +62,34 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
           )}
         </Link>
       </div>
-      <MDBCardBody className={`${styles.cardBody} p-3`}>
+      <MDBCardBody className={styles.cardBody}>
+        {brand && <p className={styles.brand}>{brand}</p>}
         <h3 className={styles.name}>
           <Link href={`/products/${product.slug}`}>{product.name}</Link>
         </h3>
-        <div className={styles.buyRow}>
-          <div className="d-flex align-items-baseline gap-2">
-            {product.on_sale ? (
-              <>
-                <span className="price-regular">
-                  {formatPrice(prices.regular_price, prices.currency_minor_unit, prices.currency_symbol)}
-                </span>
-                <span className="price-sale">
-                  {formatPrice(prices.sale_price, prices.currency_minor_unit, prices.currency_symbol)}
-                </span>
-              </>
-            ) : (
-              <span className="price-now">
-                {formatPrice(prices.price, prices.currency_minor_unit, prices.currency_symbol)}
-              </span>
-            )}
+        {rating > 0 && (
+          <div className={styles.ratingRow}>
+            <RatingStars rating={rating} />
+            <span>({product.review_count} {product.review_count === 1 ? 'Review' : 'Reviews'})</span>
           </div>
+        )}
+        <div className={styles.priceRow}>
+          {product.on_sale ? (
+            <>
+              <span className={styles.priceSale}>
+                {formatPrice(prices.sale_price, prices.currency_minor_unit, prices.currency_symbol)}
+              </span>
+              <span className={styles.priceRegular}>
+                {formatPrice(prices.regular_price, prices.currency_minor_unit, prices.currency_symbol)}
+              </span>
+            </>
+          ) : (
+            <span className={styles.priceNow}>
+              {formatPrice(prices.price, prices.currency_minor_unit, prices.currency_symbol)}
+            </span>
+          )}
+        </div>
+        <div className={styles.buyRow}>
           {product.type === 'variable' ? (
             <Link href={`/products/${product.slug}`} className={btnStyles.cartBtn} aria-label={`Select options for ${product.name}`}>
               <MDBIcon fas icon="list-check" />
