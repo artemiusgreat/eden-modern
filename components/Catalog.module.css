@@ -115,8 +115,9 @@
   border-bottom: 0;
 }
 .groupTitle.groupTitle {
-  font-family: var(--font-serif);
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
   color: var(--ink);
   margin-bottom: 0.9rem;
 }
@@ -187,7 +188,6 @@
   border-radius: 3px;
   color: var(--gold-soft);
   font-size: 0.85rem;
-  text-transform: uppercase;
   cursor: pointer;
 }
 .applyBtn.applyBtn:hover {
@@ -280,7 +280,6 @@
   color: var(--gold-soft);
   padding: 0.35rem 0.9rem;
   font-size: 0.8rem;
-  text-transform: uppercase;
   cursor: pointer;
 }
 .ddDone.ddDone:hover {
