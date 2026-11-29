@@ -1,16 +1,18 @@
 /* Full-width add-to-bag button used on product cards: prices sit above, this
    button spans the card below — the same layout on every screen size.
-   Doubled class (0,2,0) beats MDB's .btn-primary (0,1,0) without !important. */
+   Doubled class (0,2,0) beats MDB's .btn-primary (0,1,0) without !important.
+   The button is identical in both themes: black background, light text,
+   2px corners, matching the dark-mode style. */
 
 .cartBtn.cartBtn {
   width: 100%;
   height: 40px;
   flex: none;
   padding: 0;
-  border-radius: 8px;
+  border-radius: 2px;
   border: none;
-  background: #0b1220;
-  color: #e3c98f;
+  background: #060b15;
+  color: #f4f1ea;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -22,28 +24,28 @@
 .cartBtn.cartBtn:hover:not(:disabled) {
   background: #1a2438;
   border: none;
-  color: #e3c98f;
+  color: #f4f1ea;
 }
 .cartBtn.cartBtn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-/* Solid dark button in light mode too, as on the reference card.
+/* Solid dark button in light mode too, matching the dark-mode style.
    This must beat the light-mode button unification in globals.css,
    which sets `main .btn-primary { background: transparent }` at
    (0,3,2) — the tripled class plus `main` scores (0,4,2) for the base
    rule and (0,6,2) on hover, so the background survives in light mode.
    Without this, the button rendered as bare text on the photo. */
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn {
-  background: #0b1220;
+  background: #060b15;
   border: none;
-  color: #e3c98f;
+  color: #f4f1ea;
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn:hover:not(:disabled) {
   background: #1a2438;
   border: none;
-  color: #e3c98f;
+  color: #f4f1ea;
 }

@@ -3,7 +3,8 @@
    quiet: brand, name, price. No grain, no sheen, no hover zoom,
    no wishlist icon.
    Light mode: warm off-white card. Dark mode: the old dark card —
-   deep navy body, gold accents, black Add to Bag button. */
+   deep navy body, gold accents. The Add to Bag button is black with
+   light text and 2px corners in both themes. */
 
 .card.card {
   position: relative;
@@ -114,7 +115,7 @@
 }
 
 /* Add to Bag: a solid bar floating at the bottom of the image, shown
-   only on hover (desktop). It is inset 12px on every side, so the
+   only on hover (desktop). It is inset 16px on every side, so the
    photo shows around it in both themes. It stays focusable while
    hidden so keyboard users can tab to it — :focus-within reveals
    it — and it is always visible on touch devices, where there is
@@ -150,7 +151,7 @@
     transition: none;
   }
 }
-/* Button label: cart icon + "Add to Bag" text. */
+/* Button label: bag icon + "Add to Bag" text. */
 .cartLabel {
   display: inline;
   margin-left: 0.55rem;
@@ -200,16 +201,4 @@ html[data-theme='dark'] .priceRegular {
 }
 html[data-theme='dark'] .noImage {
   color: var(--faint);
-}
-/* Dark Add to Bag: black button, light text, as on the live site. */
-html[data-theme='dark'] .card .overlay button,
-html[data-theme='dark'] .card .overlay a {
-  background: #060b15;
-  color: #f4f1ea;
-  border-radius: 2px;
-}
-html[data-theme='dark'] .card .overlay button:hover:not(:disabled),
-html[data-theme='dark'] .card .overlay a:hover {
-  background: #1a2438;
-  color: #f4f1ea;
 }

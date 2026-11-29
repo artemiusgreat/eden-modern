@@ -74,7 +74,7 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
             className={btnStyles.cartBtn}
             ariaLabel={purchasable ? `Add ${product.name} to bag` : 'Out of stock'}
           >
-            <MDBIcon fas icon="cart-shopping" />
+            <MDBIcon fas icon="bag-shopping" />
             <span className={styles.cartLabel}>Add to Bag</span>
           </AddToCartButton>
           )}
