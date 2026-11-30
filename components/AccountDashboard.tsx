@@ -717,12 +717,6 @@ export default function AccountDashboard() {
             {tab === 'account' && <AccountTab />}
           </MDBCardBody>
         </MDBCard>
-        <p className={"small my-3 " + styles.muted}>
-          Need help?{' '}
-          <Link href="/contacts" className={styles.goldLink}>
-            Contact us
-          </Link>
-        </p>
       </MDBContainer>
     </>
   );

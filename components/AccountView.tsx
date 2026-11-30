@@ -132,12 +132,6 @@ export default function AccountView() {
                         </div>
                       </div>
                     ))}
-                    <p className="small mb-0 text-start">
-                      <span>Need help?</span>&nbsp;
-                      <Link href="/contacts" className="text-decoration-none text-gold">
-                        Contact us
-                      </Link>
-                    </p>
                   </MDBCol>
                 </MDBRow>
               </MDBCardBody>

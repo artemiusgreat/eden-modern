@@ -93,7 +93,6 @@
   border: 1px solid var(--line);
   border-radius: 3px;
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
-  padding: 0.5rem 0;
   z-index: 1050;
   opacity: 0;
   visibility: hidden;
@@ -139,10 +138,7 @@
 .menu .links .dropMenu .dropAll {
   border-top: 1px solid var(--line);
   margin-top: 0.4rem;
-  padding-top: 0.9rem;
   color: var(--gold-soft);
-  font-weight: 600;
-  font-size: 0.75rem;
 }
 /* Collapsed (mobile) menu: sub-links render as an indented static list. */
 @media (max-width: 1199.98px) {

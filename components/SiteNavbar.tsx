@@ -159,7 +159,7 @@ export default function SiteNavbar() {
                           onClick={closeAll}
                           className={l.highlight ? styles.dropAll : undefined}>
                           {l.name}
-                          {l.highlight && <MDBIcon fas icon="arrow-right" className="ms-1" />}
+                          {l.highlight && <MDBIcon fas icon="arrow-right" className="ms-2" />}
                         </Link>
                       ))}
                     </div>
