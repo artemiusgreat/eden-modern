@@ -205,7 +205,7 @@ export default function HomeView({
             {COLLECTIONS.map((collection) => {
               const image = collection.image;
               return (
-                <MDBCol md="3" sm="6" className="mb-4" key={collection.name}>
+                <MDBCol xl="3" lg="6" md="6" sm="6" className="mb-4" key={collection.name}>
                   <Link href={collection.href} className={styles.collectionCard}>
                     <div className={styles.collectionMedia}>
                       <img src={image} alt={collection.name} loading="lazy" />
