@@ -8,10 +8,12 @@ export default function InfoPageView({
   title,
   content,
   caption,
+  full,
 }: {
   title: string;
   content: string;
   caption?: string;
+  full?: boolean;
 }) {
   return (
     <>
@@ -22,6 +24,7 @@ export default function InfoPageView({
         ]}
         title={title}
         caption={caption}
+        full={full}
       />
       <MDBContainer className="py-5">
         <div className="prose-wp" dangerouslySetInnerHTML={{ __html: content }} />

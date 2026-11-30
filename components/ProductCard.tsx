@@ -91,9 +91,9 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
             )}
           </div>
           {product.type === 'variable' ? (
-            <Link href={`/products/${product.slug}`} className={btnStyles.cartBtn} aria-label={`Select options for ${product.name}`}>
+            <Link href={`/products/${product.slug}`} className={btnStyles.cartBtn} aria-label={`View ${product.name}`}>
               <MDBIcon fas icon="list-check" />
-              <span className={styles.cartLabel}>Select Options</span>
+              <span className={styles.cartLabel}>View</span>
             </Link>
           ) : (
             <AddToCartButton

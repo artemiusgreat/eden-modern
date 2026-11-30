@@ -367,6 +367,11 @@ html:not([data-theme='dark']) .menu .links .dropMenu .dropLabel {
 html:not([data-theme='dark']) .menu .links .dropMenu a:hover {
   background: rgba(31, 44, 68, 0.05);
 }
+html:not([data-theme='dark']) .menu .links .dropMenu .dropAll {
+  /* The separator above "Shop all" was var(--line) at 0.14 alpha —
+     barely visible on the white menu. */
+  border-top-color: rgba(31, 44, 68, 0.35);
+}
 html:not([data-theme='dark']) .searchShell {
   background: #ffffff;
   border-color: rgba(31, 44, 68, 0.2);

@@ -57,6 +57,7 @@ export default function BlogIndexView({
         ]}
         title="The Magazine"
         caption="Fragrance notes, skincare science and beauty rituals - from our editors."
+        full
       />
       <MDBContainer className="py-5">
         {posts.length === 0 ? (

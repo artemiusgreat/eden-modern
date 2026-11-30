@@ -106,13 +106,9 @@
 }
 .group {
   padding: 1.2rem 0;
-  border-bottom: 1px solid var(--line);
 }
 .group:first-child {
   padding-top: 0;
-}
-.group:last-child {
-  border-bottom: 0;
 }
 .groupTitle.groupTitle {
   font-family: var(--font-sans);

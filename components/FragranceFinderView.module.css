@@ -139,17 +139,19 @@ html:not([data-theme='dark']) .error {
 }
 
 html:not([data-theme='dark']) .searchBtn.searchBtn {
-  background: transparent;
-  border-color: var(--line-strong);
-  color: var(--ink);
+  /* Gold in light mode, like the other primary buttons — it was
+     transparent at rest and only turned dark navy on hover. */
+  background: var(--gold-btn-bg);
+  border-color: var(--gold-btn-border);
+  color: #ffffff;
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) .searchBtn.searchBtn:hover,
 html:not([data-theme='dark']) .searchBtn.searchBtn:focus {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
+  background: var(--gold-btn-bg-hover);
+  border-color: var(--gold-btn-border-hover);
+  color: #ffffff;
 }
 html:not([data-theme='dark']) .chip.chip {
   background: transparent;

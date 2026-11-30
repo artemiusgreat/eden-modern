@@ -27,7 +27,7 @@ export default async function ContactsPage() {
     );
   return (
     <>
-      <InfoPageView title={page.title} content={content} caption="Questions about a product or your order? We're here to help." />
+      <InfoPageView title={page.title} content={content} caption="Questions about a product or your order? We're here to help." full />
       <div className="container pb-5">
         <ContactForm />
       </div>

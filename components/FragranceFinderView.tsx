@@ -6,6 +6,7 @@ import { MDBBtn, MDBCol, MDBContainer, MDBRow, MDBSpinner } from 'mdb-react-ui-k
 import type { StoreProduct } from '@/lib/woo';
 import { productToGaItem, trackFinderResultClick, trackFinderSearch } from '@/lib/analytics';
 import ProductCard from './ProductCard';
+import PageHero from './PageHero';
 import styles from './FragranceFinderView.module.css';
 
 interface SearchResult {
@@ -59,6 +60,13 @@ export default function FragranceFinderView() {
 
   return (
     <>
+      <PageHero
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Product Finder' },
+        ]}
+        title="Product Finder"
+      />
       <section className={styles.banner}>
         <MDBContainer className={styles.bannerInner}>
           <p className={styles.kicker}>Product Finder</p>
