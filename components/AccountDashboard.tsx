@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { MDBContainer, MDBRow, MDBCol, MDBCard, MDBCardBody, MDBIcon } from 'mdb-react-ui-kit';
@@ -617,6 +617,32 @@ export default function AccountDashboard() {
   const [tab, setTab] = useState<Tab>('orders');
   const [signingOut, setSigningOut] = useState(false);
 
+  /* Top tab slider: the tab list scrolls horizontally; the arrows nudge
+     it and disable at the ends. */
+  const listRef = useRef<HTMLElement | null>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(false);
+  const updateArrows = () => {
+    const el = listRef.current;
+    if (!el) return;
+    setCanLeft(el.scrollLeft > 0);
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+  };
+  useEffect(() => {
+    updateArrows();
+    const el = listRef.current;
+    if (!el) return;
+    el.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    return () => {
+      el.removeEventListener('scroll', updateArrows);
+      window.removeEventListener('resize', updateArrows);
+    };
+  }, []);
+  const scrollTabs = (dir: 1 | -1) => {
+    listRef.current?.scrollBy({ left: dir * 220, behavior: 'smooth' });
+  };
+
   const signOut = async () => {
     if (signingOut) return;
     setSigningOut(true);
@@ -632,54 +658,71 @@ export default function AccountDashboard() {
   return (
     <>
       <MDBContainer className="py-5">
-        <MDBRow>
-          <MDBCol lg="3" className="mb-4 mb-lg-0">
-            <nav className={styles.sideNav} aria-label="Account sections">
-              {(
-                [
-                  ['orders', 'Orders', 'box-open'],
-                  ['addresses', 'Addresses', 'location-dot'],
-                  ['account', 'Account details', 'user'],
-                ] as const
-              ).map(([key, label, icon]) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-current={tab === key ? 'page' : undefined}
-                  className={`${styles.sideItem} ${tab === key ? styles.sideActive : ''}`}
-                  onClick={() => setTab(key)}
-                >
-                  <MDBIcon fas fixed icon={icon} className={styles.sideIcon} />
-                  {label}
-                </button>
-              ))}
+        <div className={styles.tabSlider}>
+          <button
+            type="button"
+            className={styles.sliderArrow}
+            aria-label="Scroll account menu left"
+            onClick={() => scrollTabs(-1)}
+            disabled={!canLeft}
+          >
+            <MDBIcon fas icon="chevron-left" />
+          </button>
+          <nav className={styles.tabList} ref={listRef} aria-label="Account sections">
+            {(
+              [
+                ['orders', 'Orders', 'box-open'],
+                ['addresses', 'Addresses', 'location-dot'],
+                ['account', 'Account details', 'user'],
+              ] as const
+            ).map(([key, label, icon]) => (
               <button
+                key={key}
                 type="button"
-                className={styles.sideItem}
-                onClick={signOut}
-                disabled={signingOut}
+                aria-current={tab === key ? 'page' : undefined}
+                className={`${styles.sideItem} ${tab === key ? styles.sideActive : ''}`}
+                onClick={(e) => {
+                  setTab(key);
+                  e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                }}
               >
-                <MDBIcon fas fixed icon="arrow-right-from-bracket" className={styles.sideIcon} />
-                {signingOut ? 'Signing out…' : 'Sign out'}
+                <MDBIcon fas fixed icon={icon} className={styles.sideIcon} />
+                {label}
               </button>
-            </nav>
-          </MDBCol>
-          <MDBCol lg="9">
-          <MDBCard className={styles.card}>
-            <MDBCardBody className={`${styles.cardBody} p-4 p-md-5`}>
-              {tab === 'orders' && <OrdersTab />}
-              {tab === 'addresses' && <AddressesTab />}
-              {tab === 'account' && <AccountTab />}
-            </MDBCardBody>
-          </MDBCard>
-          <p className={"small my-3 " + styles.muted}>
-            Need help?{' '}
-            <Link href="/contacts" className={styles.goldLink}>
-              Contact us
-            </Link>
-          </p>
-        </MDBCol>
-        </MDBRow>
+            ))}
+            <button
+              type="button"
+              className={styles.sideItem}
+              onClick={signOut}
+              disabled={signingOut}
+            >
+              <MDBIcon fas fixed icon="arrow-right-from-bracket" className={styles.sideIcon} />
+              {signingOut ? 'Signing out…' : 'Sign out'}
+            </button>
+          </nav>
+          <button
+            type="button"
+            className={styles.sliderArrow}
+            aria-label="Scroll account menu right"
+            onClick={() => scrollTabs(1)}
+            disabled={!canRight}
+          >
+            <MDBIcon fas icon="chevron-right" />
+          </button>
+        </div>
+        <MDBCard className={styles.card}>
+          <MDBCardBody className={`${styles.cardBody} p-4 p-md-5`}>
+            {tab === 'orders' && <OrdersTab />}
+            {tab === 'addresses' && <AddressesTab />}
+            {tab === 'account' && <AccountTab />}
+          </MDBCardBody>
+        </MDBCard>
+        <p className={"small my-3 " + styles.muted}>
+          Need help?{' '}
+          <Link href="/contacts" className={styles.goldLink}>
+            Contact us
+          </Link>
+        </p>
       </MDBContainer>
     </>
   );

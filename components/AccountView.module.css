@@ -76,10 +76,56 @@
 
 /* ---------- Account sidebar nav (signed-in dashboard) ----------
    Vertical menu on desktop; horizontal scrollable row on mobile. */
-.sideNav {
+/* Account menu as a top slider: a horizontally scrollable tab row with
+   an arrow button at each end. The arrows nudge the list and disable at
+   the ends; the scrollbar is hidden because the arrows do the scrolling. */
+.tabSlider {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.tabList {
+  display: flex;
+  align-items: center;
   gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  scroll-behavior: smooth;
+}
+.tabList::-webkit-scrollbar {
+  display: none;
+}
+/* Slider items keep the old sidebar button look, but sit in a row and
+   never shrink, so the list scrolls instead of squeezing them. */
+.tabList .sideItem.sideItem {
+  flex: none;
+  width: auto;
+  white-space: nowrap;
+}
+.sliderArrow.sliderArrow {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sliderArrow.sliderArrow:hover:not(:disabled) {
+  border-color: var(--gold-soft);
+  color: var(--gold);
+}
+.sliderArrow.sliderArrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 .sideItem.sideItem {
   display: flex;
@@ -112,16 +158,6 @@
 .sideIcon {
   color: var(--gold);
   font-size: 0.95rem;
-}
-@media (max-width: 991.98px) {
-  .sideNav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-  .sideItem.sideItem {
-    width: auto;
-  }
 }
 
 /* Dark-theme form fields (MDB's .form-control defaults to white). */
