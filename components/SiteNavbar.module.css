@@ -255,6 +255,12 @@
   width: 100%;
 }
 .menu:global(.navbar-collapse) {
+  order: 3;
+}
+.navbarInner .actions {
+  order: 2;
+}
+.navbarInner .toggler {
   order: 1;
 }
 
