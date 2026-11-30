@@ -15,6 +15,7 @@
   align-items: center;
   width: 100%;
   padding: 0.65rem;
+  gap: 0.5rem;
 }
 
 .navbarInner .brand {
@@ -184,7 +185,7 @@
 }
 
 /* (0,2,0) beats MDB's .btn / .btn-link (0,1,0). */
-.actions .iconBtn {
+.navbarInner .iconBtn {
   color: var(--ink);
   font-size: 1.28rem;
   min-width: 46px;
@@ -196,10 +197,9 @@
   position: relative;
   flex-shrink: 0;
   border: 1px solid var(--line-strong);
-
 }
-.actions .iconBtn:hover,
-.actions .iconBtn:focus-visible {
+.navbarInner .iconBtn:hover,
+.navbarInner .iconBtn:focus-visible {
   border-color: var(--gold-soft);
   color: var(--gold);
   background-color: transparent;
@@ -218,13 +218,14 @@
 /* The search and actions live outside the collapsible menu, so they stay
    visible on mobile: icons in the top row next to the brand, search on
    its own full-width row below, nav links in the collapse. */
-.navbarInner > .actions {
+.navbarInner .actions {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  flex-grow: 1;
 }
-.navbarInner > .searchShell {
+.navbarInner .searchShell {
   flex: 1 1 100%;
   min-height: 46px;
 }
@@ -243,6 +244,9 @@
 .menu:global(.navbar-collapse .collapse-content) {
   width: 100%;
 }
+.menu:global(.navbar-collapse) {
+  order: 1;
+}
 
 /* Desktop: one clean row — brand | links | search+actions pinned right.
    The search and actions are earlier in the DOM (so they stay visible on
@@ -256,28 +260,30 @@
     gap: 1.75rem;
     flex: 1 1 auto;
     min-width: 0;
-    order: 2;
+    order: 1;
   }
   .menu .links {
     flex-direction: row;
     align-items: center;
+    justify-content: center;
     flex-wrap: nowrap;
     padding: 0;
     margin: 0;
     flex-shrink: 1;
     min-width: 0;
   }
-  .navbarInner > .searchShell {
-    flex: 0 1 280px;
+  .navbarInner .searchShell {
+    height: 46px;
     min-width: 195px;
     max-width: 320px;
     margin: 0;
-    order: 3;
   }
-  .navbarInner > .actions {
+  .navbarInner .actions {
     padding: 0;
-    flex-shrink: 0;
-    order: 4;
+    flex-shrink: 1;
+  }
+  .navbarInner .toggler {
+    display: none;
   }
 }
 
@@ -331,7 +337,7 @@ html:not([data-theme='dark']) .navbar {
 }
 html:not([data-theme='dark']) .menu .links .navLink,
 html:not([data-theme='dark']) .navbarInner .brand,
-html:not([data-theme='dark']) .actions .iconBtn,
+html:not([data-theme='dark']) .navbarInner .iconBtn,
 html:not([data-theme='dark']) .navbarInner :global(.navbar-toggler.navbar-toggler) {
   color: #202a3d;
 }
@@ -375,11 +381,11 @@ html:not([data-theme='dark']) .searchShell .searchBtn:hover {
   background: #e5ebf5;
   color: #202a3d;
 }
-html:not([data-theme='dark']) .actions .iconBtn {
+html:not([data-theme='dark']) .navbarInner .iconBtn {
   border-color: rgba(31, 44, 68, 0.2);
 }
-html:not([data-theme='dark']) .actions .iconBtn:hover,
-html:not([data-theme='dark']) .actions .iconBtn:focus-visible {
+html:not([data-theme='dark']) .navbarInner .iconBtn:hover,
+html:not([data-theme='dark']) .navbarInner .iconBtn:focus-visible {
   border-color: #a27e29;
   color: #9f7722;
 }

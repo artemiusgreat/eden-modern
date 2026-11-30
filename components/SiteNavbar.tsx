@@ -130,11 +130,74 @@ export default function SiteNavbar() {
             Indemos<small>Beauty & Fragrance</small>
           </MDBNavbarBrand>
         </Link>
-        {/* Search and actions sit outside the collapsible menu so they
-            stay visible on mobile: icons in the top row, search full-width
-            below, nav links in the collapse. Desktop order rules in the
-            stylesheet put them back into one row. */}
+        <MDBNavbarToggler
+          aria-controls="lux-navbar"
+          aria-expanded={open}
+          aria-label="Toggle navigation"
+          onClick={() => setOpen(!open)}
+          className={"ms-auto " + styles.iconBtn + " " + styles.toggler}>
+          <MDBIcon fas icon="bars" />
+        </MDBNavbarToggler>
+        <MDBCollapse navbar open={open} id="lux-navbar" className={styles.menu}>
+          <MDBNavbarNav className={`${styles.links} w-auto`}>
+            {MENU.map((entry) => (
+              <MDBNavbarItem key={entry.name} className={styles.dropWrap}>
+                <Link href={entry.href}>
+                  <MDBNavbarLink tag="span" className={styles.navLink} onClick={closeAll}>
+                    {entry.name}
+                    <MDBIcon fas icon="chevron-down" className={"ms-2 " + styles.chevronSm} />
+                  </MDBNavbarLink>
+                </Link>
+                <div className={styles.dropMenu}>
+                  {entry.groups.map((g, gi) => (
+                    <div key={gi} className={styles.dropGroup}>
+                      {g.label && <p className={styles.dropLabel}>{g.label}</p>}
+                      {g.links.map((l) => (
+                        <Link
+                          key={l.name}
+                          href={l.href}
+                          onClick={closeAll}
+                          className={l.highlight ? styles.dropAll : undefined}>
+                          {l.name}
+                          {l.highlight && <MDBIcon fas icon="arrow-right" className="ms-1" />}
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </MDBNavbarItem>
+            ))}
+            <MDBNavbarItem>
+              <Link href="/product-finder">
+                <MDBNavbarLink tag="span" className={styles.navLink} onClick={closeAll}>
+                  Finder
+                </MDBNavbarLink>
+              </Link>
+            </MDBNavbarItem>
+            <MDBNavbarItem>
+              <Link href="/magazine">
+                <MDBNavbarLink tag="span" className={styles.navLink} onClick={closeAll}>
+                  Magazine
+                </MDBNavbarLink>
+              </Link>
+            </MDBNavbarItem>
+          </MDBNavbarNav>
+        </MDBCollapse>
         <div className={styles.actions}>
+          <form className={styles.searchShell} role="search" onSubmit={submitSearch}>
+            <MDBInputGroup>
+              <input
+                type="search"
+                className="form-control h-100"
+                placeholder="Search products"
+                aria-label="Search products"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)} />
+              <button type="submit" className={styles.searchBtn}>
+                <MDBIcon fas icon="magnifying-glass" />
+              </button>
+            </MDBInputGroup>
+          </form>
           <MDBBtn
             color="link"
             className={styles.iconBtn}
@@ -142,11 +205,6 @@ export default function SiteNavbar() {
             onClick={toggleTheme}>
             <MDBIcon fas icon={theme === 'dark' ? 'sun' : 'moon'} />
           </MDBBtn>
-          <Link href="/account" onClick={closeAll}>
-            <MDBBtn tag="span" color="link" className={styles.iconBtn} aria-label="My account">
-              <MDBIcon far icon="user" />
-            </MDBBtn>
-          </Link>
           <MDBBtn
             color="link"
             className={`${styles.iconBtn} px-2`}
@@ -163,73 +221,6 @@ export default function SiteNavbar() {
             )}
           </MDBBtn>
         </div>
-        <MDBNavbarToggler
-          aria-controls="lux-navbar"
-          aria-expanded={open}
-          aria-label="Toggle navigation"
-          onClick={() => setOpen(!open)}
-          className="ms-auto">
-          <MDBIcon fas icon="bars" />
-        </MDBNavbarToggler>
-        <form className={styles.searchShell} role="search" onSubmit={submitSearch}>
-          <MDBInputGroup>
-            <input
-              type="search"
-              className="form-control h-100"
-              placeholder="Search products"
-              aria-label="Search products"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)} />
-            <button type="submit" className={styles.searchBtn}>
-              <MDBIcon fas icon="magnifying-glass" />
-            </button>
-          </MDBInputGroup>
-        </form>
-        <MDBCollapse navbar open={open} id="lux-navbar" className={styles.menu}>
-            <MDBNavbarNav className={`${styles.links} w-auto`}>
-              {MENU.map((entry) => (
-                <MDBNavbarItem key={entry.name} className={styles.dropWrap}>
-                  <Link href={entry.href}>
-                    <MDBNavbarLink tag="span" className={styles.navLink} onClick={closeAll}>
-                      {entry.name}
-                      <MDBIcon fas icon="chevron-down" className={"ms-2 " + styles.chevronSm} />
-                    </MDBNavbarLink>
-                  </Link>
-                  <div className={styles.dropMenu}>
-                    {entry.groups.map((g, gi) => (
-                      <div key={gi} className={styles.dropGroup}>
-                        {g.label && <p className={styles.dropLabel}>{g.label}</p>}
-                        {g.links.map((l) => (
-                          <Link
-                            key={l.name}
-                            href={l.href}
-                            onClick={closeAll}
-                            className={l.highlight ? styles.dropAll : undefined}>
-                            {l.name}
-                            {l.highlight && <MDBIcon fas icon="arrow-right" className="ms-1" />}
-                          </Link>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                </MDBNavbarItem>
-              ))}
-              <MDBNavbarItem>
-                <Link href="/product-finder">
-                  <MDBNavbarLink tag="span" className={styles.navLink} onClick={closeAll}>
-                    Finder
-                  </MDBNavbarLink>
-                </Link>
-              </MDBNavbarItem>
-              <MDBNavbarItem>
-                <Link href="/magazine">
-                  <MDBNavbarLink tag="span" className={styles.navLink} onClick={closeAll}>
-                    Magazine
-                  </MDBNavbarLink>
-                </Link>
-              </MDBNavbarItem>
-            </MDBNavbarNav>
-        </MDBCollapse>
       </div>
     </MDBNavbar>
   );
