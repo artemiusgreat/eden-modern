@@ -25,13 +25,15 @@ const STEPS = [
 ];
 
 const BRANDS = [
-  // Product photography downloaded from The Perfume Spot; source URLs are documented beside the assets.
-  { name: 'Yves Saint Laurent', image: '/images/brands/yves-saint-laurent-fragrances.png', href: '/catalog?pa_brand=yves-saint-laurent', sub: 'Designer fragrance · beauty' },
-  { name: 'Parfums de Marly', image: '/images/brands/parfums-de-marly-fragrances.png', href: '/catalog?pa_brand=parfums-de-marly', sub: 'French niche perfumery' },
-  { name: 'Afnan', image: '/images/brands/afnan-fragrances.png', href: '/catalog?pa_brand=afnan', sub: 'Contemporary Arabian scents' },
-  { name: 'Prada', image: '/images/brands/prada-fragrances.webp', href: '/catalog?pa_brand=prada', sub: 'Designer fragrance · beauty' },
-  { name: 'Dior', image: '/images/brands/dior-jadore.webp', href: '/catalog?pa_brand=christian-dior', sub: 'Parisian fashion · fragrance' },
-  { name: 'Hermès', image: '/images/brands/hermes-twilly.webp', href: '/catalog?pa_brand=hermes', sub: 'Luxury goods · fragrance' },
+  // Brand product shots uploaded by Sonia (commit b2388e1); all square.
+  // Prada has two shots — Brand-Prada.jpg (Paradoxe) is the card image;
+  // Brand-Prada-Green.jpg is spare for now.
+  { name: 'Yves Saint Laurent', image: '/images/brands/Brand-YSL.jpg', href: '/catalog?pa_brand=yves-saint-laurent', sub: 'Designer fragrance · beauty' },
+  { name: 'Parfums de Marly', image: '/images/brands/Brand-Marly.jpg', href: '/catalog?pa_brand=parfums-de-marly', sub: 'French niche perfumery' },
+  { name: 'Afnan', image: '/images/brands/Brand-Afnan.jpg', href: '/catalog?pa_brand=afnan', sub: 'Contemporary Arabian scents' },
+  { name: 'Prada', image: '/images/brands/Brand-Prada.jpg', href: '/catalog?pa_brand=prada', sub: 'Designer fragrance · beauty' },
+  { name: 'Dior', image: '/images/brands/Brand-Jadore.jpg', href: '/catalog?pa_brand=christian-dior', sub: 'Parisian fashion · fragrance' },
+  { name: 'Hermès', image: '/images/brands/Brand-Hermes.jpg', href: '/catalog?pa_brand=hermes', sub: 'Luxury goods · fragrance' },
 ];
 
 /* Shop-by-intent cards, right under the hero (cf. theperfumespot.com).
