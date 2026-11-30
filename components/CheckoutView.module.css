@@ -438,8 +438,10 @@
   cursor: pointer;
 }
 .calcBtn:hover:not(:disabled) {
-  background: var(--gold-soft);
-  color: #14100a;
+  background: var(--gold-btn-bg);
+  border-color: var(--gold-btn-border);
+  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
+  color: #ffffff;
 }
 .calcBtn:disabled {
   opacity: 0.55;

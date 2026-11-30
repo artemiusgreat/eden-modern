@@ -8,9 +8,9 @@ export interface HeroCrumb {
 }
 
 /**
- * Unified page subheader used across the whole app:
- * left-aligned, breadcrumbs above the heading, optional caption below,
- * even 1rem vertical rhythm.
+ * Unified page subheader used across the whole app: breadcrumbs only,
+ * kept short — no heading, divider or caption. The page's own content
+ * carries the title; the hero is just the trail back.
  */
 export default function PageHero({
   crumbs,
@@ -21,10 +21,14 @@ export default function PageHero({
   title: string;
   caption?: ReactNode;
 }) {
+  // title / caption are kept in the props so existing callers don't
+  // change; the hero no longer renders them.
+  void title;
+  void caption;
   return (
     <div className="info-hero">
-      <MDBContainer className="py-5">
-        <MDBBreadcrumb className="mb-3">
+      <MDBContainer className="py-3">
+        <MDBBreadcrumb className="mb-0">
           {crumbs.map((c, i) => {
             const last = i === crumbs.length - 1;
             return c.href && !last ? (
@@ -38,9 +42,6 @@ export default function PageHero({
             );
           })}
         </MDBBreadcrumb>
-        <h1 className="font-serif page-hero-title">{title}</h1>
-        <div className="divider-gold page-hero-divider" aria-hidden="true" />
-        {caption ? <p className="page-hero-caption">{caption}</p> : null}
       </MDBContainer>
     </div>
   );

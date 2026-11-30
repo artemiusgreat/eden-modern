@@ -180,19 +180,22 @@
 .priceDash {
   color: var(--muted);
 }
+/* Gold Apply button in both themes, matching the other gold buttons. */
 .applyBtn.applyBtn {
   width: 100%;
   padding: 0.6rem;
-  background: transparent;
-  border: 1px solid var(--gold-soft);
+  background: var(--gold-btn-bg);
+  border: 1px solid var(--gold-btn-border);
   border-radius: 3px;
-  color: var(--gold-soft);
+  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
+  color: #ffffff;
   font-size: 0.85rem;
   cursor: pointer;
 }
 .applyBtn.applyBtn:hover {
-  background: var(--gold-soft);
-  color: #0a0f1a;
+  background: var(--gold-btn-bg-hover);
+  border-color: var(--gold-btn-border-hover);
+  color: #ffffff;
 }
 
 /* ---------- Attribute multiselect dropdown (long groups) ---------- */
@@ -283,8 +286,10 @@
   cursor: pointer;
 }
 .ddDone.ddDone:hover {
-  background: var(--gold-soft);
-  color: #0a0f1a;
+  background: var(--gold-btn-bg);
+  border-color: var(--gold-btn-border);
+  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
+  color: #ffffff;
 }
 
 /* ---------- Toolbar ---------- */
@@ -396,9 +401,10 @@
   color: var(--gold-soft);
 }
 .pageCurrent.pageCurrent {
-  background: var(--gold-soft);
-  border-color: var(--gold-soft);
-  color: #0a0f1a;
+  background: var(--gold-btn-bg);
+  border-color: var(--gold-btn-border);
+  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
+  color: #ffffff;
 }
 .pageCurrent.pageCurrent:hover {
   color: #0a0f1a;
@@ -583,7 +589,6 @@ button.pageLink {
 }
 .faintIcon { color: var(--faint); }
 
-html:not([data-theme='dark']) .applyBtn.applyBtn,
 html:not([data-theme='dark']) .ddBtn.ddBtn,
 html:not([data-theme='dark']) .catBtn.catBtn {
   background: #ffffff;
@@ -598,7 +603,6 @@ html:not([data-theme='dark']) .ddSearch.ddSearch,
 html:not([data-theme='dark']) .priceRow input {
   background: #ffffff;
 }
-html:not([data-theme='dark']) .applyBtn.applyBtn:hover,
 html:not([data-theme='dark']) .ddBtn.ddBtn:hover,
 html:not([data-theme='dark']) .catBtn.catBtn:hover,
 html:not([data-theme='dark']) .catBtnSelected.catBtnSelected {

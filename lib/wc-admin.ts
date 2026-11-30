@@ -8,9 +8,13 @@ import { env } from './env';
  * Auth flow (via "JWT Authentication for WP REST API" plugin):
  *   1. User signs in via /api/auth/login -> POST /wp-json/jwt-auth/v1/token
  *      with username/password -> JWT stored in httpOnly `eden_jwt` cookie.
- *   2. getSessionCustomer() reads the JWT from the cookie, verifies the
- *      HS256 signature with WP_API_TOKEN (must match wp-config.php),
- *      and extracts the WP user id from the token payload (data.user.id).
+ *   2. getSessionCustomer() reads the JWT from the cookie and resolves it
+ *      to a WP user id. It first verifies the HS256 signature locally
+ *      with WP_API_TOKEN (must match wp-config.php) — but a drifted local
+ *      secret would reject every fresh login as 'session_invalid' even
+ *      though WordPress issued a valid token, so on local failure it
+ *      falls back to asking WordPress itself: /wp/v2/users/me validates
+ *      the Bearer token with the plugin's own secret and returns the user.
  *   3. A WC customer id IS the WP user id, so /wc/v3/customers/{id} and
  *      /orders?customer={id} are addressed directly. The ?search= username
  *      lookup remains as a fallback.
@@ -96,8 +100,17 @@ export async function getSessionCustomer(): Promise<SessionResolution> {
   const cached = sessionCache.get(token);
   if (cached && cached.expires > Date.now()) return cached.resolution;
 
+  // Resolve the token to a WP user id. First try the fast local HS256
+  // check against WP_API_TOKEN. If that fails, the local secret has
+  // drifted from wp-config.php's JWT_AUTH_SECRET_KEY — which rejects
+  // every fresh login as 'session_invalid' even though WordPress issued
+  // a valid token (the sign-in itself succeeds, the cookie is set, the
+  // dashboard renders, and then every tab reports "Session expired").
+  // So fall back to asking WordPress itself: /wp/v2/users/me validates
+  // the Bearer token with the plugin's own secret and returns the user.
   let userId: number | null = null;
   let username: string | null = null;
+  let locallyVerified = false;
   try {
     const payload = jwt.verify(token, jwtSecret(), { algorithms: ["HS256"] }) as {
       data?: { user?: { id?: number | string; user_nicename?: string } };
@@ -108,8 +121,27 @@ export async function getSessionCustomer(): Promise<SessionResolution> {
     const parsedId = rawId != null ? Number(rawId) : NaN;
     userId = Number.isInteger(parsedId) && parsedId > 0 ? parsedId : null;
     username = payload.data?.user?.user_nicename ?? null;
+    locallyVerified = userId != null;
   } catch {
-    return cacheResolution(token, { id: null, reason: 'session_invalid' });
+    locallyVerified = false;
+  }
+
+  if (!locallyVerified) {
+    try {
+      const me = await fetch(`${wcUrl()}/wp-json/wp/v2/users/me`, {
+        headers: { Authorization: `Bearer ${token}`, ...UA },
+        cache: 'no-store',
+      });
+      if (!me.ok) {
+        return cacheResolution(token, { id: null, reason: 'session_invalid' });
+      }
+      const profile = (await me.json()) as { id?: number | string; slug?: string };
+      const parsedId = Number(profile?.id);
+      userId = Number.isInteger(parsedId) && parsedId > 0 ? parsedId : null;
+      username = profile?.slug ?? null;
+    } catch {
+      return cacheResolution(token, { id: null, reason: 'session_invalid' });
+    }
   }
 
   if (!userId) {

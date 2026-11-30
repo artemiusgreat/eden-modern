@@ -46,7 +46,11 @@ export async function POST(req: Request) {
     const out = NextResponse.json({ ok: true });
     out.cookies.set(JWT_COOKIE, data.token, {
       httpOnly: true,
-      secure: true,
+      // Secure only in production: a Secure cookie is never sent over
+      // plain http://localhost, so local sign-in would silently lose its
+      // session in some browsers. The live site is HTTPS, so it stays
+      // Secure there.
+      secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       path: '/',
       maxAge: JWT_COOKIE_MAX_AGE,

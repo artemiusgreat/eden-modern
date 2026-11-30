@@ -3,8 +3,8 @@
    the price. Always visible.
    Doubled class (0,2,0) beats MDB's .btn-primary (0,1,0) without !important.
    Gold in both themes, using the app's standard gold-button tokens, so it
-   reads on any photo — black packaging included. Dark text on the gold
-   gradient: 9.65:1 on the light end, 5.88:1 on the deep end. */
+   reads on any photo — black packaging included. White text on the
+   deepened gold gradient: 4.75:1–5.92:1. */
 
 .cartBtn.cartBtn {
   width: auto;
@@ -17,7 +17,7 @@
   border-radius: 2px;
   border: none;
   background: var(--gold-btn-bg);
-  color: #14100b;
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -29,7 +29,7 @@
 .cartBtn.cartBtn:hover:not(:disabled) {
   background: var(--gold-btn-bg-hover);
   border: none;
-  color: #14100b;
+  color: #ffffff;
 }
 .cartBtn.cartBtn:disabled {
   opacity: 0.35;
@@ -45,12 +45,12 @@
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn {
   background: var(--gold-btn-bg);
   border: none;
-  color: #14100b;
+  color: #ffffff;
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn:hover:not(:disabled) {
   background: var(--gold-btn-bg-hover);
   border: none;
-  color: #14100b;
+  color: #ffffff;
 }

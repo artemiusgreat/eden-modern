@@ -168,8 +168,8 @@
   transition: all 0.2s ease;
 }
 .varBtnSelected {
-  background: linear-gradient(135deg, #d9b46c, #b08a2e);
-  color: #14100b;
+  background: var(--gold-btn-bg);
+  color: #ffffff;
   border-color: #d9b46c;
 }
 
@@ -207,19 +207,19 @@ html:not([data-theme='dark']) .varBtnSelected:hover {
 html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold) {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  /* Dark text on the gold gradient: white was 1.96:1 on its light end. */
-  color: #14100b;
+  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
+  color: #ffffff;
   text-shadow: none;
 }
 html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold:hover:not(:disabled)) {
   background: var(--gold-btn-bg-hover);
   border-color: var(--gold-btn-border-hover);
-  color: #14100b;
+  color: #ffffff;
 }
 html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold:disabled) {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  color: #14100b;
+  color: #ffffff;
   opacity: 0.6;
   cursor: not-allowed;
 }
