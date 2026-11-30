@@ -126,18 +126,18 @@
 /* Line price: same sans style as the product card sale price —
    1rem, weight 400, gold in dark mode. */
 .itemPrice {
-  font-family: var(--font-sans);
+  font-family: var(--font-prata);
   font-size: 1rem;
   font-weight: 400;
   color: var(--gold-soft);
 }
 .subtotalLabel {
-  font-family: var(--font-card-title);
+  font-family: var(--font-prata);
 }
 /* Subtotal: same sans price style, kept larger for hierarchy. */
 .totalPrice {
   font-size: 1.3rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-prata);
   font-weight: 400;
   color: var(--gold-soft);
 }

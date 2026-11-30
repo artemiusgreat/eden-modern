@@ -262,9 +262,9 @@ function OrdersTab() {
         <div key={o.id} className={styles.orderWrap}>
           <button type="button" className={styles.orderRow} onClick={() => toggle(o.id)} aria-expanded={openId === o.id}>
             <span className={styles.orderMain}>
-              <strong className={styles.orderNum}>Order #{o.number}</strong>
+              <strong className={styles.orderNum}>Order {o.number}</strong>
               <span className={styles.orderMeta}>
-                {fmtDate(o.date)} · {o.items.reduce((n, i) => n + i.quantity, 0)} items
+                {fmtDate(o.date)}
               </span>
             </span>
             <span className={styles.orderSide}>
@@ -285,9 +285,9 @@ function OrdersTab() {
                       <h4 className={styles.detailH}>Items</h4>
                       {detail.items.map((it: any, i: number) => (
                         <div key={i} className={styles.lineItem}>
-                          <span>
+                          <strong>
                             {it.name} <span className={styles.muted}>× {it.quantity}</span>
-                          </span>
+                          </strong>
                           <span>{money(it.total, detail.currency)}</span>
                         </div>
                       ))}
@@ -320,7 +320,7 @@ function OrdersTab() {
                     <div className={styles.detailGrid}>
                       {detail.shipping?.address_1 && (
                         <div>
-                          <h4 className={styles.detailH}>Ship to</h4>
+                          <h4 className={styles.detailH}>Shipping address</h4>
                           <p className={styles.addrText}>
                             {detail.shipping.first_name} {detail.shipping.last_name}
                             <br />
@@ -333,7 +333,7 @@ function OrdersTab() {
                       )}
                       {detail.billing?.address_1 && (
                         <div>
-                          <h4 className={styles.detailH}>Bill to</h4>
+                          <h4 className={styles.detailH}>Billing address</h4>
                           <p className={styles.addrText}>
                             {detail.billing.first_name} {detail.billing.last_name}
                             <br />

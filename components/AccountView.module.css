@@ -303,6 +303,7 @@
 }
 
 .orderTotal {
+  font-weight: 300;
   font-family: var(--font-price);
   font-size: 1.05rem;
   color: var(--gold);
@@ -382,6 +383,10 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 0.92rem;
   color: var(--ink);
+}
+
+.lineItem:last-child {
+  border: 0;
 }
 
 .lineTotal {
