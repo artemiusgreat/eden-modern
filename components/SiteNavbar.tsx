@@ -76,6 +76,7 @@ const MENU: MenuEntry[] = [
         links: [
           { name: 'Bath & Body', href: '/catalog?category=bath-body' },
           { name: 'Lotions & Moisturizers', href: '/catalog?category=lotions-moisturizers' },
+          { name: 'Shop all skincare', href: '/catalog?category=skin-care-cosmetics', highlight: true },
         ],
       },
     ],
@@ -129,6 +130,39 @@ export default function SiteNavbar() {
             Indemos<small>Beauty & Fragrance</small>
           </MDBNavbarBrand>
         </Link>
+        {/* Search and actions sit outside the collapsible menu so they
+            stay visible on mobile: icons in the top row, search full-width
+            below, nav links in the collapse. Desktop order rules in the
+            stylesheet put them back into one row. */}
+        <div className={styles.actions}>
+          <MDBBtn
+            color="link"
+            className={styles.iconBtn}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            onClick={toggleTheme}>
+            <MDBIcon fas icon={theme === 'dark' ? 'sun' : 'moon'} />
+          </MDBBtn>
+          <Link href="/account" onClick={closeAll}>
+            <MDBBtn tag="span" color="link" className={styles.iconBtn} aria-label="My account">
+              <MDBIcon far icon="user" />
+            </MDBBtn>
+          </Link>
+          <MDBBtn
+            color="link"
+            className={`${styles.iconBtn} px-2`}
+            aria-label="Open shopping bag"
+            onClick={() => {
+              closeAll();
+              setDrawerOpen(true);
+            }}>
+            <MDBIcon fas icon="bag-shopping" />
+            {cart && cart.items_count > 0 && (
+              <MDBBadge color="danger" className={`ms-2 position-static ${styles.cartCount}`}>
+                {cart.items_count}
+              </MDBBadge>
+            )}
+          </MDBBtn>
+        </div>
         <MDBNavbarToggler
           aria-controls="lux-navbar"
           aria-expanded={open}
@@ -137,8 +171,21 @@ export default function SiteNavbar() {
           className="ms-auto">
           <MDBIcon fas icon="bars" />
         </MDBNavbarToggler>
+        <form className={styles.searchShell} role="search" onSubmit={submitSearch}>
+          <MDBInputGroup>
+            <input
+              type="search"
+              className="form-control h-100"
+              placeholder="Search products"
+              aria-label="Search products"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)} />
+            <button type="submit" className={styles.searchBtn}>
+              <MDBIcon fas icon="magnifying-glass" />
+            </button>
+          </MDBInputGroup>
+        </form>
         <MDBCollapse navbar open={open} id="lux-navbar" className={styles.menu}>
-          <div className={`d-flex align-items-center ${styles.menuRow}`}>
             <MDBNavbarNav className={`${styles.links} w-auto`}>
               {MENU.map((entry) => (
                 <MDBNavbarItem key={entry.name} className={styles.dropWrap}>
@@ -182,55 +229,6 @@ export default function SiteNavbar() {
                 </Link>
               </MDBNavbarItem>
             </MDBNavbarNav>
-
-            <form className={`${styles.searchShell} me-2`} role="search" onSubmit={submitSearch}>
-              <MDBInputGroup>
-                <input
-                  type="search"
-                  className="form-control h-100"
-                  placeholder="Search products"
-                  aria-label="Search products"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)} />
-                <button type="submit" className={styles.searchBtn}>
-                  <MDBIcon fas icon="magnifying-glass" />
-                </button>
-              </MDBInputGroup>
-            </form>
-
-            <div className={styles.actions}>
-              <Link href="/catalog?on_sale=1" className={`btn-outline-noir ${styles.cta}`} onClick={closeAll}>
-                Shop Sale
-              </Link>
-              <MDBBtn
-                color="link"
-                className={styles.iconBtn}
-                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                onClick={toggleTheme}>
-                <MDBIcon fas icon={theme === 'dark' ? 'sun' : 'moon'} />
-              </MDBBtn>
-              <Link href="/account" onClick={closeAll}>
-                <MDBBtn tag="span" color="link" className={styles.iconBtn} aria-label="My account">
-                  <MDBIcon far icon="user" />
-                </MDBBtn>
-              </Link>
-              <MDBBtn
-                color="link"
-                className={`${styles.iconBtn} px-2`}
-                aria-label="Open shopping bag"
-                onClick={() => {
-                  closeAll();
-                  setDrawerOpen(true);
-                }}>
-                <MDBIcon fas icon="bag-shopping" />
-                {cart && cart.items_count > 0 && (
-                  <MDBBadge color="danger" className={`ms-2 position-static ${styles.cartCount}`}>
-                    {cart.items_count}
-                  </MDBBadge>
-                )}
-              </MDBBtn>
-            </div>
-          </div>
         </MDBCollapse>
       </div>
     </MDBNavbar>

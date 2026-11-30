@@ -215,19 +215,23 @@
   font-weight: 600;
 }
 
+/* The search and actions live outside the collapsible menu, so they stay
+   visible on mobile: icons in the top row next to the brand, search on
+   its own full-width row below, nav links in the collapse. */
+.navbarInner > .actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.navbarInner > .searchShell {
+  flex: 1 1 100%;
+  min-height: 46px;
+}
 /* Mobile-first: the open menu stacks vertically with breathing room. */
 .menu {
   display: flex;
   width: 100%;
-}
-/* Mobile: search and action buttons break onto their own lines when the
-   row gets too narrow. */
-@media (max-width: 1199.98px) {
-  .menu .menuRow {
-    flex-wrap: wrap;
-    row-gap: 0.9rem;
-    padding-bottom: 0.5rem;
-  }
 }
 .menu .links {
   display: flex;
@@ -236,23 +240,13 @@
   margin: 0;
   list-style: none;
 }
-.menu .searchShell {
-  width: 100%;
-  min-height: 46px;
-}
-.menu .actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
 .menu:global(.navbar-collapse .collapse-content) {
   width: 100%;
 }
-.cta {
-  display: none;
-}
 
-/* Desktop: one clean row — brand | links | search+actions pinned right. */
+/* Desktop: one clean row — brand | links | search+actions pinned right.
+   The search and actions are earlier in the DOM (so they stay visible on
+   mobile), so order puts them back after the links here. */
 @media (min-width: 1200px) {
   .navbarInner {
     flex-wrap: nowrap;
@@ -262,6 +256,7 @@
     gap: 1.75rem;
     flex: 1 1 auto;
     min-width: 0;
+    order: 2;
   }
   .menu .links {
     flex-direction: row;
@@ -272,23 +267,17 @@
     flex-shrink: 1;
     min-width: 0;
   }
-  .menu .searchShell {
+  .navbarInner > .searchShell {
     flex: 0 1 280px;
     min-width: 195px;
     max-width: 320px;
-    margin: 0 0 0 auto;
+    margin: 0;
+    order: 3;
   }
-  .menu .actions {
+  .navbarInner > .actions {
     padding: 0;
     flex-shrink: 0;
-  }
-}
-@media (min-width: 1280px) {
-  .cta {
-    display: inline-flex;
-  }
-  .menu:global(.navbar-collapse) {
-    gap: 1.5rem;
+    order: 4;
   }
 }
 
@@ -368,9 +357,8 @@ html:not([data-theme='dark']) .menu .links .dropMenu a:hover {
   background: rgba(31, 44, 68, 0.05);
 }
 html:not([data-theme='dark']) .menu .links .dropMenu .dropAll {
-  /* The separator above "Shop all" was var(--line) at 0.14 alpha —
-     barely visible on the white menu. */
-  border-top-color: rgba(31, 44, 68, 0.35);
+  /* Dimmed back down from 0.35 — noticeable but not heavy. */
+  border-top-color: rgba(31, 44, 68, 0.22);
 }
 html:not([data-theme='dark']) .searchShell {
   background: #ffffff;
@@ -394,19 +382,4 @@ html:not([data-theme='dark']) .actions .iconBtn:hover,
 html:not([data-theme='dark']) .actions .iconBtn:focus-visible {
   border-color: #a27e29;
   color: #9f7722;
-}
-html:not([data-theme='dark']) .actions :global(.btn-outline-noir) {
-  /* White text, as requested — on the deepened gold gradient so it
-     still reads (white is 4.75:1 on #8f6e22, 5.92:1 on #7d5f1c). */
-  background: var(--gold-btn-bg);
-  border: 1px solid var(--gold-btn-border-hover);
-  color: #ffffff;
-  font-weight: var(--fw-light);
-  text-shadow: 0 1px 0 rgba(94, 67, 16, 0.45);
-}
-html:not([data-theme='dark']) .actions :global(.btn-outline-noir:hover),
-html:not([data-theme='dark']) .actions :global(.btn-outline-noir:focus-visible) {
-  background: var(--gold-btn-bg-hover);
-  border-color: var(--gold-btn-border-hover);
-  color: #ffffff;
 }
