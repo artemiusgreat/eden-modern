@@ -149,16 +149,16 @@ html:not([data-theme='dark']) main {
   --brand-blue: #386bc0;
 }
 /* Light mode only: primary buttons use a black-metal gradient instead of
-   the gold gradient, with white text. The gradient runs from a clearly
-   visible warm-grey highlight through the site's black (#1c1a17) to
-   near-black, so the buttons read as black metal the way dark mode's
-   read as gold metal. (This restores the metal effect that the glass
-   gradient replaced — the highlight is the stronger one from the
-   earlier round, since the subtler version read as flat black.)
-   Dark mode keeps the pale gold gradient with dark text. */
+   the gold gradient, with white text. The gradient runs from a subtle
+   warm-grey highlight through the site's black (#1c1a17) to near-black,
+   so the buttons read as black metal the way dark mode's read as gold
+   metal. The highlight is kept deliberately soft — the stronger version
+   was too noticeable, and the subtlest version read as flat black, so
+   this sits between the two. Dark mode keeps the pale gold gradient
+   with dark text. */
 html:not([data-theme='dark']) {
-  --gold-btn-bg: linear-gradient(135deg, #7a7166, #1c1a17 55%, #0b0a09);
-  --gold-btn-bg-hover: linear-gradient(135deg, #8a8175, #2b2724 55%, #171512);
+  --gold-btn-bg: linear-gradient(135deg, #5a534b, #1c1a17 55%, #0b0a09);
+  --gold-btn-bg-hover: linear-gradient(135deg, #6a6258, #2b2724 55%, #171512);
   --gold-btn-text: #ffffff;
   --gold-btn-border: #1c1a17;
   --gold-btn-border-hover: #1c1a17;
