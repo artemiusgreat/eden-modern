@@ -650,17 +650,13 @@ html:not([data-theme='dark']) .page-crumbs {
   color: var(--ink);
 }
 /* The mobile Back button is hidden on desktop — only the full
-   breadcrumb trail shows there. */
+   breadcrumb trail shows there. On mobile it looks like the site's
+   standard dark button (btn-gold: frosted dark glass in light mode,
+   pale gold in dark mode), with a tighter padding so it fits the
+   breadcrumb strip. */
 .page-crumbs .crumbBack {
   display: none;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  text-decoration: none;
-}
-.page-crumbs .crumbBack:hover {
-  color: var(--ink);
+  padding: 0.5rem 1.2rem;
 }
 /* Mobile only: the breadcrumb trail is replaced by a single Back
    button that goes up one level (the parent crumb — the category

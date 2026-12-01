@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MDBBreadcrumb, MDBBreadcrumbItem, MDBContainer, MDBIcon } from 'mdb-react-ui-kit';
+import { MDBBreadcrumb, MDBBreadcrumbItem, MDBContainer } from 'mdb-react-ui-kit';
 import type { ReactNode } from 'react';
 
 export interface HeroCrumb {
@@ -40,8 +40,7 @@ export default function PageHero({
         <MDBContainer className="py-3">
           {/* Mobile only: a single Back button (the breadcrumb list is
               hidden on small screens — see globals.css). */}
-          <Link href={backHref} className="crumbBack">
-            <MDBIcon fas icon="chevron-left" />
+          <Link href={backHref} className="btn-gold crumbBack">
             Back
           </Link>
           <MDBBreadcrumb className="mb-0">
