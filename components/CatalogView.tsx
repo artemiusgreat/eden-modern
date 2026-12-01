@@ -130,7 +130,7 @@ export default function CatalogView(props: Props) {
             ) : (
               <MDBRow>
                 {products.map((p) => (
-                  <MDBCol xl="4" lg="6" md="6" sm="6" className="mb-4" key={p.id}>
+                  <MDBCol xl="3" lg="6" md="6" sm="6" className="mb-4" key={p.id}>
                     <ProductCard product={p} />
                   </MDBCol>
                 ))}
