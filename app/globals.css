@@ -626,7 +626,7 @@ html:not([data-theme='dark']) .info-hero .page-hero-caption {
    soft shadow below it, separating the breadcrumbs from the hero band
    (or the page content) underneath. */
 .page-crumbs {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
 }
 /* Dark mode: the strip has a solid background, brighter than the
    near-black header (#0b0a09) but darker than the page background
@@ -636,7 +636,7 @@ html[data-theme='dark'] .page-crumbs {
   background: #0b0f1c;
 }
 html:not([data-theme='dark']) .page-crumbs {
-  box-shadow: 0 2px 6px rgba(31, 44, 68, 0.1);
+  box-shadow: 0 4px 12px rgba(31, 44, 68, 0.22);
 }
 .page-crumbs .breadcrumb-item.active {
   color: var(--ink);
