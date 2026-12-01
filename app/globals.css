@@ -604,7 +604,6 @@ nav .breadcrumb {
 /* ---------- info pages / blog ---------- */
 .info-hero {
   background: linear-gradient(120deg, #0b1220, #131c30);
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 .info-hero h1 {
@@ -613,7 +612,6 @@ nav .breadcrumb {
 
 html:not([data-theme='dark']) .info-hero {
   background: linear-gradient(120deg, #ece5df, #f5f1f0);
-  border-top-color: rgba(31, 44, 68, 0.16);
   border-bottom-color: rgba(31, 44, 68, 0.16);
 }
 html:not([data-theme='dark']) .info-hero .page-hero-title {
@@ -624,7 +622,15 @@ html:not([data-theme='dark']) .info-hero .page-hero-caption {
 }
 /* Breadcrumb strip (outside the hero, on the page background): the links
    use the global .breadcrumb-item a colour (var(--muted)); the current
-   page is the ink colour so it reads in both themes. */
+   page is the ink colour so it reads in both themes. The strip casts a
+   soft shadow below it, separating the breadcrumbs from the hero band
+   (or the page content) underneath. */
+.page-crumbs {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+html:not([data-theme='dark']) .page-crumbs {
+  box-shadow: 0 2px 6px rgba(31, 44, 68, 0.1);
+}
 .page-crumbs .breadcrumb-item.active {
   color: var(--ink);
 }
