@@ -138,17 +138,19 @@ html:not([data-theme='dark']) .error {
   color: #c1493e;
 }
 
-html:not([data-theme='dark']) .searchBtn.searchBtn {
-  /* Gold in light mode, like the other primary buttons — it was
-     transparent at rest and only turned dark navy on hover. */
+.searchBtn.searchBtn {
+  /* Standard gold style in both themes, like the other primary
+     buttons — it was transparent at rest in light mode and fell back
+     to MDB's dark button in dark mode. The tokens carry the theme:
+     black in light mode, pale gold gradient in dark mode. */
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
   color: var(--gold-btn-text);
   box-shadow: none;
   text-shadow: none;
 }
-html:not([data-theme='dark']) .searchBtn.searchBtn:hover,
-html:not([data-theme='dark']) .searchBtn.searchBtn:focus {
+.searchBtn.searchBtn:hover,
+.searchBtn.searchBtn:focus {
   background: var(--gold-btn-bg-hover);
   border-color: var(--gold-btn-border-hover);
   color: var(--gold-btn-text);
