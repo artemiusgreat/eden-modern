@@ -212,19 +212,18 @@
   background-color: transparent;
 }
 
-/* Bag count badge: solid pill, so the count reads on the header in both
-   themes. The background is hardcoded per theme instead of using the
-   button token: the token changed under it in round 17 and the count
-   lost its background in light mode. Doubled class (0,2,0) beats MDB's
-   light .badge-danger (0,1,0) — dark-red text on near-white pink —
-   without !important. */
+/* Bag count badge: solid red pill in both themes, so the count reads on
+   the header. The background is !important because MDBBadge renders with
+   the `bg-danger` utility class, whose background-color is also
+   !important — a normal rule can never beat it, so the count lost its
+   background (and in some builds rendered transparent). At the
+   !important level the doubled class (0,2,0) beats .bg-danger (0,1,0).
+   Red #c0392b matches the discount badge. No shadow. */
 .cartCount.cartCount {
-  background: #1c1a17;
+  background: #c0392b !important;
   color: #ffffff;
   font-weight: 600;
-}
-html[data-theme='dark'] .cartCount.cartCount {
-  background: linear-gradient(135deg, #8f6e22, #7d5f1c);
+  box-shadow: none;
 }
 
 /* The search and actions live outside the collapsible menu, so they stay
