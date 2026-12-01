@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MDBBreadcrumb, MDBBreadcrumbItem, MDBContainer } from 'mdb-react-ui-kit';
+import { MDBBreadcrumb, MDBBreadcrumbItem, MDBContainer, MDBIcon } from 'mdb-react-ui-kit';
 import type { ReactNode } from 'react';
 
 export interface HeroCrumb {
@@ -28,10 +28,22 @@ export default function PageHero({
   caption?: ReactNode;
   full?: boolean;
 }) {
+  // Mobile "Back" target: the parent level — the second-to-last crumb
+  // (for a product page that's its category; for most other pages
+  // that's Home). Falls back to Home if there is no parent crumb.
+  const parent = crumbs.length >= 2 ? crumbs[crumbs.length - 2] : null;
+  const backHref = parent?.href || '/';
+
   return (
     <>
       <div className="page-crumbs">
         <MDBContainer className="py-3">
+          {/* Mobile only: a single Back button (the breadcrumb list is
+              hidden on small screens — see globals.css). */}
+          <Link href={backHref} className="crumbBack">
+            <MDBIcon fas icon="chevron-left" />
+            Back
+          </Link>
           <MDBBreadcrumb className="mb-0">
             {crumbs.map((c, i) => {
               const last = i === crumbs.length - 1;

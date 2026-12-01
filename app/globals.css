@@ -649,24 +649,29 @@ html:not([data-theme='dark']) .page-crumbs {
 .page-crumbs .breadcrumb-item.active {
   color: var(--ink);
 }
-/* Mobile only: breadcrumbs stack vertically — one step per line,
-   each truncated to a single line (no wrapping), and flush to the
-   left edge (no container gutter on the left). The "/" separators
-   stay, so the trail still reads as a breadcrumb. */
+/* The mobile Back button is hidden on desktop — only the full
+   breadcrumb trail shows there. */
+.page-crumbs .crumbBack {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.page-crumbs .crumbBack:hover {
+  color: var(--ink);
+}
+/* Mobile only: the breadcrumb trail is replaced by a single Back
+   button that goes up one level (the parent crumb — the category
+   on a product page, Home on most other pages). The stacked
+   breadcrumb from round 49 is superseded by this. */
 @media (max-width: 991.98px) {
   .page-crumbs .breadcrumb {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-    margin-bottom: 0;
+    display: none;
   }
-  .page-crumbs .breadcrumb-item,
-  .page-crumbs .breadcrumb-item a {
-    display: block;
-    max-width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .page-crumbs .crumbBack {
+    display: inline-flex;
   }
 }
 .prose-wp {
