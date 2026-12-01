@@ -97,7 +97,7 @@ html:not([data-theme='dark']) .details {
   flex-shrink: 0;
 }
 .qtyStepper button {
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   border: 0;
   width: 42px;
@@ -109,7 +109,6 @@ html:not([data-theme='dark']) .details {
 }
 .qtyStepper button:hover {
   background: var(--surface-2);
-  color: var(--gold-soft);
 }
 .qtyStepper span {
   min-width: 44px;
@@ -118,23 +117,26 @@ html:not([data-theme='dark']) .details {
   justify-content: center;
   font-size: 0.9rem;
   color: var(--ink);
+  background: var(--bg-soft);
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
 }
 
-/* Light mode: the stepper reads as a white control on the cream page —
-   the plus/minus buttons must not look transparent, and the quantity
-   itself sits on white. The light hover rule keeps the hover feedback,
-   since this block outranks the base :hover rule. Dark mode keeps the
-   transparent buttons on the dark surface. */
+/* The stepper matches the side cart's stepper (.qty-stepper in
+   globals.css) exactly: cream buttons, page-cream quantity, beige hover
+   in light mode; the same surface tokens in dark mode. The light hover
+   rule keeps the hover feedback, since this block outranks the base
+   :hover rule. */
 html:not([data-theme='dark']) .qtyStepper button {
-  background: #ffffff;
+  background: #f5f1f0;
+  color: #202a3d;
 }
 html:not([data-theme='dark']) .qtyStepper button:hover {
   background: #ece5df;
 }
 html:not([data-theme='dark']) .qtyStepper span {
-  background: #ffffff;
+  background: #f8f7f5;
+  color: #202a3d;
 }
 
 /* MDB accordion restyle, scoped to this view (0,2,0 beats MDB's 0,1,0). */
