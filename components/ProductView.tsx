@@ -240,13 +240,13 @@ export default function ProductView({
           </div>
 
           <div className="mb-4">
-            <div className={styles.perkRow}>
+            <div className={`${styles.perkRow} ${styles.perkBorder}`}>
               <MDBIcon fas icon="truck-fast" /> Free shipping on orders over $50
             </div>
             <div className={styles.perkRow}>
               <MDBIcon fas icon="rotate-left" /> 15-day returns on eligible items
             </div>
-            <div className={`${styles.perkRow} ${styles.perkBorder}`}>
+            <div className={`${styles.perkRow}`}>
               <MDBIcon fas icon="shield-halved" /> 100% authentic
             </div>
           </div>

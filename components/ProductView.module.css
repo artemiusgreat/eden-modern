@@ -16,7 +16,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(120% 100% at 50% 0%, #1a2438 0%, #0e1626 70%);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -196,7 +195,7 @@ html:not([data-theme='dark']) .qtyStepper span {
 .priceRegular { font-family: var(--font-prata); }
 .badgeStatic { position: static; }
 .inStockLabel { color: #7fb08a; font-size: 0.9rem; }
-.perkBorder { border-bottom: 1px solid var(--line); }
+.perkBorder { border-top: 0; }
 
 html:not([data-theme='dark']) .attrItem {
   border-bottom-color: rgba(31, 44, 68, 0.14);
