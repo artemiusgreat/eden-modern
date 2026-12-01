@@ -132,7 +132,7 @@ export default function ProductView({
       <MDBContainer className={`py-5 ${styles.pdp}`}>
         <TrackViewItem product={product} />
 
-      <MDBRow className="mb-5">
+      <MDBRow className={styles.contentColumn}>
         <MDBCol lg="6" className={`mb-4 ${styles.galleryCol}`}>
           <Gallery images={product.images} name={product.name} />
         </MDBCol>
@@ -140,7 +140,7 @@ export default function ProductView({
           {product.categories[0] && (
             <p className="kicker mb-2">{product.categories[0].name}</p>
           )}
-          <h1 className={`${styles.title} mb-3`}>{product.name}</h1>
+          <h1 className={`${styles.title}`}>{product.name}</h1>
 
           {rating > 0 && (
             <div className={`mb-3 d-flex align-items-center gap-2 ${styles.ratingRow}`}>
@@ -151,7 +151,7 @@ export default function ProductView({
             </div>
           )}
 
-          <div className={`my-4 d-flex align-items-center gap-3 ${styles.priceRow}`}>
+          <div className={`d-flex align-items-center gap-3 ${styles.priceRow}`}>
             {product.on_sale ? (
               <>
                 <span className={"price-regular fs-5 " + styles.priceRegular}>
