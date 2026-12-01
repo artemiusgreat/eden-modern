@@ -105,7 +105,7 @@
   margin-bottom: 1rem;
 }
 .group {
-  padding: 1.2rem 0;
+  padding: 0.6rem 0;
 }
 .group:first-child {
   padding-top: 0;
@@ -115,7 +115,7 @@
   font-size: 0.9rem;
   font-weight: 400;
   color: var(--ink);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.6rem;
 }
 .check.check {
   display: flex;
@@ -329,7 +329,10 @@
   border: 1px solid var(--line);
   border-radius: 3px;
   color: var(--ink);
-  padding: 0.5rem 0.7rem;
+  /* Generous right padding so the value sits well clear of the native
+     dropdown chevron (the chevron itself is the browser's system
+     arrow; only the spacing around it is ours). */
+  padding: 0.5rem 2rem 0.5rem 0.7rem;
   font-size: 0.85rem;
   cursor: pointer;
 }
@@ -452,105 +455,6 @@
   border-radius: 3px;
 }
 
-/* ---------- Category filter: collapsed button rows ---------- */
-.catGroup {
-  margin-bottom: 0.5rem;
-}
-.catBtn.catBtn {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0.7rem 0.9rem;
-}
-.catBtn.catBtn:hover {
-  border-color: var(--gold-soft);
-}
-.catBtnSelected.catBtnSelected {
-  border-color: var(--gold-soft);
-}
-.catBtnLabel {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  flex-grow: 1;
-  margin: 0;
-  cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 300;
-  color: var(--ink);
-}
-.catBtnLabel input {
-  accent-color: var(--gold);
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-  cursor: pointer;
-  /* Breathing room so the checkbox's left border never touches the edge. */
-  margin-left: 2px;
-}
-.catBtnLabel:hover .checkLabel {
-  color: var(--gold-soft);
-}
-.catExpander.catExpander {
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0;
-  border-radius: 50%;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.catExpander.catExpander:hover {
-  border: 0;
-  color: var(--gold-soft);
-}
-.catExpanderSpacer {
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-}
-.catKids {
-  padding-top: 0.35rem;
-}
-.subRow {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.subExpander.subExpander {
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0;
-  border-radius: 50%;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.subExpander.subExpander:hover {
-  border: 0;
-  color: var(--gold-soft);
-}
-.subExpanderSpacer {
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
 /* ---------- Mobile ---------- */
 @media (max-width: 991.98px) {
   .layout {
@@ -585,8 +489,7 @@ button.pageLink {
 }
 .faintIcon { color: var(--faint); }
 
-html:not([data-theme='dark']) .ddBtn.ddBtn,
-html:not([data-theme='dark']) .catBtn.catBtn {
+html:not([data-theme='dark']) .ddBtn.ddBtn {
   background: #ffffff;
   border-color: var(--line-strong);
   color: var(--ink);
@@ -599,41 +502,13 @@ html:not([data-theme='dark']) .ddSearch.ddSearch,
 html:not([data-theme='dark']) .priceRow input {
   background: #ffffff;
 }
-html:not([data-theme='dark']) .ddBtn.ddBtn:hover,
-html:not([data-theme='dark']) .catBtn.catBtn:hover,
-html:not([data-theme='dark']) .catBtnSelected.catBtnSelected {
+html:not([data-theme='dark']) .ddBtn.ddBtn:hover {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
 }
-/* The hover/selected state above is a dark navy button, so the text
-   inside it is light — but ONLY there. The label, count and chevron
-   used to be forced white in every state, which made top-level
-   category rows and dropdown chevrons white-on-white on the light
-   page. In the resting state they are dark ink / muted on white. */
-html:not([data-theme='dark']) .catBtnLabel,
-html:not([data-theme='dark']) .catBtn .checkCount {
-  color: var(--ink);
-}
-html:not([data-theme='dark']) .catBtn .checkCount {
-  color: var(--muted);
-}
 html:not([data-theme='dark']) .ddChevron {
   color: var(--muted);
-}
-html:not([data-theme='dark']) .catBtn:hover .catBtnLabel,
-html:not([data-theme='dark']) .catBtnSelected .catBtnLabel,
-html:not([data-theme='dark']) .catBtn:hover .checkLabel,
-html:not([data-theme='dark']) .catBtnSelected .checkLabel {
-  color: var(--bg);
-}
-html:not([data-theme='dark']) .catBtn:hover .checkCount,
-html:not([data-theme='dark']) .catBtnSelected .checkCount {
-  color: rgba(251, 253, 255, 0.8);
-}
-html:not([data-theme='dark']) .catBtn:hover .catExpander,
-html:not([data-theme='dark']) .catBtnSelected .catExpander {
-  color: var(--bg);
 }
 html:not([data-theme='dark']) .ddBtn.ddBtn:hover .ddChevron {
   color: var(--bg);

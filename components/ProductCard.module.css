@@ -5,8 +5,8 @@
    Light mode: white card with a visible border, so it reads as a card
    on the cream page instead of blending into it. Dark mode: the old
    dark card — deep navy body, gold accents. The Add button lives
-   inside the image as a hover overlay (a compact pill, centred at the
-   bottom of the photo, frosted glass in light mode, gold in dark
+   inside the image as a hover overlay (a compact pill, centred in
+   the middle of the photo, frosted glass in light mode, gold in dark
    mode); the price row below the name holds the prices only. */
 
 .card.card {
@@ -61,26 +61,25 @@
 }
 
 /* Add button as a hover overlay inside the image: a compact pill,
-   centred at the bottom of the photo with space around it (like the
-   reference card, where the pill floats over the image). Hidden until
-   the card is hovered (or keyboard-focused), then it slides up into
-   view. The button itself keeps the standard button token (frosted
-   glass in light mode, gold in dark mode); see .hoverBtn in
-   AddToCartButton.module.css. */
+   centred in the middle of the photo (both axes), with space around
+   it. Hidden until the card is hovered (or keyboard-focused), then
+   it fades in with a slight scale-up. The button itself keeps the
+   standard button token (frosted glass in light mode, gold in dark
+   mode); see .hoverBtn in AddToCartButton.module.css. */
 .hoverAdd {
   position: absolute;
   left: 50%;
-  bottom: 16px;
+  top: 50%;
   z-index: 2;
   opacity: 0;
-  transform: translate(-50%, 100%);
+  transform: translate(-50%, -50%) scale(0.95);
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .card.card:hover .hoverAdd,
 .card.card:focus-within .hoverAdd {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(-50%, -50%) scale(1);
   pointer-events: auto;
 }
 

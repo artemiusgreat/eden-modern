@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { MDBIcon } from 'mdb-react-ui-kit';
 import { progressBegin } from '@/lib/progress';
 import type { CatalogAttribute, StoreCategory } from '@/lib/woo';
-import { decodeEntities } from '@/lib/woo';
 import styles from './Catalog.module.css';
 
 interface Props {
@@ -51,9 +50,31 @@ function buildTree(categories: StoreCategory[]): CatNode[] {
   return build(0);
 }
 
+/** Flatten the category tree into dropdown options. Each option's
+    label is prefixed with "--" per depth level ("-- Personal Care",
+    "---- Cosmetics") so the hierarchy reads in a flat list; the
+    plain name is kept as shortLabel for the collapsed button. */
+function flattenCats(nodes: CatNode[], depth: number, out: FilterOption[]): FilterOption[] {
+  for (const n of nodes) {
+    const prefix = depth > 0 ? `${'--'.repeat(depth)} ` : '';
+    out.push({
+      value: String(n.cat.id),
+      label: `${prefix}${n.cat.name}`,
+      shortLabel: n.cat.name,
+      count: n.cat.count,
+    });
+    flattenCats(n.children, depth + 1, out);
+  }
+  return out;
+}
+
 interface FilterOption {
   value: string;
   label: string;
+  /** Plain name without the hierarchy dashes, used in the collapsed
+      button summary so it reads "Perfumes & Colognes", not
+      "---- Perfumes & Colognes". */
+  shortLabel?: string;
   count?: number;
 }
 
@@ -130,8 +151,8 @@ function FilterDropdown({
     appliedOptions.length === 0
       ? `All ${name.toLowerCase()}`
       : appliedOptions.length <= 2
-        ? appliedOptions.map((o) => o.label).join(', ')
-        : `${appliedOptions[0].label}, +${appliedOptions.length - 1} more`;
+        ? appliedOptions.map((o) => o.shortLabel ?? o.label).join(', ')
+        : `${appliedOptions[0].shortLabel ?? appliedOptions[0].label}, +${appliedOptions.length - 1} more`;
 
   return (
     <div className={styles.ddWrap} ref={wrapRef}>
@@ -225,99 +246,7 @@ export default function CatalogFilters(props: Props) {
     setMaxInput(props.maxPrice !== null ? String(props.maxPrice) : '');
   }, [props.minPrice, props.maxPrice]);
 
-  const tree = buildTree(props.categories);
-
-  // Subcategories start collapsed; ancestors of URL-selected categories auto-expand
-  // so shared links like ?category=84 still reveal the checked child.
-  const parentOf = new Map<number, number>(props.categories.map((c) => [c.id, c.parent]));
-  const ancestorsOf = (ids: number[]): Set<number> => {
-    const out = new Set<number>();
-    for (const id of ids) {
-      let p = parentOf.get(id);
-      while (p && p !== 0) {
-        out.add(p);
-        p = parentOf.get(p);
-      }
-    }
-    return out;
-  };
-  const [expanded, setExpanded] = useState<Set<number>>(() => ancestorsOf(selectedCategoryIds));
-  const selectedKey = selectedCategoryIds.join(',');
-  useEffect(() => {
-    setExpanded((prev) => new Set([...prev, ...ancestorsOf(selectedCategoryIds)]));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedKey]);
-
-  const toggleExpand = (id: number) =>
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-
-  // The category param may hold IDs, slugs, or a mix (inbound links use
-  // slugs; this sidebar writes IDs). Toggling must work in every form:
-  // unchecking strips both the ID and the slug spelling of the category,
-  // checking appends the ID. A naive ID-only toggle could never
-  // uncheck a slug-valued selection.
-  const onToggleCat = (cat: StoreCategory) => {
-    const entries = (params.category ?? '')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const next = selectedCategoryIds.includes(cat.id)
-      ? entries.filter(
-          (e) => e !== String(cat.id) && e.toLowerCase() !== cat.slug.toLowerCase()
-        )
-      : [...entries, String(cat.id)];
-    pushUrl(router, params, { category: next.length ? next.join(',') : undefined });
-  };
-
-  // Tooltip for each category: its description when set in WP,
-  // otherwise name + product count.
-  const catTip = (c: StoreCategory): string => {
-    const d = decodeEntities(c.description).trim();
-    return d || `${c.name} - ${c.count} products`;
-  };
-
-  const renderCats = (nodes: CatNode[], depth: number): ReactNode =>
-    nodes.map((n) => {
-      const hasKids = n.children.length > 0;
-      const isOpen = expanded.has(n.cat.id);
-      const checked = selectedCategoryIds.includes(n.cat.id);
-      return (
-        <div key={n.cat.id} className={depth === 0 ? styles.catGroup : undefined}>
-          <div
-            className={depth === 0 ? `${styles.catBtn} ${checked ? styles.catBtnSelected : ''}` : styles.subRow}
-            style={depth > 0 ? { paddingLeft: `${depth * 1}rem` } : undefined}>
-            {hasKids ? (
-              <button
-                type="button"
-                className={depth === 0 ? styles.catExpander : styles.subExpander}
-                aria-expanded={isOpen}
-                aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${n.cat.name} subcategories`}
-                onClick={() => toggleExpand(n.cat.id)}>
-                <MDBIcon fas icon={isOpen ? 'minus' : 'plus'} />
-              </button>
-            ) : (
-              <span
-                className={depth === 0 ? styles.catExpanderSpacer : styles.subExpanderSpacer}
-                aria-hidden="true"
-              />
-            )}
-            <label className={depth === 0 ? styles.catBtnLabel : styles.check} title={catTip(n.cat)}>
-              <input type="checkbox" checked={checked} onChange={() => onToggleCat(n.cat)} />
-              <span className={styles.checkLabel}>{n.cat.name}</span>
-              <span className={styles.checkCount}>{n.cat.count}</span>
-            </label>
-          </div>
-          {hasKids && isOpen && (
-            <div className={depth === 0 ? styles.catKids : undefined}>{renderCats(n.children, depth + 1)}</div>
-          )}
-        </div>
-      );
-    });
+  const catOptions = flattenCats(buildTree(props.categories), 0, []);
 
   const applyPrice = () => {
     const clean = (s: string) => {
@@ -342,7 +271,14 @@ export default function CatalogFilters(props: Props) {
       <div className={`${styles.sideBody} ${open ? styles.sideOpen : ''}`}>
         <div className={styles.group}>
           <h3 className={styles.groupTitle}>Category</h3>
-          {renderCats(tree, 0)}
+          <FilterDropdown
+            name="Categories"
+            options={catOptions}
+            appliedValues={selectedCategoryIds.map(String)}
+            onApply={(values) =>
+              pushUrl(router, params, { category: values.length ? values.join(',') : undefined })
+            }
+          />
         </div>
 
         <div className={styles.group}>

@@ -29,7 +29,7 @@
 }
 
 /* Hover-overlay variant: the button becomes a compact pill, centred
-   at the bottom of the product image (see .hoverAdd in
+   in the middle of the product image (see .hoverAdd in
    ProductCard.module.css). Doubled class beats .cartBtn's
    width/margin/radius rules above. */
 .hoverBtn.hoverBtn {
