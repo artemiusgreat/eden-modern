@@ -139,8 +139,8 @@ html:not([data-theme='dark']) main {
   --paper: #fdfcf9;
   --paper-ink: #17140f;
   --danger: #c1493e;
-  --gold-btn-border: #a27e29;
-  --gold-btn-border-hover: #8f6e22;
+  --gold-btn-border: rgba(255, 255, 255, 0.28);
+  --gold-btn-border-hover: rgba(255, 255, 255, 0.35);
   --hero-btn-bg: transparent;
   --hero-btn-border: rgba(180, 195, 220, 0.26);
   --hero-btn-color: #f4f1ea;
@@ -148,20 +148,19 @@ html:not([data-theme='dark']) main {
   --hero-btn-hover-color: #0b1220;
   --brand-blue: #386bc0;
 }
-/* Light mode only: primary buttons use a black-metal gradient instead of
-   the gold gradient, with white text. The gradient runs from a subtle
-   warm-grey highlight through the site's black (#1c1a17) to near-black,
-   so the buttons read as black metal the way dark mode's read as gold
-   metal. The highlight is kept deliberately soft — the stronger version
-   was too noticeable, and the subtlest version read as flat black, so
-   this sits between the two. Dark mode keeps the pale gold gradient
-   with dark text. */
+/* Light mode only: primary buttons use a dark smoked frosted-glass
+   effect instead of the gold gradient, with crisp white text. The
+   background is a translucent dark (rgba(20,20,20,0.72)) with a
+   subtle light rim, so the buttons stand out cleanly against white
+   card backgrounds without looking flat or heavy; over product
+   photos the backdrop blur (on the card button) frosts the image
+   behind them. Dark mode keeps the pale gold gradient with dark text. */
 html:not([data-theme='dark']) {
-  --gold-btn-bg: linear-gradient(180deg, #5a534b, #1c1a17 55%, #0b0a09);
-  --gold-btn-bg-hover: linear-gradient(180deg, #6a6258, #2b2724 55%, #171512);
+  --gold-btn-bg: rgba(20, 20, 20, 0.72);
+  --gold-btn-bg-hover: rgba(20, 20, 20, 0.85);
   --gold-btn-text: #ffffff;
-  --gold-btn-border: #1c1a17;
-  --gold-btn-border-hover: #1c1a17;
+  --gold-btn-border: rgba(255, 255, 255, 0.28);
+  --gold-btn-border-hover: rgba(255, 255, 255, 0.35);
 }
 
 .font-serif,

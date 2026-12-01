@@ -1,9 +1,9 @@
-/* Compact add-to-bag button used on product cards. By default it is a
-   small "Add" button; as a hover overlay inside the image it becomes a
-   full-width bar at the bottom of the photo (see .hoverBtn below).
+/* Compact add-to-bag button used on product cards: a small pill that
+   appears as a hover overlay inside the image (see .hoverBtn below).
    Doubled class (0,2,0) beats MDB's .btn-primary (0,1,0) without !important.
    Uses the app's standard gold-button tokens: pale gold with dark text
-   in dark mode, glass with white text in light mode. */
+   in dark mode, dark smoked frosted glass with white text in light
+   mode (translucent dark + backdrop blur + subtle light rim). */
 
 .cartBtn.cartBtn {
   width: auto;
@@ -14,7 +14,7 @@
   margin-left: auto;
   padding: 0 1.1rem;
   border-radius: 2px;
-  border: none;
+  border: 1px solid var(--gold-btn-border);
   background: var(--gold-btn-bg);
   color: var(--gold-btn-text);
   display: inline-flex;
@@ -24,20 +24,24 @@
   transition: all 0.25s ease;
   box-shadow: none;
   text-transform: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-/* Hover-overlay variant: the button becomes a bar at the bottom of the
-   product image, inset from the edges so it has space around it (like
-   the reference card), with rounded corners. Doubled class beats
-   .cartBtn's width/margin rules above. */
+/* Hover-overlay variant: the button becomes a compact pill, centred
+   at the bottom of the product image (see .hoverAdd in
+   ProductCard.module.css). Doubled class beats .cartBtn's
+   width/margin/radius rules above. */
 .hoverBtn.hoverBtn {
-  width: 100%;
-  height: 44px;
+  width: auto;
+  height: 36px;
   margin-left: 0;
+  border-radius: 5px;
+  padding: 0 1.2rem;
 }
 .cartBtn.cartBtn:hover:not(:disabled) {
   background: var(--gold-btn-bg-hover);
-  border: none;
+  border: 1px solid var(--gold-btn-border-hover);
   color: var(--gold-btn-text);
 }
 .cartBtn.cartBtn:disabled {
@@ -51,17 +55,17 @@
    (0,3,2) — the tripled class plus `main` scores (0,4,2) for the base
    rule and (0,6,2) on hover, so the background survives in light mode.
    Without this, the button rendered as bare text on the photo.
-   The background follows the button token: glass in light mode (like
-   the other primary buttons) and gold in dark mode. */
+   The background follows the button token: frosted glass in light
+   mode (like the other primary buttons) and gold in dark mode. */
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn {
   background: var(--gold-btn-bg);
-  border: none;
+  border: 1px solid var(--gold-btn-border);
   color: var(--gold-btn-text);
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn:hover:not(:disabled) {
   background: var(--gold-btn-bg-hover);
-  border: none;
+  border: 1px solid var(--gold-btn-border-hover);
   color: var(--gold-btn-text);
 }
