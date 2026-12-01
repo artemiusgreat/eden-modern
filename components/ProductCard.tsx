@@ -56,7 +56,6 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
         </Link>
       </div>
       <MDBCardBody className={styles.cardBody}>
-        {brand && <p className={styles.brand}>{brand}</p>}
         <h3 className={styles.name}>
           <Link href={`/products/${product.slug}`}>{product.name}</Link>
         </h3>

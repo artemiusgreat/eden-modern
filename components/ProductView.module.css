@@ -22,13 +22,7 @@ html:not([data-theme='dark']) .gallery {
    instead of one flat cream stretch. Light mode white, dark mode the
    same surface as the gallery. */
 .details {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 1.6rem;
-}
-html:not([data-theme='dark']) .details {
-  background: #ffffff;
+  background: transparent;
 }
 .main {
   aspect-ratio: 1 / 1;
