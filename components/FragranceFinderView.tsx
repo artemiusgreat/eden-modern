@@ -93,7 +93,7 @@ export default function FragranceFinderView() {
               aria-label="Describe what you are looking for"
             />
             <MDBBtn type="submit" color="dark" className={styles.searchBtn} disabled={loading}>
-              {loading ? <MDBSpinner size="sm" role="status" /> : 'Find my match'}
+              {loading ? <MDBSpinner size="sm" role="status" /> : 'Find'}
             </MDBBtn>
           </form>
           <div className={styles.chips}>

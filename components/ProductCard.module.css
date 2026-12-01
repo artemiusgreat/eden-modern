@@ -116,13 +116,13 @@
   color: #333;
   font-size: 1rem;
   font-weight: 400;
-  font-family: var(--font-sans);
+  font-family: var(--font-prata);
 }
 .priceRegular {
   color: #8a8378;
   text-decoration: line-through;
   font-size: 0.7rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-prata);
 }
 
 /* Button label: bag icon + "Add" text. */

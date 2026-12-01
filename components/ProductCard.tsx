@@ -38,13 +38,6 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
     <MDBCard className={`h-100 ${styles.card}`}>
       <div className={styles.media}>
         <Link href={`/products/${product.slug}`} aria-label={product.name} className={styles.mediaLink}>
-          {pct !== null ? (
-            <span className="product-badge badge-sale">-{pct}%</span>
-          ) : badge === 'new' ? (
-            <span className="product-badge badge-new">New</span>
-          ) : badge === 'bestseller' ? (
-            <span className="product-badge badge-new">Best seller</span>
-          ) : null}
           {img ? (
             <Image
               src={img.src}
