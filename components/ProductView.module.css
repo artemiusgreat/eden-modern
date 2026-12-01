@@ -15,14 +15,30 @@ html:not([data-theme='dark']) .pdp {
   clip-path: inset(0 -100vmax);
 }
 
-/* Light mode: the "You may also like" section gets a beige background
-   with top and bottom borders only, so it reads as its own band on
-   the white page. The white product cards stand out on the beige. */
+/* "You may also like" band: a full-width section that sits OUTSIDE the
+   page container (see ProductView.tsx), so its background and borders
+   stretch to the screen edges instead of stopping at the container.
+   The inner container keeps the heading and cards aligned with the
+   rest of the page. Vertical padding only here; the container handles
+   the horizontal spacing. */
+.related {
+  padding: 2.5rem 0;
+}
+
+/* Light mode: brighter background, like the header (#f8f7f5), with top
+   and bottom borders only. The white product cards stand out on it. */
 html:not([data-theme='dark']) .related {
-  background: #ece5df;
+  background: #f8f7f5;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: 2.5rem 1.5rem;
+}
+
+/* Dark mode: a subtle dark band, also full-width, with top and bottom
+   borders. */
+html[data-theme='dark'] .related {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .gallery {

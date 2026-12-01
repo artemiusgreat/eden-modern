@@ -7,8 +7,6 @@ import {
   MDBContainer,
   MDBRow,
   MDBCol,
-  MDBBreadcrumb,
-  MDBBreadcrumbItem,
   MDBBadge,
   MDBIcon,
   MDBAccordion,
@@ -19,6 +17,7 @@ import { isSellable } from '@/lib/woo';
 import { formatPrice } from '@/lib/format';
 import TrackViewItem from './TrackViewItem';
 import ProductCard from './ProductCard';
+import PageHero from './PageHero';
 import AddToCartButton from './AddToCartButton';
 import RatingStars from './RatingStars';
 import styles from './ProductView.module.css';
@@ -114,19 +113,24 @@ export default function ProductView({
       : null;
 
   return (
-    <MDBContainer className={`py-5 ${styles.pdp}`}>
-      <TrackViewItem product={product} />
-      <MDBBreadcrumb className="mb-4">
-        <MDBBreadcrumbItem>
-          <Link href="/">Home</Link>
-        </MDBBreadcrumbItem>
-        {product.categories[0] && (
-          <MDBBreadcrumbItem>
-            <Link href={`/catalog?category=${product.categories[0].slug}`}>{product.categories[0].name}</Link>
-          </MDBBreadcrumbItem>
-        )}
-        <MDBBreadcrumbItem active>{product.name}</MDBBreadcrumbItem>
-      </MDBBreadcrumb>
+    <>
+      <PageHero
+        crumbs={[
+          { label: 'Home', href: '/' },
+          ...(product.categories[0]
+            ? [
+                {
+                  label: product.categories[0].name,
+                  href: `/catalog?category=${product.categories[0].slug}`,
+                },
+              ]
+            : []),
+          { label: product.name },
+        ]}
+        title={product.name}
+      />
+      <MDBContainer className={`py-5 ${styles.pdp}`}>
+        <TrackViewItem product={product} />
 
       <MDBRow className="mb-5">
         <MDBCol lg="6" className="mb-4">
@@ -282,22 +286,25 @@ export default function ProductView({
           </MDBAccordion>
         </MDBCol>
       </MDBRow>
+      </MDBContainer>
 
       {related.length > 0 && (
-        <section className={`mt-5 ${styles.related}`}>
-          <div className="text-center mb-4">
-            <h2 className="section-title">You may also like</h2>
-            <div className="divider-gold" />
-          </div>
-          <MDBRow>
-            {related.map((p) => (
-              <MDBCol md="4" sm="6" className="mb-4" key={p.id}>
-                <ProductCard product={p} />
-              </MDBCol>
-            ))}
-          </MDBRow>
+        <section className={styles.related}>
+          <MDBContainer>
+            <div className="text-center mb-4">
+              <h2 className="section-title">You may also like</h2>
+              <div className="divider-gold" />
+            </div>
+            <MDBRow>
+              {related.map((p) => (
+                <MDBCol lg="3" md="6" sm="6" className="mb-4" key={p.id}>
+                  <ProductCard product={p} />
+                </MDBCol>
+              ))}
+            </MDBRow>
+          </MDBContainer>
         </section>
       )}
-    </MDBContainer>
+    </>
   );
 }

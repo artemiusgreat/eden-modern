@@ -280,7 +280,7 @@ export function isSellable(p: StoreProduct): boolean {
   return p.is_in_stock && Number(p.prices?.price || 0) > 0;
 }
 
-export async function getRelatedProducts(productId: number, perPage = 3) {
+export async function getRelatedProducts(productId: number, perPage = 4) {
   const products = await wooGet<StoreProduct[]>('/products', {
     related: productId,
     per_page: perPage,
