@@ -666,7 +666,8 @@ html:not([data-theme='dark']) .storyPanel :global(.btn-outline-noir.btn-outline-
 html:not([data-theme='dark']) .ctaBand :global(.newsletter-shell) button {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
+  /* Light mode: black button (see the token override in globals.css);
+     white text reads ~16:1 on #1c1a17. */
   color: #ffffff;
   font-weight: var(--fw-light);
 }

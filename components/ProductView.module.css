@@ -199,7 +199,7 @@ html:not([data-theme='dark']) .varBtnSelected {
 }
 html:not([data-theme='dark']) .varBtn:hover,
 html:not([data-theme='dark']) .varBtnSelected:hover {
-  background: rgba(31, 44, 68, 0.06);
+  background: rgba(60, 50, 40, 0.06);
   border-color: rgba(31, 44, 68, 0.45);
   color: #202a3d;
 }
@@ -207,7 +207,8 @@ html:not([data-theme='dark']) .varBtnSelected:hover {
 html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold) {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
+  /* Light mode: black button (see the token override in globals.css);
+     white text reads ~16:1 on #1c1a17. */
   color: #ffffff;
   text-shadow: none;
 }

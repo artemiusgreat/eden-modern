@@ -66,7 +66,7 @@
 }
 
 html:not([data-theme='dark']) .backdrop {
-  background: #fbfdff;
+  background: #f8f7f5;
 }
 html:not([data-theme='dark']) .photo {
   opacity: 0.03;
@@ -77,19 +77,19 @@ html:not([data-theme='dark']) .tint {
   background:
     linear-gradient(
       180deg,
-      #f9fcff 0%,
-      #f4f8fd 36%,
-      #f4f8fd 70%,
-      #edf3fb 100%
+      #f8f7f5 0%,
+      #f5f1f0 36%,
+      #f5f1f0 70%,
+      #ece5df 100%
     );
 }
 html:not([data-theme='dark']) .haze {
   background:
-    radial-gradient(90% 55% at 18% 10%, rgba(120, 145, 186, 0.04) 0%, transparent 60%),
+    radial-gradient(90% 55% at 18% 10%, rgba(176, 152, 120, 0.04) 0%, transparent 60%),
     radial-gradient(70% 50% at 86% 32%, rgba(201, 163, 95, 0.04) 0%, transparent 60%),
-    radial-gradient(85% 60% at 28% 80%, rgba(120, 145, 186, 0.03) 0%, transparent 60%),
+    radial-gradient(85% 60% at 28% 80%, rgba(176, 152, 120, 0.03) 0%, transparent 60%),
     radial-gradient(70% 55% at 78% 90%, rgba(227, 201, 143, 0.03) 0%, transparent 60%);
 }
 html:not([data-theme='dark']) .vignette {
-  background: radial-gradient(120% 90% at 50% 38%, transparent 58%, rgba(164, 183, 212, 0.22) 100%);
+  background: radial-gradient(120% 90% at 50% 38%, transparent 58%, rgba(150, 128, 100, 0.20) 100%);
 }

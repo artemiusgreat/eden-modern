@@ -119,7 +119,7 @@ html:not([data-theme='dark']) .footer :global(.btn-outline-noir) {
   text-shadow: none;
 }
 html:not([data-theme='dark']) .footer :global(.btn-outline-noir:hover) {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: #1c1a17;
+  border-color: #1c1a17;
   color: var(--bg);
 }

@@ -344,7 +344,7 @@
 .chevronSm { font-size: 0.6rem; }
 
 html:not([data-theme='dark']) .navbar {
-  background: rgba(247, 248, 251, 0.97);
+  background: rgba(248, 247, 245, 0.97);
   border-bottom-color: rgba(31, 44, 68, 0.16);
 }
 html:not([data-theme='dark']) .menu .links .navLink,
@@ -361,7 +361,7 @@ html:not([data-theme='dark']) .menu .links .navLink::after {
   background: #202a3d;
 }
 html:not([data-theme='dark']) .menu .links .dropMenu {
-  background: #ffffff;
+  background: #fdfcf9;
   border-color: rgba(31, 44, 68, 0.16);
   box-shadow: 0 14px 32px rgba(18, 27, 44, 0.14);
 }
@@ -372,25 +372,25 @@ html:not([data-theme='dark']) .menu .links .dropMenu .dropLabel {
   color: #6a7892;
 }
 html:not([data-theme='dark']) .menu .links .dropMenu a:hover {
-  background: rgba(31, 44, 68, 0.05);
+  background: rgba(60, 50, 40, 0.06);
 }
 html:not([data-theme='dark']) .menu .links .dropMenu .dropAll {
   /* Dimmed back down from 0.35 — noticeable but not heavy. */
   border-top-color: rgba(31, 44, 68, 0.22);
 }
 html:not([data-theme='dark']) .searchShell {
-  background: #ffffff;
+  background: #fdfcf9;
   border-color: rgba(31, 44, 68, 0.2);
 }
 html:not([data-theme='dark']) .searchShell input {
   color: #202a3d;
 }
 html:not([data-theme='dark']) .searchShell .searchBtn {
-  background: #f1f4f9;
+  background: #f5f1f0;
   color: #202a3d;
 }
 html:not([data-theme='dark']) .searchShell .searchBtn:hover {
-  background: #e5ebf5;
+  background: #ece5df;
   color: #202a3d;
 }
 html:not([data-theme='dark']) .navbarInner .iconBtn {

@@ -106,16 +106,20 @@ html[data-theme='dark'] body {
 }
 
 /* Light mode only: content area tokens and contrast.
-   Dark mode remains the existing base theme variables. */
+   Dark mode remains the existing base theme variables.
+   Backgrounds use the warm cream palette sampled from the AURA
+   reference (page #f8f7f5, cream #f5f1f0, beige #ece5df, warm
+   white #fdfcf9) instead of the old cool blue-whites, which clashed
+   with the warm gold. Text colors are unchanged. */
 html:not([data-theme='dark']) body {
-  background: #fbfdff;
+  background: #f8f7f5;
   color: #202a3d;
 }
 html:not([data-theme='dark']) main {
-  --bg: #fbfdff;
-  --bg-soft: #f4f8fd;
-  --surface: #ffffff;
-  --surface-2: #f6f9fd;
+  --bg: #f8f7f5;
+  --bg-soft: #f5f1f0;
+  --surface: #fdfcf9;
+  --surface-2: #ece5df;
   --ink: #202a3d;
   --muted: #4f617f;
   --faint: #6a7892;
@@ -127,7 +131,7 @@ html:not([data-theme='dark']) main {
      buttons, sale prices). #d2b06d was 2.06:1 on white; #8f6e22 is
      4.75:1, above the 3:1 floor. Dark mode keeps its own #e3c98f. */
   --gold-soft: #8f6e22;
-  --paper: #ffffff;
+  --paper: #fdfcf9;
   --paper-ink: #17140f;
   --danger: #c1493e;
   --gold-btn-border: #a27e29;
@@ -138,6 +142,17 @@ html:not([data-theme='dark']) main {
   --hero-btn-hover-bg: #f4f1ea;
   --hero-btn-hover-color: #0b1220;
   --brand-blue: #386bc0;
+}
+/* Light mode only: primary buttons and badges use the reference's black
+   instead of the gold gradient (white text stays — ~16:1 on #1c1a17).
+   The product-card Add button keeps its gold in
+   AddToCartButton.module.css so it still reads on product photos, which
+   are often black. Dark mode keeps the gold gradient from :root. */
+html:not([data-theme='dark']) {
+  --gold-btn-bg: #1c1a17;
+  --gold-btn-bg-hover: #2b2724;
+  --gold-btn-border: #1c1a17;
+  --gold-btn-border-hover: #1c1a17;
 }
 
 .font-serif,
@@ -246,8 +261,8 @@ em {
 }
 html:not([data-theme='dark']) .btn-gold.btn-gold,
 html:not([data-theme='dark']) .btn-gold.btn-gold:hover {
-  /* White text on the deepened gold gradient: 4.75:1 on #8f6e22,
-     5.92:1 on #7d5f1c. */
+  /* Light mode: black button (see the token override above); white text
+     reads ~16:1 on #1c1a17. */
   color: #ffffff;
 }
 /* Outline companion to btn-gold: same metrics, for paired buttons. */
@@ -318,8 +333,8 @@ html:not([data-theme='dark']) main .prose-wp button:hover,
 html:not([data-theme='dark']) main .prose-wp .wp-block-button__link:hover,
 html:not([data-theme='dark']) main .prose-wp .add_to_cart_button:hover,
 html:not([data-theme='dark']) main .prose-wp .single_add_to_cart_button:hover {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: #1c1a17;
+  border-color: #1c1a17;
   color: var(--bg);
 }
 
@@ -331,7 +346,7 @@ html:not([data-theme='dark']) main .hero .btn-noir.btn-noir {
 }
 html:not([data-theme='dark']) main .hero .btn-noir.btn-noir:hover {
   transform: scale(1.03);
-  background: #ffffff;
+  background: #fdfcf9;
   border: none;
   color: #0b1220;
 }
@@ -339,7 +354,7 @@ html:not([data-theme='dark']) main .hero .btn-noir.btn-noir:hover {
 html:not([data-theme='dark']) main input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']),
 html:not([data-theme='dark']) main textarea,
 html:not([data-theme='dark']) main select {
-  background: #ffffff;
+  background: #fdfcf9;
   color: #202a3d;
 }
 html:not([data-theme='dark']) main input::placeholder,
@@ -463,15 +478,17 @@ html:not([data-theme='dark']) main .newsletter-shell.invalid {
   /* Soft shadow lifts the badge off the photo in both themes. */
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
 }
-/* Discount badge: red pill, as on the reference card (-35%). */
+/* Discount badge: red pill in dark mode; black pill in light mode (see below). */
 .badge-sale {
   background: #c0392b;
   color: #ffffff;
   font-weight: 300;
 }
+/* Discount badge: black pill in light mode, matching the reference's
+   buttons; dark mode keeps the red pill. */
 html:not([data-theme='dark']) .badge-sale {
-  background: #c0392b;
-  border: 1px solid #c0392b;
+  background: #1c1a17;
+  border: 1px solid #1c1a17;
   color: #ffffff;
   text-shadow: none;
 }
@@ -479,6 +496,10 @@ html:not([data-theme='dark']) .badge-sale {
   background: var(--brand-blue);
   color: var(--ink);
   border: 1px solid var(--bg);
+}
+html:not([data-theme='dark']) .badge-new {
+  background: #1c1a17;
+  color: #ffffff;
 }
 
 
@@ -537,14 +558,14 @@ html:not([data-theme='dark']) .qty-stepper {
   border-color: rgba(31, 44, 68, 0.2);
 }
 html:not([data-theme='dark']) .qty-stepper button {
-  background: #eef2f8;
+  background: #f5f1f0;
   color: #202a3d;
 }
 html:not([data-theme='dark']) .qty-stepper button:hover {
-  background: #e2e8f2;
+  background: #ece5df;
 }
 html:not([data-theme='dark']) .qty-stepper span {
-  background: #f7f8fb;
+  background: #f8f7f5;
   border-left-color: rgba(31, 44, 68, 0.16);
   border-right-color: rgba(31, 44, 68, 0.16);
   color: #202a3d;
@@ -586,7 +607,7 @@ nav .breadcrumb {
 }
 
 html:not([data-theme='dark']) .info-hero {
-  background: linear-gradient(120deg, #eef4ff, #f8fbff);
+  background: linear-gradient(120deg, #ece5df, #f5f1f0);
   border-bottom-color: rgba(31, 44, 68, 0.16);
 }
 html:not([data-theme='dark']) .info-hero .page-hero-title {
