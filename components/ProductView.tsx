@@ -133,7 +133,7 @@ export default function ProductView({
         <TrackViewItem product={product} />
 
       <MDBRow className="mb-5">
-        <MDBCol lg="6" className="mb-4">
+        <MDBCol lg="6" className={`mb-4 ${styles.galleryCol}`}>
           <Gallery images={product.images} name={product.name} />
         </MDBCol>
         <MDBCol lg="6" className={styles.details}>
@@ -142,14 +142,14 @@ export default function ProductView({
           )}
           <h1 className={`${styles.title} mb-3`}>{product.name}</h1>
 
-          <div className="mb-3 d-flex align-items-center gap-2">
-            <RatingStars rating={rating} />
-            {rating > 0 && (
+          {rating > 0 && (
+            <div className={`mb-3 d-flex align-items-center gap-2 ${styles.ratingRow}`}>
+              <RatingStars rating={rating} />
               <span className={styles.mutedSmall}>
                 {rating.toFixed(1)} · {product.review_count} review{product.review_count === 1 ? '' : 's'}
               </span>
-            )}
-          </div>
+            </div>
+          )}
 
           <div className={`my-4 d-flex align-items-center gap-3 ${styles.priceRow}`}>
             {product.on_sale ? (

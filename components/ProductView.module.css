@@ -42,6 +42,53 @@ html:not([data-theme='dark']) .pdp {
   }
 }
 
+/* Mobile only: a consistent ~8px vertical rhythm across the whole
+   product page. The reference is the category → title gap (the
+   kicker's mb-2, 8px). Every block below the title now uses the
+   same ~8px gap, and the gallery gets less space above and below
+   it. Adjacent vertical margins collapse to the largest one, so
+   setting them all to 8px gives a uniform 8px rhythm. */
+@media (max-width: 991.98px) {
+  /* Less space above the gallery (the PDP container's top padding)
+     and below it (the gallery column's bottom margin). */
+  .pdp.pdp {
+    padding-top: 1rem !important;
+  }
+  .galleryCol.galleryCol {
+    margin-bottom: 8px !important;
+  }
+  /* Less padding inside the gallery panel, so the image sits closer
+     to the panel's top and bottom edges. Doubled class: the base
+     .gallery rule sits later in this file, so a single class here
+     would lose to it even inside the media query. */
+  .gallery.gallery {
+    padding: 0.75rem;
+  }
+  /* The price row's own top/bottom margins join the rhythm (its
+     internal gap between the stacked price elements is 0.5rem).
+     Its top margin is 8px (not 0) so the gap stays 8px even when
+     the rating row above it is empty (no rating) — the margins
+     collapse through the empty row to the largest one, 8px. */
+  .priceRow.priceRow {
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+  }
+  /* The rating row carries no bottom margin of its own; the gap
+     below it comes from the price row's top margin, so an empty
+     rating row (no rating) adds no dead space. */
+  .details .ratingRow.ratingRow {
+    margin-bottom: 0 !important;
+  }
+  /* ~8px between every block in the details column (title, rating,
+     stock, description, variations, quantity/add, perks, accordion).
+     !important beats Bootstrap's mb-3 / mb-4 utilities, which also
+     use !important. */
+  .details :global(.mb-3),
+  .details :global(.mb-4) {
+    margin-bottom: 8px !important;
+  }
+}
+
 /* Light mode: brighter background, like the header (#f8f7f5), with top
    and bottom borders only. The white product cards stand out on it. */
 html:not([data-theme='dark']) .related {
@@ -274,7 +321,7 @@ html:not([data-theme='dark']) .qtyStepper span {
     /* !important beats Bootstrap's align-items-center / gap-3
        utilities on the same element, which also use !important. */
     align-items: flex-start !important;
-    gap: 0.35rem !important;
+    gap: 0.5rem !important;
   }
   .priceRow .priceLarge { order: 1; }
   .priceRow .priceRegular { order: 2; }
