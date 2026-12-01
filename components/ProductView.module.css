@@ -35,6 +35,7 @@ html:not([data-theme='dark']) .related {
    photo, so it reads as a distinct panel on the cream page. */
 html:not([data-theme='dark']) .gallery {
   background: #ffffff;
+  border: 0;
 }
 
 /* Buy-box panel (right column): a card that mirrors the gallery panel,
