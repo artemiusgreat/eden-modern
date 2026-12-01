@@ -142,10 +142,11 @@ function FilterDropdown({
     );
 
   const q = query.trim().toLowerCase();
-  const visible = options
-    .filter((o) => !q || o.label.toLowerCase().includes(q))
-    // Staged selections pin to the top so chosen options stay reachable.
-    .sort((a, b) => Number(staged.includes(b.value)) - Number(staged.includes(a.value)));
+  // Options always stay in their original order — selected ones are
+  // NOT pinned to the top, so a checked item stays where it belongs
+  // in the list (e.g. "Perfumes & Colognes" stays under its parent
+  // instead of jumping above "Health & Beauty").
+  const visible = options.filter((o) => !q || o.label.toLowerCase().includes(q));
 
   const summary =
     appliedOptions.length === 0
