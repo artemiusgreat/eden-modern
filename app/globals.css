@@ -657,7 +657,6 @@ html:not([data-theme='dark']) .page-crumbs {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.25rem;
-    padding-left: 0;
     margin-bottom: 0;
   }
   .page-crumbs .breadcrumb-item,
@@ -667,9 +666,6 @@ html:not([data-theme='dark']) .page-crumbs {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .page-crumbs .container {
-    padding-left: 0;
   }
 }
 .prose-wp {

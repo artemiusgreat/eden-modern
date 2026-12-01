@@ -128,7 +128,7 @@ function FilterDropdown({
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('keydown', onKey);
     };
-  }, [open ]);
+  }, [open]);
 
   const applyStaged = () => {
     onApply(staged);
@@ -150,7 +150,7 @@ function FilterDropdown({
 
   const summary =
     appliedOptions.length === 0
-      ? `All ${name.toLowerCase()}`
+      ? `Choose options`
       : appliedOptions.length <= 2
         ? appliedOptions.map((o) => o.shortLabel ?? o.label).join(', ')
         : `${appliedOptions[0].shortLabel ?? appliedOptions[0].label}, +${appliedOptions.length - 1} more`;
@@ -282,6 +282,13 @@ export default function CatalogFilters(props: Props) {
           />
         </div>
 
+        {attributes.map((attr) => (
+          <div className={styles.group} key={attr.taxonomy}>
+            <h3 className={styles.groupTitle}>{attr.name}</h3>
+            <AttributeDropdown attr={attr} params={params} router={router} />
+          </div>
+        ))}
+
         <div className={styles.group}>
           <h3 className={styles.groupTitle}>Price</h3>
           <div className={styles.priceRow}>
@@ -327,34 +334,6 @@ export default function CatalogFilters(props: Props) {
               <span className={styles.checkLabel}>{o.label}</span>
             </label>
           ))}
-        </div>
-
-        {attributes.map((attr) => (
-          <div className={styles.group} key={attr.taxonomy}>
-            <h3 className={styles.groupTitle}>{attr.name}</h3>
-            <AttributeDropdown attr={attr} params={params} router={router} />
-          </div>
-        ))}
-
-        <div className={styles.group}>
-          <h3 className={styles.groupTitle}>Availability</h3>
-          <FilterDropdown
-            name="Availability"
-            options={[
-              { value: 'in_stock', label: 'In stock' },
-              { value: 'on_sale', label: 'On sale' },
-            ]}
-            appliedValues={[
-              ...(inStock ? ['in_stock'] : []),
-              ...(onSale ? ['on_sale'] : []),
-            ]}
-            onApply={(values) =>
-              pushUrl(router, params, {
-                in_stock: values.includes('in_stock') ? '1' : undefined,
-                on_sale: values.includes('on_sale') ? '1' : undefined,
-              })
-            }
-          />
         </div>
       </div>
     </aside>
