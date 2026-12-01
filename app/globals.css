@@ -24,12 +24,13 @@
   --paper-ink: #17140f;
   --danger: #d4695f;
   --brand-blue: #386bc0;
-  /* Deepened so white text reads across the whole gradient (WCAG AA
-     4.5:1 for normal text): white is 4.75:1 on #8f6e22, 5.92:1 on
-     #7d5f1c, 7.31:1 on #6b5218. The old pale gradient gave white only
-     1.96:1 on its light end. */
-  --gold-btn-bg: linear-gradient(135deg, #8f6e22, #7d5f1c);
-  --gold-btn-bg-hover: linear-gradient(135deg, #7d5f1c, #6b5218);
+  /* Pale gold gradient with dark text (#080d17) in dark mode — the
+     reference button style. Dark text reads ~8:1 on #d9b46c and ~6:1
+     on #b08a2e, so the deepened gradient from round 11 is not needed.
+     Light mode overrides these tokens to black with white text. */
+  --gold-btn-bg: linear-gradient(135deg, #d9b46c, #b08a2e);
+  --gold-btn-bg-hover: linear-gradient(135deg, #cda457, #9f7722);
+  --gold-btn-text: #080d17;
   --gold-btn-border: #a27e29;
   --gold-btn-border-hover: #8f6e22;
   --hero-btn-bg: transparent;
@@ -143,14 +144,13 @@ html:not([data-theme='dark']) main {
   --hero-btn-hover-color: #0b1220;
   --brand-blue: #386bc0;
 }
-/* Light mode only: primary buttons and badges use the reference's black
-   instead of the gold gradient (white text stays — ~16:1 on #1c1a17).
-   The product-card Add button keeps its gold in
-   AddToCartButton.module.css so it still reads on product photos, which
-   are often black. Dark mode keeps the gold gradient from :root. */
+/* Light mode only: primary buttons use the reference's black instead of
+   the gold gradient, with white text (~16:1 on #1c1a17). Dark mode
+   keeps the pale gold gradient with dark text from :root. */
 html:not([data-theme='dark']) {
   --gold-btn-bg: #1c1a17;
   --gold-btn-bg-hover: #2b2724;
+  --gold-btn-text: #ffffff;
   --gold-btn-border: #1c1a17;
   --gold-btn-border-hover: #1c1a17;
 }
@@ -240,8 +240,8 @@ em {
 }
 .btn-gold.btn-gold {
   background: var(--gold-btn-bg);
-  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
-  color: #ffffff;
+  /* Dark text on the pale gold gradient in dark mode; white on black in light mode. */
+  color: var(--gold-btn-text);
   border: none;
   text-transform: uppercase;
   font-size: var(--font-size-btn);
@@ -257,7 +257,7 @@ em {
 .btn-gold.btn-gold:hover {
   transform: scale(1.03);
   filter: brightness(1.06);
-  color: #ffffff;
+  color: var(--gold-btn-text);
 }
 html:not([data-theme='dark']) .btn-gold.btn-gold,
 html:not([data-theme='dark']) .btn-gold.btn-gold:hover {
@@ -288,7 +288,7 @@ html:not([data-theme='dark']) .btn-gold.btn-gold:hover {
 .btn-primary.btn-primary {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  color: #ffffff;
+  color: var(--gold-btn-text);
   text-transform: uppercase;
   font-size: var(--font-size-btn);
   font-weight: var(--fw-light);
@@ -450,7 +450,7 @@ html:not([data-theme='dark']) main .newsletter-shell.invalid {
 }
 .newsletter-shell button {
   background: var(--gold-btn-bg);
-  color: #ffffff;
+  color: var(--gold-btn-text);
   border: none;
   padding: 0 var(--space-btn-outline-px);
   font-size: var(--font-size-btn);
@@ -734,7 +734,7 @@ html:not([data-theme='dark']) .info-hero .breadcrumb-item.active {
 .prose-wp .single_add_to_cart_button {
   display: inline-block;
   background: var(--gold-btn-bg);
-  color: #ffffff;
+  color: var(--gold-btn-text);
   border: 0;
   border-radius: 2px;
   padding: 0.8rem 1.6rem;
@@ -749,7 +749,7 @@ html:not([data-theme='dark']) .info-hero .breadcrumb-item.active {
 .prose-wp .add_to_cart_button:hover,
 .prose-wp .single_add_to_cart_button:hover {
   background: var(--gold-btn-bg-hover);
-  color: #ffffff;
+  color: var(--gold-btn-text);
 }
 /* WooCommerce screen-reader text must never render visibly. */
 .prose-wp .screen-reader-text {

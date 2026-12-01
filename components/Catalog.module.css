@@ -183,15 +183,15 @@
   background: var(--gold-btn-bg);
   border: 1px solid var(--gold-btn-border);
   border-radius: 3px;
-  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
-  color: #ffffff;
+  /* Dark text on the pale gold gradient in dark mode; white on black in light mode. */
+  color: var(--gold-btn-text);
   font-size: 0.85rem;
   cursor: pointer;
 }
 .applyBtn.applyBtn:hover {
   background: var(--gold-btn-bg-hover);
   border-color: var(--gold-btn-border-hover);
-  color: #ffffff;
+  color: var(--gold-btn-text);
 }
 
 /* ---------- Attribute multiselect dropdown (long groups) ---------- */
@@ -284,8 +284,8 @@
 .ddDone.ddDone:hover {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
-  color: #ffffff;
+  /* Dark text on the pale gold gradient in dark mode; white on black in light mode. */
+  color: var(--gold-btn-text);
 }
 
 /* ---------- Toolbar ---------- */
@@ -399,8 +399,8 @@
 .pageCurrent.pageCurrent {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  /* White text on the deepened gold gradient: 4.75:1–5.92:1. */
-  color: #ffffff;
+  /* Dark text on the pale gold gradient in dark mode; white on black in light mode. */
+  color: var(--gold-btn-text);
 }
 .pageCurrent.pageCurrent:hover {
   color: #0a0f1a;

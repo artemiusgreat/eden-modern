@@ -1,10 +1,9 @@
-/* Compact add-to-bag button used on product cards: a small gold "Add"
+/* Compact add-to-bag button used on product cards: a small "Add"
    button in the price row, at the bottom-right of the card, next to
    the price. Always visible.
    Doubled class (0,2,0) beats MDB's .btn-primary (0,1,0) without !important.
-   Gold in both themes, using the app's standard gold-button tokens, so it
-   reads on any photo — black packaging included. White text on the
-   deepened gold gradient: 4.75:1–5.92:1. */
+   Uses the app's standard gold-button tokens: pale gold with dark text
+   in dark mode, black with white text in light mode. */
 
 .cartBtn.cartBtn {
   width: auto;
@@ -17,7 +16,7 @@
   border-radius: 2px;
   border: none;
   background: var(--gold-btn-bg);
-  color: #ffffff;
+  color: var(--gold-btn-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -29,7 +28,7 @@
 .cartBtn.cartBtn:hover:not(:disabled) {
   background: var(--gold-btn-bg-hover);
   border: none;
-  color: #ffffff;
+  color: var(--gold-btn-text);
 }
 .cartBtn.cartBtn:disabled {
   opacity: 0.35;
@@ -49,12 +48,12 @@
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn {
   background: var(--gold-btn-bg);
   border: none;
-  color: #ffffff;
+  color: var(--gold-btn-text);
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn:hover:not(:disabled) {
   background: var(--gold-btn-bg-hover);
   border: none;
-  color: #ffffff;
+  color: var(--gold-btn-text);
 }

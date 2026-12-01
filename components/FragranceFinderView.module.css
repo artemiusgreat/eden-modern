@@ -143,7 +143,7 @@ html:not([data-theme='dark']) .searchBtn.searchBtn {
      transparent at rest and only turned dark navy on hover. */
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
-  color: #ffffff;
+  color: var(--gold-btn-text);
   box-shadow: none;
   text-shadow: none;
 }
@@ -151,7 +151,7 @@ html:not([data-theme='dark']) .searchBtn.searchBtn:hover,
 html:not([data-theme='dark']) .searchBtn.searchBtn:focus {
   background: var(--gold-btn-bg-hover);
   border-color: var(--gold-btn-border-hover);
-  color: #ffffff;
+  color: var(--gold-btn-text);
 }
 html:not([data-theme='dark']) .chip.chip {
   background: transparent;
