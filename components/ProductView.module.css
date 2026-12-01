@@ -57,6 +57,7 @@ html[data-theme='dark'] .related {
 html:not([data-theme='dark']) .gallery {
   background: #ffffff;
   border: 0;
+  padding: 0;
 }
 
 /* Buy-box panel (right column): a card that mirrors the gallery panel,

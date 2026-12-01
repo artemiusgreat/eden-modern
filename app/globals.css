@@ -127,7 +127,7 @@ html:not([data-theme='dark']) main {
      borders actually separate the page. */
   --ink: #161e2e;
   --muted: #394963;
-  --faint: #4c5a70;
+  --faint: #ccc;
   --line: rgba(31, 44, 68, 0.2);
   --line-strong: rgba(31, 44, 68, 0.32);
   --gold: #b08a2e;
@@ -267,6 +267,7 @@ em {
   transform: scale(1.03);
   filter: brightness(1.06);
   color: var(--gold-btn-text);
+  box-shadow: none;
 }
 html:not([data-theme='dark']) .btn-gold.btn-gold,
 html:not([data-theme='dark']) .btn-gold.btn-gold:hover {
