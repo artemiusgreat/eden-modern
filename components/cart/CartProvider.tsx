@@ -171,7 +171,7 @@ function CartDrawer() {
           </button>
         </div>
 
-        <div className={`${styles.body} p-4`}>
+        <div className={`${styles.body} px-4 pt-3 pb-4`}>
           {!cart || cart.items.length === 0 ? (
             <div className="text-center mt-5">
               <MDBIcon fas icon="bag-shopping" size="3x" className={"mb-3 " + styles.emptyIcon} />

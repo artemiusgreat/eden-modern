@@ -62,6 +62,19 @@
   padding: 1rem 0;
 }
 
+/* First item: no top padding, so the list starts closer to the
+   "Order Summary" title (the body already has top padding). */
+.line:first-child {
+  padding-top: 0;
+}
+
+/* Last item: no bottom border, so there is no stray divider line
+   under the final product (the footer above the subtotal carries
+   its own top border). */
+.line:last-child {
+  border-bottom: 0;
+}
+
 .thumb {
   width: 84px;
   height: 84px;

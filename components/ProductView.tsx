@@ -71,6 +71,12 @@ export default function ProductView({
   related: StoreProduct[];
 }) {
   const { prices } = product;
+  // Display name: everything before the first comma (e.g. "Zodiac
+  // Scorpio by Jo Milano" from "Zodiac Scorpio by Jo Milano, 3.4 oz
+  // EDP Spray for Unisex"). If there is no comma, the name is shown
+  // as is. Used for the page title and the breadcrumb only — the full
+  // name is kept for image alt text, analytics, and metadata.
+  const displayName = product.name.split(',')[0].trim();
   const [qty, setQty] = useState(1);
   const isVariable = product.type === 'variable' && (product.variations?.length ?? 0) > 0;
   // Group variations by attribute name -> unique values
@@ -125,9 +131,9 @@ export default function ProductView({
               },
             ]
             : []),
-          { label: product.name },
+          { label: displayName },
         ]}
-        title={product.name}
+        title={displayName}
       />
       <MDBContainer className={`py-5 ${styles.pdp}`}>
         <TrackViewItem product={product} />
@@ -140,7 +146,7 @@ export default function ProductView({
             {product.categories[0] && (
               <p className="kicker mb-2">{product.categories[0].name}</p>
             )}
-            <h1 className={`${styles.title}`}>{product.name}</h1>
+            <h1 className={`${styles.title}`}>{displayName}</h1>
 
             <div className="mb-3 d-flex align-items-center gap-2">
               <RatingStars rating={rating} />
