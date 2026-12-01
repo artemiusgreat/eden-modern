@@ -148,12 +148,14 @@ html:not([data-theme='dark']) main {
   --hero-btn-hover-color: #0b1220;
   --brand-blue: #386bc0;
 }
-/* Light mode only: primary buttons use the reference's black instead of
-   the gold gradient, with white text (~16:1 on #1c1a17). Dark mode
-   keeps the pale gold gradient with dark text from :root. */
+/* Light mode only: primary buttons use a black-metal gradient instead of
+   the gold gradient, with white text. The gradient runs from a warm
+   dark-grey highlight through the site's black (#1c1a17) to near-black,
+   so the buttons read as black metal the way dark mode's read as gold
+   metal. Dark mode keeps the pale gold gradient with dark text. */
 html:not([data-theme='dark']) {
-  --gold-btn-bg: #1c1a17;
-  --gold-btn-bg-hover: #2b2724;
+  --gold-btn-bg: linear-gradient(135deg, #3a352f, #1c1a17 55%, #0e0d0c);
+  --gold-btn-bg-hover: linear-gradient(135deg, #4a423a, #2b2724 55%, #171512);
   --gold-btn-text: #ffffff;
   --gold-btn-border: #1c1a17;
   --gold-btn-border-hover: #1c1a17;
@@ -339,8 +341,8 @@ html:not([data-theme='dark']) main .prose-wp button:hover,
 html:not([data-theme='dark']) main .prose-wp .wp-block-button__link:hover,
 html:not([data-theme='dark']) main .prose-wp .add_to_cart_button:hover,
 html:not([data-theme='dark']) main .prose-wp .single_add_to_cart_button:hover {
-  background: #1c1a17;
-  border-color: #1c1a17;
+  background: var(--gold-btn-bg-hover);
+  border-color: var(--gold-btn-border-hover);
   color: var(--bg);
 }
 
