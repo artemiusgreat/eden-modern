@@ -8,11 +8,14 @@ export interface HeroCrumb {
 }
 
 /**
- * Unified page subheader used across the whole app: breadcrumbs only,
- * kept short — no heading, divider or caption. The page's own content
- * carries the title; the hero is just the trail back.
- * Pass `full` to restore the classic hero (title, gold divider, caption)
- * on pages that need it — Magazine and Contacts.
+ * Unified page subheader used across the whole app.
+ *
+ * The breadcrumbs live OUTSIDE the hero, in their own strip on the page
+ * background, so they look identical on every page (same spacing: the
+ * strip is py-3, the breadcrumb mb-0) whether or not the page has a
+ * full hero. The hero band itself (title, gold divider, caption) only
+ * renders when `full` is passed — Magazine and Contacts. Pages without
+ * a full hero just get the breadcrumb strip.
  */
 export default function PageHero({
   crumbs,
@@ -26,30 +29,34 @@ export default function PageHero({
   full?: boolean;
 }) {
   return (
-    <div className="info-hero">
-      <MDBContainer className={full ? "py-5" : "py-3"}>
-        <MDBBreadcrumb className={full ? "mb-3" : "mb-0"}>
-          {crumbs.map((c, i) => {
-            const last = i === crumbs.length - 1;
-            return c.href && !last ? (
-              <MDBBreadcrumbItem key={c.label}>
-                <Link href={c.href}>{c.label}</Link>
-              </MDBBreadcrumbItem>
-            ) : (
-              <MDBBreadcrumbItem key={c.label} active>
-                {c.label}
-              </MDBBreadcrumbItem>
-            );
-          })}
-        </MDBBreadcrumb>
-        {full ? (
-          <>
+    <>
+      <div className="page-crumbs">
+        <MDBContainer className="py-3">
+          <MDBBreadcrumb className="mb-0">
+            {crumbs.map((c, i) => {
+              const last = i === crumbs.length - 1;
+              return c.href && !last ? (
+                <MDBBreadcrumbItem key={c.label}>
+                  <Link href={c.href}>{c.label}</Link>
+                </MDBBreadcrumbItem>
+              ) : (
+                <MDBBreadcrumbItem key={c.label} active>
+                  {c.label}
+                </MDBBreadcrumbItem>
+              );
+            })}
+          </MDBBreadcrumb>
+        </MDBContainer>
+      </div>
+      {full ? (
+        <div className="info-hero">
+          <MDBContainer className="py-5">
             <h1 className="font-serif page-hero-title">{title}</h1>
             <div className="divider-gold page-hero-divider" aria-hidden="true" />
             {caption ? <p className="page-hero-caption">{caption}</p> : null}
-          </>
-        ) : null}
-      </MDBContainer>
-    </div>
+          </MDBContainer>
+        </div>
+      ) : null}
+    </>
   );
 }

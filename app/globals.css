@@ -618,12 +618,11 @@ html:not([data-theme='dark']) .info-hero .page-hero-title {
 html:not([data-theme='dark']) .info-hero .page-hero-caption {
   color: #4f617f;
 }
-html:not([data-theme='dark']) .info-hero .breadcrumb-item,
-html:not([data-theme='dark']) .info-hero .breadcrumb-item a {
-  color: #4f617f;
-}
-html:not([data-theme='dark']) .info-hero .breadcrumb-item.active {
-  color: #202a3d;
+/* Breadcrumb strip (outside the hero, on the page background): the links
+   use the global .breadcrumb-item a colour (var(--muted)); the current
+   page is the ink colour so it reads in both themes. */
+.page-crumbs .breadcrumb-item.active {
+  color: var(--ink);
 }
 .prose-wp {
   line-height: 1.4rem;
