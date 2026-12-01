@@ -51,10 +51,11 @@
 }
 
 .title {
-  font-size: 2.2rem;
-  line-height: 1.2;
+  font-size: 1.2rem;
+  line-height: 1.6;
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 300;
+  font-family: var(--font-sans);
 }
 
 .perkRow {
@@ -176,7 +177,8 @@
 /* Refactored from inline styles */
 .galleryMin { min-height: 400px; }
 .mutedSmall { color: var(--muted); font-size: 0.85rem; }
-.priceLarge { font-size: 2.2rem; font-family: var(--font-price); font-weight: 100; }
+.priceLarge { font-size: 2.2rem; font-family: var(--font-prata); font-weight: 100; }
+.priceRegular { font-family: var(--font-prata); }
 .badgeStatic { position: static; }
 .inStockLabel { color: #7fb08a; font-size: 0.9rem; }
 .perkBorder { border-bottom: 1px solid var(--line); }

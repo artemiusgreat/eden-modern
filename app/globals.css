@@ -239,13 +239,14 @@ em {
   justify-self: stretch;
 }
 .btn-gold.btn-gold {
+  box-shadow: none;
   background: var(--gold-btn-bg);
   /* Dark text on the pale gold gradient in dark mode; white on black in light mode. */
   color: var(--gold-btn-text);
   border: none;
   text-transform: uppercase;
   font-size: var(--font-size-btn);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-regular);
   padding: var(--space-btn-py) var(--space-btn-px);
   border-radius: var(--radius-2);
   display: block;
@@ -286,12 +287,13 @@ html:not([data-theme='dark']) .btn-gold.btn-gold:hover {
   color: var(--gold-soft);
 }
 .btn-primary.btn-primary {
+  box-shadow: none;
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
   color: var(--gold-btn-text);
   text-transform: uppercase;
   font-size: var(--font-size-btn);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-regular);
 }
 
 /* Link-style buttons get the same 300-weight treatment as the other

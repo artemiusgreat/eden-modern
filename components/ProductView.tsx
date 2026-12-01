@@ -150,7 +150,7 @@ export default function ProductView({
           <div className="my-4 d-flex align-items-center gap-3">
             {product.on_sale ? (
               <>
-                <span className="price-regular fs-5">
+                <span className={"price-regular fs-5 " + styles.priceRegular}>
                   {formatPrice(prices.regular_price, prices.currency_minor_unit, prices.currency_symbol)}
                 </span>
                 <span className={styles.priceLarge}>
@@ -247,7 +247,7 @@ export default function ProductView({
               <MDBIcon fas icon="rotate-left" /> 15-day returns on eligible items
             </div>
             <div className={`${styles.perkRow} ${styles.perkBorder}`}>
-              <MDBIcon fas icon="shield-halved" /> 100% authentic - sourced from trusted brands
+              <MDBIcon fas icon="shield-halved" /> 100% authentic
             </div>
           </div>
 
