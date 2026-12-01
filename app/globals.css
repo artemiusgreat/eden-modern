@@ -28,8 +28,8 @@
      reference button style. Dark text reads ~8:1 on #d9b46c and ~6:1
      on #b08a2e, so the deepened gradient from round 11 is not needed.
      Light mode overrides these tokens to black with white text. */
-  --gold-btn-bg: linear-gradient(135deg, #d9b46c, #b08a2e);
-  --gold-btn-bg-hover: linear-gradient(135deg, #cda457, #9f7722);
+  --gold-btn-bg: linear-gradient(180deg, #d9b46c, #b08a2e);
+  --gold-btn-bg-hover: linear-gradient(180deg, #cda457, #9f7722);
   --gold-btn-text: #080d17;
   --gold-btn-border: #a27e29;
   --gold-btn-border-hover: #8f6e22;
@@ -157,8 +157,8 @@ html:not([data-theme='dark']) main {
    this sits between the two. Dark mode keeps the pale gold gradient
    with dark text. */
 html:not([data-theme='dark']) {
-  --gold-btn-bg: linear-gradient(135deg, #5a534b, #1c1a17 55%, #0b0a09);
-  --gold-btn-bg-hover: linear-gradient(135deg, #6a6258, #2b2724 55%, #171512);
+  --gold-btn-bg: linear-gradient(180deg, #5a534b, #1c1a17 55%, #0b0a09);
+  --gold-btn-bg-hover: linear-gradient(180deg, #6a6258, #2b2724 55%, #171512);
   --gold-btn-text: #ffffff;
   --gold-btn-border: #1c1a17;
   --gold-btn-border-hover: #1c1a17;
