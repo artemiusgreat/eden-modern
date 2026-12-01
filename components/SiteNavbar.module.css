@@ -203,6 +203,7 @@
   position: relative;
   flex-shrink: 0;
   border: 1px solid var(--line-strong);
+  border-radius: 4px;
 }
 .navbarInner .iconBtn:hover,
 .navbarInner .iconBtn:focus-visible {
@@ -211,14 +212,19 @@
   background-color: transparent;
 }
 
-/* Bag count badge: solid gold pill with dark text in both themes, so the
-   count reads on the white light header and the dark navy header alike.
-   Doubled class (0,2,0) beats MDB's light .badge-danger (0,1,0) —
-   dark-red text on near-white pink — without !important. */
+/* Bag count badge: solid pill, so the count reads on the header in both
+   themes. The background is hardcoded per theme instead of using the
+   button token: the token changed under it in round 17 and the count
+   lost its background in light mode. Doubled class (0,2,0) beats MDB's
+   light .badge-danger (0,1,0) — dark-red text on near-white pink —
+   without !important. */
 .cartCount.cartCount {
-  background: var(--gold-btn-bg);
+  background: #1c1a17;
   color: #ffffff;
   font-weight: 600;
+}
+html[data-theme='dark'] .cartCount.cartCount {
+  background: linear-gradient(135deg, #8f6e22, #7d5f1c);
 }
 
 /* The search and actions live outside the collapsible menu, so they stay
@@ -394,10 +400,12 @@ html:not([data-theme='dark']) .searchShell .searchBtn:hover {
   color: #202a3d;
 }
 html:not([data-theme='dark']) .navbarInner .iconBtn {
+  background: #fdfcf9;
   border-color: rgba(31, 44, 68, 0.2);
 }
 html:not([data-theme='dark']) .navbarInner .iconBtn:hover,
 html:not([data-theme='dark']) .navbarInner .iconBtn:focus-visible {
+  background-color: #fdfcf9;
   border-color: #a27e29;
   color: #9f7722;
 }

@@ -42,18 +42,19 @@
    (0,3,2) — the tripled class plus `main` scores (0,4,2) for the base
    rule and (0,6,2) on hover, so the background survives in light mode.
    Without this, the button rendered as bare text on the photo.
-   The gold is hardcoded here (not the token): the light-mode token is
-   now black, but this button sits on product photos — often black —
-   where a black button would vanish, so it stays gold in light mode. */
+   The background follows the button token: black in light mode (like
+   the other primary buttons) and gold in dark mode. Black reads fine
+   here because the button sits in the price row on the card, not on
+   the product photo. */
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn {
-  background: linear-gradient(135deg, #8f6e22, #7d5f1c);
+  background: var(--gold-btn-bg);
   border: none;
   color: #ffffff;
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #7d5f1c, #6b5218);
+  background: var(--gold-btn-bg-hover);
   border: none;
   color: #ffffff;
 }
