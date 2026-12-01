@@ -11,6 +11,25 @@
   border-radius: 3px;
   padding: 1.6rem;
 }
+/* Light mode: the gallery panel is pure white, matching the product
+   photo, so it reads as a distinct panel on the cream page. */
+html:not([data-theme='dark']) .gallery {
+  background: #ffffff;
+}
+
+/* Buy-box panel (right column): a card that mirrors the gallery panel,
+   so the image and the details read as two clear panels side by side
+   instead of one flat cream stretch. Light mode white, dark mode the
+   same surface as the gallery. */
+.details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1.6rem;
+}
+html:not([data-theme='dark']) .details {
+  background: #ffffff;
+}
 .main {
   aspect-ratio: 1 / 1;
   display: flex;

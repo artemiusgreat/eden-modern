@@ -378,6 +378,12 @@
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
+/* Light mode: the Collections and Brands bands are white, so they read
+   as distinct bands against the cream page instead of blending into it.
+   Dark mode keeps the soft surface. */
+html:not([data-theme='dark']) .featuredCollections {
+  background: #ffffff;
+}
 .featuredCollections :global(.noir-kicker) {
   margin-bottom: 0.55rem;
 }
@@ -564,6 +570,11 @@
   color: var(--ink);
   text-align: center;
   padding: 4.5rem 0;
+}
+/* Light mode: the newsletter band is a deeper beige, so it stands apart
+   from the cream page as its own section. Dark mode keeps the gradient. */
+html:not([data-theme='dark']) .ctaBand {
+  background: #ece5df;
 }
 .ctaBand h2 {
   font-size: clamp(1.8rem, 3.6vw, 2.9rem);

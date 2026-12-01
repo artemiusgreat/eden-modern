@@ -132,7 +132,7 @@ export default function ProductView({
         <MDBCol lg="6" className="mb-4">
           <Gallery images={product.images} name={product.name} />
         </MDBCol>
-        <MDBCol lg="6">
+        <MDBCol lg="6" className={styles.details}>
           {product.categories[0] && (
             <p className="kicker mb-2">{product.categories[0].name}</p>
           )}

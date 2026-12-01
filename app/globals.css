@@ -121,11 +121,15 @@ html:not([data-theme='dark']) main {
   --bg-soft: #f5f1f0;
   --surface: #fdfcf9;
   --surface-2: #ece5df;
-  --ink: #202a3d;
-  --muted: #4f617f;
-  --faint: #6a7892;
-  --line: rgba(31, 44, 68, 0.14);
-  --line-strong: rgba(31, 44, 68, 0.24);
+  /* Text is a step darker than before so it reads crisply on the cream
+     page instead of washing out: ink near-black navy, muted and faint
+     darker slate. Lines are stronger too, so section dividers and card
+     borders actually separate the page. */
+  --ink: #161e2e;
+  --muted: #394963;
+  --faint: #4c5a70;
+  --line: rgba(31, 44, 68, 0.2);
+  --line-strong: rgba(31, 44, 68, 0.32);
   --gold: #b08a2e;
   --gold-deep: #8f6e22;
   /* Gold-soft is used as text in the light theme (links, chips, filter
