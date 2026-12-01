@@ -284,7 +284,7 @@ export default function ProductView({
       </MDBRow>
 
       {related.length > 0 && (
-        <section className="mt-5">
+        <section className={`mt-5 ${styles.related}`}>
           <div className="text-center mb-4">
             <h2 className="section-title">You may also like</h2>
             <div className="divider-gold" />

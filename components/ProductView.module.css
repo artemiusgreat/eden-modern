@@ -5,6 +5,26 @@
   /* scope anchor */
 }
 
+/* Light mode: the PDP page is white by default instead of the warm
+   cream page background. The white is extended full-bleed beyond the
+   container's max-width (box-shadow + clip-path) so the whole page
+   reads white, not a white column on cream. */
+html:not([data-theme='dark']) .pdp {
+  background: #ffffff;
+  box-shadow: 0 0 0 100vmax #ffffff;
+  clip-path: inset(0 -100vmax);
+}
+
+/* Light mode: the "You may also like" section gets a beige background
+   with top and bottom borders only, so it reads as its own band on
+   the white page. The white product cards stand out on the beige. */
+html:not([data-theme='dark']) .related {
+  background: #ece5df;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 2.5rem 1.5rem;
+}
+
 .gallery {
   border: 1px solid var(--line);
   background: var(--surface);
