@@ -5,9 +5,10 @@
    Light mode: white card with a visible border, so it reads as a card
    on the cream page instead of blending into it. Dark mode: the old
    dark card — deep navy body, gold accents. The Add button lives
-   inside the image as a hover overlay (a full-width bar at the bottom
-   of the photo, glass in light mode, gold in dark mode); the price
-   row below the name holds the prices only. */
+   inside the image as a hover overlay (a bar at the bottom of the
+   photo, inset from the edges with space around it, metal in light
+   mode, gold in dark mode); the price row below the name holds the
+   prices only. */
 
 .card.card {
   position: relative;
@@ -60,16 +61,18 @@
   object-fit: cover;
 }
 
-/* Add button as a hover overlay inside the image: a full-width bar at
-   the bottom of the photo. Hidden until the card is hovered (or
+/* Add button as a hover overlay inside the image: a bar at the bottom of
+   the photo, inset from the image edges so it has space around it (like
+   the reference card, where the button sits inside the photo with the
+   image visible around it). Hidden until the card is hovered (or
    keyboard-focused), then it slides up into view. The button itself
-   keeps the standard button token (glass in light mode, gold in dark
+   keeps the standard button token (metal in light mode, gold in dark
    mode); see .hoverBtn in AddToCartButton.module.css. */
 .hoverAdd {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
   z-index: 2;
   opacity: 0;
   transform: translateY(100%);
