@@ -643,8 +643,8 @@ html[data-theme='dark'] .page-crumbs {
   background: #0b0f1c;
 }
 html:not([data-theme='dark']) .page-crumbs {
-  border-bottom: 0;
-  box-shadow: 0 4px 6px rgba(31, 44, 68, 0.15);
+  border-bottom: 1px solid #dfdfdf;
+  box-shadow: 0 4px 6px rgba(31, 44, 68, 0.1);
 }
 .page-crumbs .breadcrumb-item.active {
   color: var(--ink);
