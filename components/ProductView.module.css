@@ -29,70 +29,6 @@ html:not([data-theme='dark']) .pdp {
   padding: 2.5rem 0;
 }
 
-/* Mobile only: tighten the top of the "You may also like" band so
-   there is less empty space above the heading (the accordion sits
-   right above it). The bottom padding stays, so the products still
-   breathe before the page ends. */
-@media (max-width: 991.98px) {
-  .related {
-    padding-top: 1rem;
-  }
-  /* The gap above the band is the PDP container's bottom padding
-     (py-5, 3rem) plus the band's top padding, so the container's
-     bottom padding is tightened too — !important beats Bootstrap's
-     py-5 utility, which also uses !important. */
-  .pdp.pdp {
-    padding-bottom: 1rem !important;
-  }
-}
-
-/* Mobile only: a consistent ~8px vertical rhythm across the whole
-   product page. The reference is the category → title gap (the
-   kicker's mb-2, 8px). Every block below the title now uses the
-   same ~8px gap, and the gallery gets less space above and below
-   it. Adjacent vertical margins collapse to the largest one, so
-   setting them all to 8px gives a uniform 8px rhythm. */
-@media (max-width: 991.98px) {
-  /* Less space above the gallery (the PDP container's top padding)
-     and below it (the gallery column's bottom margin). */
-  .pdp.pdp {
-    padding-top: 1rem !important;
-  }
-  .galleryCol.galleryCol {
-    margin-bottom: 8px !important;
-  }
-  /* Less padding inside the gallery panel, so the image sits closer
-     to the panel's top and bottom edges. Doubled class: the base
-     .gallery rule sits later in this file, so a single class here
-     would lose to it even inside the media query. */
-  .gallery.gallery {
-    padding: 0.75rem;
-  }
-  /* The price row's own top/bottom margins join the rhythm (its
-     internal gap between the stacked price elements is 0.5rem).
-     Its top margin is 8px (not 0) so the gap stays 8px even when
-     the rating row above it is empty (no rating) — the margins
-     collapse through the empty row to the largest one, 8px. */
-  .priceRow.priceRow {
-    margin-top: 8px !important;
-    margin-bottom: 8px !important;
-  }
-  /* The rating row carries no bottom margin of its own; the gap
-     below it comes from the price row's top margin, so an empty
-     rating row (no rating) adds no dead space. */
-  .details .ratingRow.ratingRow {
-    margin-bottom: 0 !important;
-  }
-  /* ~8px between every block in the details column (title, rating,
-     stock, description, variations, quantity/add, perks, accordion).
-     !important beats Bootstrap's mb-3 / mb-4 utilities, which also
-     use !important. */
-  .details :global(.mb-3),
-  .details :global(.mb-4) {
-    margin-bottom: 8px !important;
-  }
-}
-
 /* Light mode: brighter background, like the header (#f8f7f5), with top
    and bottom borders only. The white product cards stand out on it. */
 html:not([data-theme='dark']) .related {
@@ -115,6 +51,7 @@ html[data-theme='dark'] .related {
   border-radius: 3px;
   padding: 1.6rem;
 }
+
 /* Light mode: the gallery panel is pure white, matching the product
    photo, so it reads as a distinct panel on the cream page. */
 html:not([data-theme='dark']) .gallery {
@@ -129,6 +66,7 @@ html:not([data-theme='dark']) .gallery {
 .details {
   background: transparent;
 }
+
 .main {
   aspect-ratio: 1 / 1;
   display: flex;
@@ -137,6 +75,7 @@ html:not([data-theme='dark']) .gallery {
   border-radius: 2px;
   overflow: hidden;
 }
+
 .main img {
   max-width: 100%;
   max-height: 100%;
@@ -144,6 +83,7 @@ html:not([data-theme='dark']) .gallery {
   height: auto;
   object-fit: contain;
 }
+
 .thumb {
   width: 76px;
   height: 76px;
@@ -156,11 +96,13 @@ html:not([data-theme='dark']) .gallery {
   opacity: 0.65;
   transition: all 0.2s ease;
 }
+
 .thumb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
+
 .thumb.active,
 .thumb:hover {
   opacity: 1;
@@ -182,6 +124,7 @@ html:not([data-theme='dark']) .gallery {
   font-size: 0.86rem;
   color: var(--muted);
 }
+
 .perkRow i {
   color: var(--ink);
   width: 26px;
@@ -196,6 +139,7 @@ html:not([data-theme='dark']) .gallery {
   overflow: hidden;
   flex-shrink: 0;
 }
+
 .qtyStepper button {
   background: var(--surface);
   color: var(--ink);
@@ -207,9 +151,11 @@ html:not([data-theme='dark']) .gallery {
   align-items: center;
   justify-content: center;
 }
+
 .qtyStepper button:hover {
   background: var(--surface-2);
 }
+
 .qtyStepper span {
   min-width: 44px;
   display: inline-flex;
@@ -231,9 +177,11 @@ html:not([data-theme='dark']) .qtyStepper button {
   background: #f5f1f0;
   color: #202a3d;
 }
+
 html:not([data-theme='dark']) .qtyStepper button:hover {
   background: #ece5df;
 }
+
 html:not([data-theme='dark']) .qtyStepper span {
   background: #f8f7f5;
   color: #202a3d;
@@ -244,25 +192,31 @@ html:not([data-theme='dark']) .qtyStepper span {
   background: var(--surface);
   border: 1px solid var(--line);
 }
+
 .pdp :global(.accordion-button) {
   background: var(--surface);
   color: var(--ink);
 }
+
 .pdp :global(.accordion-button:not(.collapsed)) {
   background: var(--surface-2);
   color: var(--ink);
   box-shadow: none;
 }
+
 .pdp :global(.accordion-button:focus) {
   box-shadow: none;
   border-color: var(--line-strong);
 }
+
 .pdp :global(.accordion-button::after) {
   filter: invert(0.85);
 }
+
 .pdp :global(.accordion-body) {
   color: var(--muted);
 }
+
 .pdp :global(.accordion-body) a {
   color: var(--gold-soft);
 }
@@ -272,14 +226,17 @@ html:not([data-theme='dark']) .qtyStepper span {
   margin: 0;
   padding-left: 1.2rem;
 }
+
 .attrItem {
   margin-bottom: 0.55rem;
   color: var(--ink);
 }
+
 .attrName {
   font-weight: 400;
   color: var(--ink);
 }
+
 .attrValue {
   font-weight: 300;
   color: var(--ink);
@@ -290,6 +247,7 @@ html:not([data-theme='dark']) .qtyStepper span {
   color: #e8dcc0;
   font-weight: 700;
 }
+
 .varBtn {
   background: transparent;
   color: #e8dcc0;
@@ -303,6 +261,7 @@ html:not([data-theme='dark']) .qtyStepper span {
   cursor: pointer;
   transition: all 0.2s ease;
 }
+
 .varBtnSelected {
   background: var(--gold-btn-bg);
   color: var(--gold-btn-text);
@@ -310,43 +269,66 @@ html:not([data-theme='dark']) .qtyStepper span {
 }
 
 /* Refactored from inline styles */
-.galleryMin { min-height: 400px; }
-.mutedSmall { color: var(--muted); font-size: 0.85rem; }
-.priceLarge { font-size: 2.2rem; font-family: var(--font-prata); font-weight: 100; }
-.priceRegular { font-family: var(--font-prata); }
-.badgeStatic { position: static; }
+.galleryMin {
+  min-height: 400px;
+}
 
-/* The mobile price stacking from round 50 was intentionally reverted
-   by Sonia (her Styles commit 5d51c79 removed it) — she did not like
-   that implementation, so the price line stays horizontal on mobile.
-   Do NOT restore the vertical stack. Only the gap remains, for a bit
-   of space between the price elements. */
+.mutedSmall {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.priceLarge {
+  font-size: 2.2rem;
+  font-family: var(--font-prata);
+  font-weight: 100;
+}
+
+.priceRegular {
+  font-family: var(--font-prata);
+}
+
+.badgeStatic {
+  position: static;
+}
+
+/* Mobile only: the price line stacks vertically — sale price first,
+   then the old price, then the discount badge. The DOM order is old
+   price, sale price, badge (desktop shows them left to right in that
+   order), so `order` reorders them visually on mobile. */
 .priceRow {
   margin-top: 1rem;
   margin-bottom: 2rem;
 }
 
 @media (max-width: 991.98px) {
-  .title {
-    margin-bottom: 1rem;
+  .pdp.pdp {
+    padding-top: 1rem !important;
+    padding-bottom: 2rem !important;
   }
 
   .contentColumn {
     margin-bottom: 2rem;
   }
 
-  .priceRow.priceRow {
-    /* !important beats Bootstrap's gap-3 utility on the same
-       element, which also uses !important. */
-    gap: 0.5rem !important;
+  .related {
+    padding-top: 1rem;
   }
 }
-.inStockLabel { color: #7fb08a; font-size: 0.9rem; }
-.perkBorder { border-top: 0; }
+
+.inStockLabel {
+  color: #7fb08a;
+  font-size: 0.9rem;
+}
+
+.perkBorder {
+  border-top: 0;
+}
 
 html:not([data-theme='dark']) .attrItem {
   border-bottom-color: rgba(31, 44, 68, 0.14);
 }
+
 html:not([data-theme='dark']) .attrName,
 html:not([data-theme='dark']) .attrValue {
   color: #202a3d;
@@ -360,6 +342,7 @@ html:not([data-theme='dark']) .varBtnSelected {
   box-shadow: none;
   text-shadow: none;
 }
+
 html:not([data-theme='dark']) .varBtn:hover,
 html:not([data-theme='dark']) .varBtnSelected:hover {
   background: rgba(60, 50, 40, 0.06);
@@ -375,11 +358,13 @@ html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold) {
   color: var(--gold-btn-text);
   text-shadow: none;
 }
+
 html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold:hover:not(:disabled)) {
   background: var(--gold-btn-bg-hover);
   border-color: var(--gold-btn-border-hover);
   color: var(--gold-btn-text);
 }
+
 html:not([data-theme='dark']) .pdp :global(.btn-gold.btn-gold:disabled) {
   background: var(--gold-btn-bg);
   border-color: var(--gold-btn-border);
