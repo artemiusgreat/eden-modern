@@ -148,16 +148,15 @@ html:not([data-theme='dark']) main {
   --hero-btn-hover-color: #0b1220;
   --brand-blue: #386bc0;
 }
-/* Light mode only: primary buttons use a black-metal gradient instead of
-   the gold gradient, with white text. The gradient runs from a clearly
-   visible warm-grey highlight through the site's black (#1c1a17) to
-   near-black, so the buttons read as black metal the way dark mode's
-   read as gold metal. The highlight is deliberately strong — a subtle
-   dark-on-dark gradient reads as flat black on a small button. Dark
-   mode keeps the pale gold gradient with dark text. */
+/* Light mode only: primary buttons use a glass effect instead of the
+   gold gradient, with white text. A vertical gradient with a bright,
+   semi-transparent highlight at the top fading into the site's black
+   (#1c1a17) reads as dark glass — light catching the top edge the way
+   it does on glass — where the diagonal metal gradient read as metal.
+   Dark mode keeps the pale gold gradient with dark text. */
 html:not([data-theme='dark']) {
-  --gold-btn-bg: linear-gradient(135deg, #7a7166, #1c1a17 55%, #0b0a09);
-  --gold-btn-bg-hover: linear-gradient(135deg, #8a8175, #2b2724 55%, #171512);
+  --gold-btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.2) 32%, #1c1a17 55%, #0d0c0b 100%);
+  --gold-btn-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.28) 32%, #2b2724 55%, #161413 100%);
   --gold-btn-text: #ffffff;
   --gold-btn-border: #1c1a17;
   --gold-btn-border-hover: #1c1a17;

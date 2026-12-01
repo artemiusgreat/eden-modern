@@ -1,9 +1,9 @@
-/* Compact add-to-bag button used on product cards: a small "Add"
-   button in the price row, at the bottom-right of the card, next to
-   the price. Always visible.
+/* Compact add-to-bag button used on product cards. By default it is a
+   small "Add" button; as a hover overlay inside the image it becomes a
+   full-width bar at the bottom of the photo (see .hoverBtn below).
    Doubled class (0,2,0) beats MDB's .btn-primary (0,1,0) without !important.
    Uses the app's standard gold-button tokens: pale gold with dark text
-   in dark mode, black with white text in light mode. */
+   in dark mode, glass with white text in light mode. */
 
 .cartBtn.cartBtn {
   width: auto;
@@ -25,6 +25,17 @@
   box-shadow: none;
   text-transform: none;
 }
+
+/* Hover-overlay variant: the button becomes a full-width bar flush with
+   the bottom of the product image (square corners so it meets the
+   image edge), slightly taller for an easy tap. Doubled class beats
+   .cartBtn's width/margin rules above. */
+.hoverBtn.hoverBtn {
+  width: 100%;
+  height: 44px;
+  margin-left: 0;
+  border-radius: 0;
+}
 .cartBtn.cartBtn:hover:not(:disabled) {
   background: var(--gold-btn-bg-hover);
   border: none;
@@ -41,10 +52,8 @@
    (0,3,2) — the tripled class plus `main` scores (0,4,2) for the base
    rule and (0,6,2) on hover, so the background survives in light mode.
    Without this, the button rendered as bare text on the photo.
-   The background follows the button token: black in light mode (like
-   the other primary buttons) and gold in dark mode. Black reads fine
-   here because the button sits in the price row on the card, not on
-   the product photo. */
+   The background follows the button token: glass in light mode (like
+   the other primary buttons) and gold in dark mode. */
 html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn {
   background: var(--gold-btn-bg);
   border: none;

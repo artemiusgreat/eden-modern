@@ -54,6 +54,24 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
             </span>
           )}
         </Link>
+        <div className={styles.hoverAdd}>
+          {product.type === 'variable' ? (
+            <Link href={`/products/${product.slug}`} className={`${btnStyles.cartBtn} ${btnStyles.hoverBtn}`} aria-label={`View ${product.name}`}>
+              <MDBIcon fas icon="list-check" />
+              <span className={styles.cartLabel}>View</span>
+            </Link>
+          ) : (
+            <AddToCartButton
+              productId={product.id}
+              disabled={!purchasable}
+              className={`${btnStyles.cartBtn} ${btnStyles.hoverBtn}`}
+              ariaLabel={purchasable ? `Add ${product.name} to bag` : 'Out of stock'}
+            >
+              <MDBIcon fas icon="bag-shopping" />
+              <span className={styles.cartLabel}>Add</span>
+            </AddToCartButton>
+          )}
+        </div>
       </div>
       <MDBCardBody className={styles.cardBody}>
         <h3 className={styles.name}>
@@ -82,22 +100,6 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
               </span>
             )}
           </div>
-          {product.type === 'variable' ? (
-            <Link href={`/products/${product.slug}`} className={btnStyles.cartBtn} aria-label={`View ${product.name}`}>
-              <MDBIcon fas icon="list-check" />
-              <span className={styles.cartLabel}>View</span>
-            </Link>
-          ) : (
-            <AddToCartButton
-              productId={product.id}
-              disabled={!purchasable}
-              className={btnStyles.cartBtn}
-              ariaLabel={purchasable ? `Add ${product.name} to bag` : 'Out of stock'}
-            >
-              <MDBIcon fas icon="bag-shopping" />
-              <span className={styles.cartLabel}>Add</span>
-            </AddToCartButton>
-          )}
         </div>
       </MDBCardBody>
     </MDBCard>
