@@ -104,6 +104,21 @@
   border-right: 1px solid var(--line);
 }
 
+/* Light mode: the stepper reads as a white control on the cream page —
+   the plus/minus buttons must not look transparent, and the quantity
+   itself sits on white. The light hover rule keeps the hover feedback,
+   since this block outranks the base :hover rule. Dark mode keeps the
+   transparent buttons on the dark surface. */
+html:not([data-theme='dark']) .qtyStepper button {
+  background: #ffffff;
+}
+html:not([data-theme='dark']) .qtyStepper button:hover {
+  background: #ece5df;
+}
+html:not([data-theme='dark']) .qtyStepper span {
+  background: #ffffff;
+}
+
 /* MDB accordion restyle, scoped to this view (0,2,0 beats MDB's 0,1,0). */
 .pdp :global(.accordion-item) {
   background: var(--surface);
