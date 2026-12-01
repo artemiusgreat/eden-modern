@@ -518,7 +518,7 @@ html:not([data-theme='dark']) .featuredCollections {
      the text panel does — and the section still scales with the
      font / browser zoom. */
   object-fit: cover;
-  object-position: center bottom;
+  object-position: 100% 80%;
 }
 
 /* ---------- process steps ---------- */

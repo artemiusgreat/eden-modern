@@ -160,7 +160,7 @@ function CartDrawer() {
       <aside className={`${styles.drawer}${drawerOpen ? ` ${styles.show}` : ''}`} aria-hidden={!drawerOpen}>
         <div className="d-flex align-items-center justify-content-between p-4 border-bottom">
           <h5 className={"mb-0 font-serif " + styles.drawerTitle}>
-            Your Bag
+            Order Summary
           </h5>
           <button
             type="button"
