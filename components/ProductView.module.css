@@ -25,6 +25,23 @@ html:not([data-theme='dark']) .pdp {
   padding: 2.5rem 0;
 }
 
+/* Mobile only: tighten the top of the "You may also like" band so
+   there is less empty space above the heading (the accordion sits
+   right above it). The bottom padding stays, so the products still
+   breathe before the page ends. */
+@media (max-width: 991.98px) {
+  .related {
+    padding-top: 1rem;
+  }
+  /* The gap above the band is the PDP container's bottom padding
+     (py-5, 3rem) plus the band's top padding, so the container's
+     bottom padding is tightened too — !important beats Bootstrap's
+     py-5 utility, which also uses !important. */
+  .pdp.pdp {
+    padding-bottom: 1rem !important;
+  }
+}
+
 /* Light mode: brighter background, like the header (#f8f7f5), with top
    and bottom borders only. The white product cards stand out on it. */
 html:not([data-theme='dark']) .related {
@@ -246,6 +263,23 @@ html:not([data-theme='dark']) .qtyStepper span {
 .priceLarge { font-size: 2.2rem; font-family: var(--font-prata); font-weight: 100; }
 .priceRegular { font-family: var(--font-prata); }
 .badgeStatic { position: static; }
+
+/* Mobile only: the price line stacks vertically — sale price first,
+   then the old price, then the discount badge. The DOM order is old
+   price, sale price, badge (desktop shows them left to right in that
+   order), so `order` reorders them visually on mobile. */
+@media (max-width: 991.98px) {
+  .priceRow.priceRow {
+    flex-direction: column;
+    /* !important beats Bootstrap's align-items-center / gap-3
+       utilities on the same element, which also use !important. */
+    align-items: flex-start !important;
+    gap: 0.35rem !important;
+  }
+  .priceRow .priceLarge { order: 1; }
+  .priceRow .priceRegular { order: 2; }
+  .priceRow .badgeStatic { order: 3; }
+}
 .inStockLabel { color: #7fb08a; font-size: 0.9rem; }
 .perkBorder { border-top: 0; }
 

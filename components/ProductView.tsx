@@ -151,7 +151,7 @@ export default function ProductView({
             )}
           </div>
 
-          <div className="my-4 d-flex align-items-center gap-3">
+          <div className={`my-4 d-flex align-items-center gap-3 ${styles.priceRow}`}>
             {product.on_sale ? (
               <>
                 <span className={"price-regular fs-5 " + styles.priceRegular}>

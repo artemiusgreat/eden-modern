@@ -648,6 +648,30 @@ html:not([data-theme='dark']) .page-crumbs {
 .page-crumbs .breadcrumb-item.active {
   color: var(--ink);
 }
+/* Mobile only: breadcrumbs stack vertically — one step per line,
+   each truncated to a single line (no wrapping), and flush to the
+   left edge (no container gutter on the left). The "/" separators
+   stay, so the trail still reads as a breadcrumb. */
+@media (max-width: 991.98px) {
+  .page-crumbs .breadcrumb {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+  .page-crumbs .breadcrumb-item,
+  .page-crumbs .breadcrumb-item a {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .page-crumbs .container {
+    padding-left: 0;
+  }
+}
 .prose-wp {
   line-height: 1.4rem;
   color: var(--muted);

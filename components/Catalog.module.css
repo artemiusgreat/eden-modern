@@ -480,6 +480,25 @@
   .toolbar {
     align-items: flex-start;
   }
+  /* Mobile only: the Show / Sort controls stack vertically — each
+     label sits directly above its dropdown, and the two pairs stack
+     one below the other, all left-aligned. Both dropdowns are the
+     same width (full width of the toolbar), so their left and right
+     edges line up. On desktop they stay side by side. */
+  .toolbarControls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+  .selectWrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    width: 100%;
+  }
+  .selectWrap select {
+    width: 100%;
+  }
 }
 
 /* Button variant of pageLink (client-state pagination, e.g. account orders). */
