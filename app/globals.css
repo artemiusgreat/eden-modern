@@ -604,6 +604,7 @@ nav .breadcrumb {
 /* ---------- info pages / blog ---------- */
 .info-hero {
   background: linear-gradient(120deg, #0b1220, #131c30);
+  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 .info-hero h1 {
@@ -612,6 +613,7 @@ nav .breadcrumb {
 
 html:not([data-theme='dark']) .info-hero {
   background: linear-gradient(120deg, #ece5df, #f5f1f0);
+  border-top-color: rgba(31, 44, 68, 0.16);
   border-bottom-color: rgba(31, 44, 68, 0.16);
 }
 html:not([data-theme='dark']) .info-hero .page-hero-title {
