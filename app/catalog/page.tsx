@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import {
   getCatalogProducts,
+  getCatalogProductsFeaturedFirst,
   getCategories,
   getProductAttributes,
   type CatalogFilters as CatalogQuery,
@@ -217,7 +218,12 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
     perPage,
   };
 
-  const { products, total, totalPages } = await getCatalogProducts(filters);
+  // "Featured" is a real sort now (featured products first, then the rest),
+  // not the old menu_order mapping that showed non-featured items on top.
+  const { products, total, totalPages } =
+    orderbyKey === 'featured'
+      ? await getCatalogProductsFeaturedFirst(filters)
+      : await getCatalogProducts(filters);
   if (page > totalPages && totalPages > 0) {
     const p = new URLSearchParams(flat);
     p.set('page', String(totalPages));

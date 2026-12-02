@@ -388,6 +388,8 @@ export interface CatalogFilters {
   attributes: { taxonomy: string; termIds: number[] }[];
   onSale?: boolean;
   inStock?: boolean;
+  featured?: boolean; // Store API featured flag (the star in WP admin)
+  excludeIds?: number[]; // product IDs to leave out of the result
   orderby: 'menu_order' | 'popularity' | 'rating' | 'date' | 'price';
   order?: 'asc' | 'desc'; // sort direction; only price exposes both directions in the UI
   page: number;
@@ -434,6 +436,8 @@ export async function getCatalogProducts(f: CatalogFilters): Promise<CatalogResu
   if (f.rating) params.rating = f.rating;
   if (f.onSale) params.on_sale = 'true';
   if (f.inStock) params.stock_status = 'instock';
+  if (f.featured) params.featured = 'true';
+  if (f.excludeIds?.length) params.exclude = f.excludeIds.join(',');
   // Attribute filters use the Store API's `attributes` array shape:
   // attributes[i][attribute]=<taxonomy> + attributes[i][term_id]=<ids,
   // comma-joined (the endpoint parses it with wp_parse_id_list). The old
@@ -449,6 +453,81 @@ export async function getCatalogProducts(f: CatalogFilters): Promise<CatalogResu
   const { data, total, totalPages } = await wooGetPaged<StoreProduct[]>('/products', params);
   const products = data.map(decodeProduct);
   return { products, total, totalPages };
+}
+
+/**
+ * "Featured" sort: featured products first, then the rest in menu_order.
+ * The Store API has no orderby=featured, and the old mapping (featured ->
+ * menu_order) just returned products in menu order, so non-featured items
+ * like Zodiac Leo/Aries showed up at the top. This merges two queries:
+ * the featured products (featured=true) and the rest with the featured IDs
+ * excluded. Catalog positions 1..F are the featured products; F+1..total
+ * are the rest, so pagination stays correct (total = featured + rest).
+ * The featured list is fetched up to 100 (the Store API's per_page cap);
+ * with more featured products than that, the ones past 100 would fall back
+ * into the rest section instead of their featured position.
+ */
+export async function getCatalogProductsFeaturedFirst(f: CatalogFilters): Promise<CatalogResult> {
+  const perPage = f.perPage;
+  const page = f.page;
+  const featuredRes = await getCatalogProducts({
+    ...f,
+    featured: true,
+    perPage: 100,
+    page: 1,
+    orderby: 'menu_order',
+  });
+  const featuredTotal = featuredRes.total;
+  const featuredIds = featuredRes.products.map((p) => p.id);
+  // Featured products on this catalog page (positions (page-1)*perPage+1 .. page*perPage).
+  const featuredOnPage = featuredRes.products.slice((page - 1) * perPage, page * perPage);
+  const featuredCountOnPage = Math.max(
+    0,
+    Math.min(page * perPage, featuredTotal) - (page - 1) * perPage
+  );
+  const restCountOnPage = perPage - featuredCountOnPage;
+  // 0-indexed offset into the rest (non-featured) list for this page.
+  const restOffset = Math.max(0, (page - 1) * perPage - featuredTotal);
+  let rest: StoreProduct[] = [];
+  let restTotal = 0;
+  if (restCountOnPage > 0) {
+    // Fetch the rest page(s) covering [restOffset, restOffset + restCountOnPage).
+    const firstPage = Math.floor(restOffset / perPage) + 1;
+    const first = await getCatalogProducts({
+      ...f,
+      excludeIds: featuredIds,
+      perPage,
+      page: firstPage,
+      orderby: 'menu_order',
+    });
+    restTotal = first.total;
+    const combined = [...first.products];
+    if (restOffset + restCountOnPage > firstPage * perPage) {
+      const second = await getCatalogProducts({
+        ...f,
+        excludeIds: featuredIds,
+        perPage,
+        page: firstPage + 1,
+        orderby: 'menu_order',
+      });
+      combined.push(...second.products);
+    }
+    const startInCombined = restOffset - (firstPage - 1) * perPage;
+    rest = combined.slice(startInCombined, startInCombined + restCountOnPage);
+  } else {
+    // This page is all featured; still need the rest total for pagination.
+    const probe = await getCatalogProducts({
+      ...f,
+      excludeIds: featuredIds,
+      perPage: 1,
+      page: 1,
+      orderby: 'menu_order',
+    });
+    restTotal = probe.total;
+  }
+  const total = featuredTotal + restTotal;
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
+  return { products: [...featuredOnPage, ...rest], total, totalPages };
 }
 
 /** All product attributes that actually have terms (e.g. Brand, Gender). */
