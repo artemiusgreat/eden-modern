@@ -598,6 +598,14 @@ html:not([data-theme='dark']) .featuredCollections {
   min-height: 420px;
   overflow: hidden;
 }
+/* The story photo links to the catalog (featured first): the link fills
+   the media half so the whole photo is clickable. The shade and the
+   ::after dim layer are pointer-events: none, so clicks pass through. */
+.storyMediaLink {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
 /* Dim the photo into the dark theme: deeper at the outer (left) edge
    and along the bottom, lifting toward the text panel; the right edge
    melts into the panel surface so the seam between the halves softens. */

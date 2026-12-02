@@ -4,7 +4,6 @@ import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { MDBContainer, MDBRow, MDBCol, MDBIcon } from 'mdb-react-ui-kit';
 import type { StoreProduct, StoreCategory, WpPost } from '@/lib/woo';
-import { stripHtml } from '@/lib/format';
 import { emailError } from '@/lib/validation';
 import ProductCard from './ProductCard';
 import HeroParallax from './HeroParallax';
@@ -279,33 +278,39 @@ export default function HomeView({
                 <div className={styles.storyMedia}>
                   {/* Category image when one is set in WooCommerce; otherwise
                       the brand collage so the half never renders empty. */}
-                  <img
-                    src={'/images/story-image.jpg'}
-                    alt={storyCat.name}
-                    loading="lazy"
-                  />
+                  <Link href="/catalog?orderby=featured" className={styles.storyMediaLink} aria-label="Shop featured products">
+                    <img
+                      src={'/images/story-image.jpg'}
+                      alt={storyCat.name}
+                      loading="lazy"
+                    />
+                  </Link>
                   <div className={styles.storyShade} aria-hidden="true" />
                 </div>
               </MDBCol>
               <MDBCol md="6">
                 <div className={styles.storyPanel}>
-                  <p className={`${styles.kicker} kicker mb-3`}>Our story</p>
+                  <p className={`${styles.kicker} kicker mb-3`}>Find your scent</p>
                   <h2>
                     Beauty is personal
                     <br />
                     We make it exceptional
                   </h2>
                   <p>
-                    {stripHtml(storyCat.description || '').slice(0, 260) ||
-                      'At Indemos, we believe exceptional beauty is more than aesthetics - it is about finding the scents and rituals that reflect your story.'}
+                    With nearly three thousand fragrances to choose from, finding
+                    the right one - especially as a gift - can feel overwhelming.
+                    Just describe what you have in mind in plain words - who it is
+                    for, the occasion, the kind of scent you love - and our Product
+                    Finder will match you with the scents that fit.
                   </p>
                   <p>
-                    Every piece in our collection is hand-picked, 100% authentic, and
-                    chosen to elevate your everyday.
+                    Every match comes with a short explanation of why it suits you,
+                    so you can choose with confidence instead of guessing - no
+                    endless scrolling, no account needed.
                   </p>
                   <div className="mt-3">
-                    <Link href="/magazine" className="btn-outline-noir">
-                      Read the magazine
+                    <Link href="/product-finder" className="btn-outline-noir">
+                      Find a perfect present
                     </Link>
                   </div>
                 </div>
