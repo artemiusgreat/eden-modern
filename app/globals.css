@@ -717,7 +717,7 @@ html:not([data-theme='dark']) .page-crumbs {
 }
 .prose-wp figcaption {
   font-size: 0.78rem;
-  color: var(--faint);
+  color: var(--muted);
   text-align: center;
   margin-top: 0.6rem;
 }
