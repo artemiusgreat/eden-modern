@@ -83,7 +83,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div className="site-content">
           <CartProvider>
             {/* Global WooCommerce-style ?add-to-cart= handling: works on every
-                page (homepage, product pages — the classic ad-link format),
+                page (homepage, product pages - the classic ad-link format),
                 not just /cart and /checkout. Renders nothing otherwise. */}
             <Suspense fallback={null}>
               <AddToCartParam />

@@ -1,5 +1,5 @@
 /* ============================================================
-   INDEMOS — NOIR theme (MDB React UI Kit base)
+   INDEMOS - NOIR theme (MDB React UI Kit base)
    Palette: deep blue-black, warm white, champagne gold accents.
    Type: Playfair Display (headings) + Inter (body),
          Prata (prices, card titles, nav), Milonga (logo).
@@ -14,7 +14,7 @@
   --ink: #f4f1ea;
   --muted: #9aa3b5;
   --faint: #6b7488;
-  /* Accent scale — champagne gold on deep blue (villa-luxe direction). */
+  /* Accent scale - champagne gold on deep blue (villa-luxe direction). */
   --gold: #c9a35f;
   --gold-deep: #a8822a;
   --gold-soft: #e3c98f;
@@ -24,7 +24,7 @@
   --paper-ink: #17140f;
   --danger: #d4695f;
   --brand-blue: #386bc0;
-  /* Pale gold gradient with dark text (#080d17) in dark mode — the
+  /* Pale gold gradient with dark text (#080d17) in dark mode - the
      reference button style. Dark text reads ~8:1 on #d9b46c and ~6:1
      on #b08a2e, so the deepened gradient from round 11 is not needed.
      Light mode overrides these tokens to black with white text. */
@@ -62,7 +62,7 @@ html {
   background: var(--bg);
 }
 
-/* Default heading rhythm — the `html` prefix beats MDB's reboot
+/* Default heading rhythm - the `html` prefix beats MDB's reboot
    regardless of stylesheet order. Components may still set their own. */
 html h1,
 html h2,
@@ -73,7 +73,7 @@ html h6 {
   line-height: 1.4;
 }
 
-/* NOTE: `html body` (not just `body`) — Next.js emits the MDB stylesheet
+/* NOTE: `html body` (not just `body`) - Next.js emits the MDB stylesheet
    AFTER globals.css in production, and MDB's `body` rule would otherwise
    win on equal specificity and paint the page white. */
 html body {
@@ -315,7 +315,7 @@ html:not([data-theme='dark']) .btn-gold.btn-gold:hover {
    Header/footer button styles are intentionally excluded by scoping to main.
    btn-gold is NOT in this list: a gold button must keep its gold background
    in light mode too (it was transparent at rest and only showed a dark
-   background on hover — e.g. the Sign in button). */
+   background on hover - e.g. the Sign in button). */
 html:not([data-theme='dark']) main .btn-noir.btn-noir,
 html:not([data-theme='dark']) main .btn-noir-dark.btn-noir-dark,
 html:not([data-theme='dark']) main .btn-outline-noir.btn-outline-noir,
@@ -404,7 +404,7 @@ html:not([data-theme='dark']) main textarea::placeholder {
   margin-bottom: 3rem;
 }
 /* A heading that is itself a link (e.g. "Stories & rituals" on the
-   home page) must keep the heading's ink colour — otherwise the
+   home page) must keep the heading's ink colour - otherwise the
    browser/Bootstrap default link blue shows through. */
 .noir-title a {
   color: inherit;
@@ -656,7 +656,7 @@ html:not([data-theme='dark']) .page-crumbs {
 .page-crumbs .breadcrumb-item.active {
   color: var(--ink);
 }
-/* The mobile Back button is hidden on desktop — only the full
+/* The mobile Back button is hidden on desktop - only the full
    breadcrumb trail shows there. On mobile it looks like the site's
    standard dark button (btn-gold: frosted dark glass in light mode,
    pale gold in dark mode), with a tighter padding so it fits the
@@ -666,7 +666,7 @@ html:not([data-theme='dark']) .page-crumbs {
   padding: 0.5rem 1.2rem;
 }
 /* Mobile only: the breadcrumb trail is replaced by a single Back
-   button that goes up one level (the parent crumb — the category
+   button that goes up one level (the parent crumb - the category
    on a product page, Home on most other pages). The stacked
    breadcrumb from round 49 is superseded by this. */
 @media (--breakpoint-md) {
@@ -697,7 +697,7 @@ html:not([data-theme='dark']) .page-crumbs {
 .prose-wp a {
   color: var(--gold-soft);
 }
-/* Card body copy rhythm — paragraphs and lists only; headings keep theirs. */
+/* Card body copy rhythm - paragraphs and lists only; headings keep theirs. */
 .card p,
 .card li {
   line-height: 1.4rem;
@@ -909,7 +909,7 @@ html:not([data-theme='dark']) .page-crumbs {
   color: var(--gold-soft);
 }
 
-/* WordPress/Elementor content hardening — Elementor's own stylesheet is not
+/* WordPress/Elementor content hardening - Elementor's own stylesheet is not
    loaded, so its icon SVGs (no width/height attrs) would render gigantic. */
 .prose-wp .elementor-social-icons-wrapper {
   display: flex;

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { env } from '@/lib/env';
 import { createHmac, timingSafeEqual } from 'crypto';
 
-// Self-contained password reset completion — verifies the signed token from
+// Self-contained password reset completion - verifies the signed token from
 // /api/auth/lost-password and updates the password via the WP REST API.
 // No WordPress plugins involved.
 

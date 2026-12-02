@@ -2,14 +2,14 @@
  * Central server-side environment access.
  *
  * EAGER validation: every REQUIRED variable is checked once at module load
- * on the server — a misconfigured deploy fails fast at build/startup with
+ * on the server - a misconfigured deploy fails fast at build/startup with
  * the variable named, instead of dying on the first request that needs it.
  * The check is skipped in the browser (`typeof window`), where server vars
  * don't exist: this module lands in client bundles transitively
  * (CartProvider → analytics → lib/woo → here), and client code only ever
  * reads NEXT_PUBLIC_* via static `process.env.NEXT_PUBLIC_*` access.
  *
- * Every value comes from the environment — there are no hardcoded defaults
+ * Every value comes from the environment - there are no hardcoded defaults
  * anywhere in the source.
  */
 
@@ -41,7 +41,7 @@ function required(name: string): string {
     const hint =
       typeof window === 'undefined'
         ? 'Set it in .env.production (server) / .env.local (dev).'
-        : 'This value is server-only and cannot be read in the browser — ' +
+        : 'This value is server-only and cannot be read in the browser - ' +
           'pass it as a prop from a server component instead.';
     throw new Error(`Missing required environment variable: ${name}. ${hint}`);
   }
@@ -71,7 +71,7 @@ export const env = {
   get NEXT_PUBLIC_SITE_URL(): string {
     return noSlash(required('NEXT_PUBLIC_SITE_URL'));
   },
-  /** SMTP transport — the only email transport. */
+  /** SMTP transport - the only email transport. */
   get SMTP_HOST(): string {
     return required('SMTP_HOST');
   },

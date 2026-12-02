@@ -1,4 +1,4 @@
-/* Fragrance Finder — scoped styles. Doubled classes beat MDB without !important. */
+/* Fragrance Finder - scoped styles. Doubled classes beat MDB without !important. */
 
 .banner.banner {
   position: relative;
@@ -140,7 +140,7 @@ html:not([data-theme='dark']) .error {
 
 .searchBtn.searchBtn {
   /* Standard gold style in both themes, like the other primary
-     buttons — it was transparent at rest in light mode and fell back
+     buttons - it was transparent at rest in light mode and fell back
      to MDB's dark button in dark mode. The tokens carry the theme:
      black in light mode, pale gold gradient in dark mode. */
   background: var(--gold-btn-bg);

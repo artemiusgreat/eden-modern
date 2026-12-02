@@ -1,14 +1,14 @@
 import { env } from '@/lib/env';
 import { notFound, permanentRedirect } from 'next/navigation';
 
-// WP backend host — moved to edenapi.indemos.com at the headless cutover.
+// WP backend host - moved to edenapi.indemos.com at the headless cutover.
 const WP = env.WC_STORE_URL;
 
 /**
  * Legacy WordPress permalink catcher. Posts used to live at
  * /%category%/%postname%/ (e.g. /news/fragrance-launch/). Look the post up
  * by slug and permanently redirect (301) to its canonical magazine URL.
- * The category segment is not validated — resolving by postname alone is
+ * The category segment is not validated - resolving by postname alone is
  * more forgiving than WordPress itself when a post's category changes.
  * Anything that isn't a post slug falls through to the 404 page.
  *
@@ -25,7 +25,7 @@ export default async function LegacyPostRedirect({
 }) {
   const { postname } = await params;
   // NOTE: permanentRedirect() works by throwing, so it must live OUTSIDE the
-  // try/catch — otherwise our own catch swallows the redirect as an error.
+  // try/catch - otherwise our own catch swallows the redirect as an error.
   let slug: string | null = null;
   try {
     const res = await fetch(

@@ -23,7 +23,7 @@ function brandOf(p: StoreProduct): string | undefined {
 }
 
 /**
- * schema.org Product JSON-LD, built from the already-fetched StoreProduct —
+ * schema.org Product JSON-LD, built from the already-fetched StoreProduct -
  * no extra API calls. Powers Google rich snippets (price, availability,
  * rating) on product pages.
  */

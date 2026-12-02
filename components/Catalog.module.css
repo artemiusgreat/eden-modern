@@ -460,7 +460,7 @@
   .layout {
     grid-template-columns: 1fr;
     /* Less vertical space between the sidebar (Filters button) and
-       the main content ("Showing ...") on mobile — the desktop
+       the main content ("Showing ...") on mobile - the desktop
        2.5rem gap is far too wide once the layout is a single
        column. */
     gap: 0.8rem;
@@ -486,7 +486,7 @@
   .toolbar {
     align-items: flex-start;
   }
-  /* Mobile only: the Show / Sort controls stack vertically — one
+  /* Mobile only: the Show / Sort controls stack vertically - one
      pair per line, one below the other, all left-aligned. Within
      each pair the label and its dropdown stay on the SAME line
      (side by side), not stacked. Both dropdowns are the same width:
@@ -528,7 +528,7 @@ html:not([data-theme='dark']) .ddBtn.ddBtn {
   text-shadow: none;
 }
 /* Light mode only: the bordered filter fields sit on pure white, like the
-   buttons above — the dropdown search box and the price inputs. */
+   buttons above - the dropdown search box and the price inputs. */
 html:not([data-theme='dark']) .ddSearch.ddSearch,
 html:not([data-theme='dark']) .priceRow input {
   background: #ffffff;

@@ -74,7 +74,7 @@ export default function ProductView({
   // Display name: everything before the first comma (e.g. "Zodiac
   // Scorpio by Jo Milano" from "Zodiac Scorpio by Jo Milano, 3.4 oz
   // EDP Spray for Unisex"). If there is no comma, the name is shown
-  // as is. Used for the page title and the breadcrumb only — the full
+  // as is. Used for the page title and the breadcrumb only - the full
   // name is kept for image alt text, analytics, and metadata.
   const displayName = product.name.split(',')[0].trim();
   const [qty, setQty] = useState(1);

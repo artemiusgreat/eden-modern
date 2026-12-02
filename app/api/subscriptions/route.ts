@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { sendEmail, escapeHtml } from '@/lib/email';
 import { env } from '@/lib/env';
 
-// Newsletter signup — emails the address to the store inbox with a
+// Newsletter signup - emails the address to the store inbox with a
 // filter-friendly subject. No list provider involved.
 
 export async function POST(req: Request) {

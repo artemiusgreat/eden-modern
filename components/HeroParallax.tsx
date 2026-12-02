@@ -4,11 +4,11 @@ import { useEffect, useRef } from 'react';
 import styles from './HomeView.module.css';
 
 const SPEED = 0.22; // backdrop drifts at 22% of scroll speed
-const MAX_SHIFT = 160; // px — stays within the heroBg overhang
+const MAX_SHIFT = 160; // px - stays within the heroBg overhang
 
 /**
  * Hero backdrop with a subtle scroll parallax. The backdrop layer is taller
- * than the hero (see .heroBg — the overhang is BELOW it), so the upward
+ * than the hero (see .heroBg - the overhang is BELOW it), so the upward
  * shift never reveals an edge. The layer starts with the photo's top
  * aligned to the hero's top, so the bottles are fully visible at scroll 0;
  * scrolling drifts the photo up, bringing more of its lower half into view.

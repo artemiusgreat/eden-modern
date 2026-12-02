@@ -20,7 +20,7 @@ interface CartContextValue {
   addItem: (id: number, quantity?: number, variation?: { attribute: string; value: string }[]) => Promise<void>;
   /**
    * Sharable-checkout-URL bundle import: adds every entry sequentially,
-   * applies the coupon, then sets the cart once. Never opens the drawer —
+   * applies the coupon, then sets the cart once. Never opens the drawer -
    * the caller lands straight on checkout.
    */
   importBundle: (entries: { id: number; quantity: number }[], coupon?: string) => Promise<void>;

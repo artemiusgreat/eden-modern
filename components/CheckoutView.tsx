@@ -51,7 +51,7 @@ const PAYMENT_LABELS: Record<string, string> = {
 /**
  * Stripe-only checkout: the merchant uses Stripe exclusively. Instead of a
  * blocklist of PayPal sub-gateway IDs (which broke when the PayPal Payments
- * plugin changed its ID format — raw IDs like "ppcp axo gateway" leaked
+ * plugin changed its ID format - raw IDs like "ppcp axo gateway" leaked
  * through), only Stripe gateway IDs are shown. Any current or future
  * non-Stripe method is excluded automatically.
  */
@@ -107,7 +107,7 @@ function lineProductUrl(item: { permalink?: string }): string | null {
 }
 
 function money(minor: string | null | undefined, t: CartTotalsFull) {
-  if (minor === null || minor === undefined) return '—';
+  if (minor === null || minor === undefined) return '-';
   const v = (parseInt(minor, 10) || 0) / Math.pow(10, t.currency_minor_unit);
   return `${t.currency_prefix}${v.toFixed(2)}${t.currency_suffix}`;
 }
@@ -122,7 +122,7 @@ async function api(path: string, init?: RequestInit) {
   return data;
 }
 
-/** Native labeled field — explicit dark-theme styles, no MDB cascade fights. */
+/** Native labeled field - explicit dark-theme styles, no MDB cascade fights. */
 function Field({
   id,
   label,
@@ -141,15 +141,15 @@ export default function CheckoutView() {
   const [checkout, setCheckout] = useState<CheckoutResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
-  // Live cart snapshot from update-customer / select-shipping-rate responses —
+  // Live cart snapshot from update-customer / select-shipping-rate responses -
   // the cart endpoint (not the checkout draft) is the source of truth for
   // shipping rates and totals.
   const [liveCart, setLiveCart] = useState<CartWithRates | null>(null);
   const cartData = liveCart ?? (cart as CartWithRates | null);
 
   // Bag edits from the order summary (the standalone bag page is gone).
-  // Drop the live snapshot first so the freshly-mutated provider cart —
-  // with recalculated rates and totals — becomes the source of truth again.
+  // Drop the live snapshot first so the freshly-mutated provider cart -
+  // with recalculated rates and totals - becomes the source of truth again.
   const changeQty = (key: string, quantity: number) => {
     setLiveCart(null);
     updateQuantity(key, quantity);
@@ -210,7 +210,7 @@ export default function CheckoutView() {
   }, []);
 
   // __experimentalCart is null when the session holds a draft order from a
-  // previous (failed) payment attempt — the Store API answers GET /checkout
+  // previous (failed) payment attempt - the Store API answers GET /checkout
   // with the order-based response then. The cart endpoint always lists
   // payment_methods, so it is the fallback; without it the payment section
   // would render empty and the shopper could not retry.
@@ -222,14 +222,14 @@ export default function CheckoutView() {
   ).filter(isStripeMethod);
 
   // No payment method is preselected: the shopper picks one explicitly, and
-  // the Stripe Payment Element only mounts on that explicit choice — after
+  // the Stripe Payment Element only mounts on that explicit choice - after
   // page load, when cart totals and Stripe.js have settled. (Preselecting
   // 'stripe' on page load caused intermittent mount failures: the Element
   // could get stuck at its skeleton or never mount depending on load timing.)
   const packages = cartData?.shipping_rates ?? [];
 
   // (Re)build the Stripe Payment Element when a Stripe payment method is selected.
-  // The Element is NOT rebuilt when totals or rates change — recalculating
+  // The Element is NOT rebuilt when totals or rates change - recalculating
   // shipping must not wipe entered card details; the amount syncs via
   // elements.update() in the effect below. Only a method change rebuilds.
   const builtForRef = useRef<string>('');
@@ -249,7 +249,7 @@ export default function CheckoutView() {
         }
         return;
       }
-      // Already have a healthy Element for this method — don't tear it down.
+      // Already have a healthy Element for this method - don't tear it down.
       if (builtForRef.current === payMethod && paymentElRef.current) return;
       try {
         const stripe = await stripePromise;
@@ -340,12 +340,12 @@ export default function CheckoutView() {
     if (shipNameBad) return 'Please enter your first and last name.';
     if (shipAddrBad) return 'Please complete the shipping address.';
     if (billBad) return 'Please complete the billing address.';
-    // The payment section is still hidden behind the shipping calculation —
+    // The payment section is still hidden behind the shipping calculation -
     // "choose a payment method" would be wrong since the shopper can't.
     // Nudge the calc in case the debounced auto-calc hasn't fired yet.
     if (needsShipping && !ratesReady) {
       if (!calcBusy) calculateShipping(true);
-      return 'Calculating delivery options — please wait a moment, then choose a payment method.';
+      return 'Calculating delivery options - please wait a moment, then choose a payment method.';
     }
     if (!payMethod) return 'Please choose a payment method.';
     return null;
@@ -402,7 +402,7 @@ export default function CheckoutView() {
     }
   }
 
-  // Auto-calculate shipping for lookup selections only — manual entry
+  // Auto-calculate shipping for lookup selections only - manual entry
   // uses the explicit "Calculate shipping" button in the manual section.
   // Debounced; keyed on the address fields so an autocomplete selection
   // (which fills several fields at once) triggers a single call.
@@ -430,7 +430,7 @@ export default function CheckoutView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shipKey, needsShipping]);
 
-  // GA4 begin_checkout — once per checkout visit that has items in the bag.
+  // GA4 begin_checkout - once per checkout visit that has items in the bag.
   const beganCheckout = useRef(false);
   useEffect(() => {
     if (beganCheckout.current || orderNumber) return;
@@ -470,8 +470,8 @@ export default function CheckoutView() {
         const stripe = stripeRef.current;
         const elements = elementsRef.current;
         if (!stripe || !elements) throw new Error('Payment form is not ready yet.');
-        // Stripe requires elements.submit() to run first — synchronously on
-        // pay-press, before any async work — ahead of createConfirmationToken().
+        // Stripe requires elements.submit() to run first - synchronously on
+        // pay-press, before any async work - ahead of createConfirmationToken().
         // It validates the Payment Element and surfaces errors inline.
         const { error: submitErr } = await elements.submit();
         if (submitErr) throw new Error(submitErr.message || 'Please check your payment details.');
@@ -538,7 +538,7 @@ export default function CheckoutView() {
         cartData?.totals?.currency_minor_unit
       );
 
-      // Success — show confirmation immediately; empty the purchased cart in
+      // Success - show confirmation immediately; empty the purchased cart in
       // the background so it never blocks the Thank You page.
       const txnId = result.order_number || String(result.order_id);
       setOrderNumber(txnId);
@@ -772,7 +772,7 @@ export default function CheckoutView() {
                         onChange={() => chooseRate(pkg.package_id, r)} />
                       <span className={styles.radioText}>
                         <strong>{r.name}</strong>
-                        {r.delivery_time ? <small> — {r.delivery_time}</small> : null}
+                        {r.delivery_time ? <small> - {r.delivery_time}</small> : null}
                       </span>
                       <span className={styles.radioPrice}>
                         {totals ? money(r.price, totals) : ''}
@@ -794,7 +794,7 @@ export default function CheckoutView() {
             {!billSame && addressFields(bill, setBillField, 'bill', billExpanded, setBillExpanded, null)}
           </section>
 
-          {/* Payment — revealed only after shipping is calculated (or when the
+          {/* Payment - revealed only after shipping is calculated (or when the
               order needs no shipping): the card form must not mount while the
               shopper is still editing the address, and recalculating shipping
               must not wipe entered card details. */}
@@ -812,7 +812,7 @@ export default function CheckoutView() {
                       disabled={disabled} onChange={() => setPayMethod(m)} />
                     <span className={styles.radioText}>
                       <strong>{PAYMENT_LABELS[m] ?? m.replace(/[-_]/g, ' ')}</strong>
-                      {disabled && <small> — card payments are not configured yet</small>}
+                      {disabled && <small> - card payments are not configured yet</small>}
                     </span>
                   </label>
                 );
@@ -892,7 +892,7 @@ export default function CheckoutView() {
                 )}
                 <div>
                   <dt>Shipping</dt>
-                  <dd>{totals.total_shipping === null ? '—' : money(totals.total_shipping, totals)}</dd>
+                  <dd>{totals.total_shipping === null ? '-' : money(totals.total_shipping, totals)}</dd>
                 </div>
                 <div><dt>Taxes</dt><dd>{money(totals.total_tax, totals)}</dd></div>
                 <div className={styles.grand}>

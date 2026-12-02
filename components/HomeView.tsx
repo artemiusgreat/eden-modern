@@ -26,7 +26,7 @@ const STEPS = [
 
 const BRANDS = [
   // Brand product shots uploaded by Sonia (commit b2388e1); all square.
-  // Prada has two shots — Brand-Prada.jpg (Paradoxe) is the card image;
+  // Prada has two shots - Brand-Prada.jpg (Paradoxe) is the card image;
   // Brand-Prada-Green.jpg is spare for now.
   { name: 'Yves Saint Laurent', image: '/images/brands/Brand-YSL.jpg', href: '/catalog?pa_brand=yves-saint-laurent', sub: 'Designer fragrance · beauty' },
   { name: 'Parfums de Marly', image: '/images/brands/Brand-Marly.jpg', href: '/catalog?pa_brand=parfums-de-marly', sub: 'French niche perfumery' },
@@ -56,7 +56,7 @@ function NewsletterCta() {
   async function subscribe(e: FormEvent) {
     e.preventDefault();
     setError('');
-    // Standard inline validation (lib/validation.ts) — no native popovers.
+    // Standard inline validation (lib/validation.ts) - no native popovers.
     const fe = emailError(email);
     setFieldError(fe);
     if (fe) return;
@@ -85,7 +85,7 @@ function NewsletterCta() {
         {done ? (
           <p className={"mb-0 " + styles.inkBold}>
             <MDBIcon fas icon="circle-check" className="me-2" />
-            You're on the list — welcome.
+            You're on the list - welcome.
           </p>
         ) : (
           <form
@@ -297,7 +297,7 @@ export default function HomeView({
                   </h2>
                   <p>
                     {stripHtml(storyCat.description || '').slice(0, 260) ||
-                      'At Indemos, we believe exceptional beauty is more than aesthetics — it is about finding the scents and rituals that reflect your story.'}
+                      'At Indemos, we believe exceptional beauty is more than aesthetics - it is about finding the scents and rituals that reflect your story.'}
                   </p>
                   <p>
                     Every piece in our collection is hand-picked, 100% authentic, and

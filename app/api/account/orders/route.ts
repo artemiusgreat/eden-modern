@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSessionCustomer, wcFetchWithHeaders, WcError } from '@/lib/wc-admin';
 
 // The signed-in customer's own orders, newest first. Scoped by WP session
-// user id — never by client input.
+// user id - never by client input.
 
 const pickLine = (li: any) => ({
   name: li.name,

@@ -3,7 +3,7 @@ import { getSessionCustomer, wcFetch, WcError } from '@/lib/wc-admin';
 import { countryCode } from '@/lib/countries';
 
 // The signed-in customer's own profile: email, name, billing & shipping
-// addresses. Everything is scoped to the WP session user — the id never
+// addresses. Everything is scoped to the WP session user - the id never
 // comes from the client.
 
 const pickCustomer = (c: any) => ({

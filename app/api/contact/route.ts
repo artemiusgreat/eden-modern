@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { sendEmail, escapeHtml } from '@/lib/email';
 import { env } from '@/lib/env';
 
-// Self-contained contact form delivery — no WordPress involved.
+// Self-contained contact form delivery - no WordPress involved.
 
 export async function POST(req: Request) {
   try {

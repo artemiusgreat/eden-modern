@@ -9,11 +9,11 @@ const GTM_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_KEY;
 /**
  * Google Tag Manager loader. GA4 itself stays configured inside the GTM
  * container (Configuration + Event tags), exactly as on the old WordPress
- * site — this snippet only loads the container and provides the dataLayer
+ * site - this snippet only loads the container and provides the dataLayer
  * that lib/analytics.ts pushes ecommerce events to.
  */
 export default function Analytics() {
-  // No container configured — render nothing.
+  // No container configured - render nothing.
   if (!GTM_ID) return null;
   return (
     <>

@@ -1,4 +1,4 @@
-// Shared email transport — SMTP only, configured via env (see lib/env).
+// Shared email transport - SMTP only, configured via env (see lib/env).
 // Throws if sending fails; the SMTP settings are required env vars, so a
 // misconfigured deploy fails fast at import time instead of silently
 // dropping mail.

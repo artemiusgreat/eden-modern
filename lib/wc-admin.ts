@@ -10,7 +10,7 @@ import { env } from './env';
  *      with username/password -> JWT stored in httpOnly `eden_jwt` cookie.
  *   2. getSessionCustomer() reads the JWT from the cookie and resolves it
  *      to a WP user id. It first verifies the HS256 signature locally
- *      with WP_API_TOKEN (must match wp-config.php) — but a drifted local
+ *      with WP_API_TOKEN (must match wp-config.php) - but a drifted local
  *      secret would reject every fresh login as 'session_invalid' even
  *      though WordPress issued a valid token, so on local failure it
  *      falls back to asking WordPress itself: /wp/v2/users/me validates
@@ -87,7 +87,7 @@ async function customerIdForUsername(username: string): Promise<number | null> {
 
 /**
  * Resolve the JWT session to a WooCommerce customer id, and say why
- * when it can't (surfaced in the 401 body so the UI — and the user — can tell
+ * when it can't (surfaced in the 401 body so the UI - and the user - can tell
  * "no session" apart from "session fine, no customer record").
  */
 export async function getSessionCustomer(): Promise<SessionResolution> {
@@ -102,7 +102,7 @@ export async function getSessionCustomer(): Promise<SessionResolution> {
 
   // Resolve the token to a WP user id. First try the fast local HS256
   // check against WP_API_TOKEN. If that fails, the local secret has
-  // drifted from wp-config.php's JWT_AUTH_SECRET_KEY — which rejects
+  // drifted from wp-config.php's JWT_AUTH_SECRET_KEY - which rejects
   // every fresh login as 'session_invalid' even though WordPress issued
   // a valid token (the sign-in itself succeeds, the cookie is set, the
   // dashboard renders, and then every tab reports "Session expired").
@@ -148,7 +148,7 @@ export async function getSessionCustomer(): Promise<SessionResolution> {
     return cacheResolution(token, { id: null, reason: 'session_invalid' });
   }
 
-  // A WC customer id IS the WP user id — address endpoints directly.
+  // A WC customer id IS the WP user id - address endpoints directly.
   // Fall back to ?search= username lookup if the token lacks the id.
   return cacheResolution(token, { id: userId, reason: null });
 }
@@ -163,7 +163,7 @@ export async function wcFetch<T = any>(path: string, init?: RequestInit): Promis
 }
 
 /**
- * Same as wcFetch, but also returns the response headers — used when the
+ * Same as wcFetch, but also returns the response headers - used when the
  * caller needs Woo's X-WP-Total / X-WP-TotalPages pagination headers.
  */
 export async function wcFetchWithHeaders<T = any>(

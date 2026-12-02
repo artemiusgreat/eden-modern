@@ -7,11 +7,11 @@ import styles from './RouteProgress.module.css';
 
 // Slim gold progress bar pinned to the top of the viewport during client-side
 // navigations and other async work. It appears only if the work takes longer
-// than SHOW_AFTER ms, so fast clicks never flash it — unobtrusive by design.
+// than SHOW_AFTER ms, so fast clicks never flash it - unobtrusive by design.
 // Hidden as soon as the new route renders (or the work signals completion).
 const SHOW_AFTER = 150;
 // Fail-safe: a failed or stalled navigation never changes the URL, which is
-// the only signal that hides the bar — so never leave it pinned indefinitely.
+// the only signal that hides the bar - so never leave it pinned indefinitely.
 const HIDE_AFTER = 10000;
 
 export default function RouteProgress() {
@@ -74,7 +74,7 @@ export default function RouteProgress() {
     };
   }, []);
 
-  // New route rendered — disarm and hide.
+  // New route rendered - disarm and hide.
   useEffect(() => {
     pending.current = 0;
     disarm();

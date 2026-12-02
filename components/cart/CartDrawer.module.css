@@ -109,7 +109,7 @@
   margin: -0.55rem -0.55rem -0.2rem 0.25rem;
   color: var(--muted);
   line-height: 1;
-  /* MDB's .btn-link sets --mdb-btn-hover-bg: whitesmoke — keep the
+  /* MDB's .btn-link sets --mdb-btn-hover-bg: whitesmoke - keep the
      button transparent on a dark drawer in every state. */
   --mdb-btn-hover-bg: transparent;
   --mdb-btn-active-bg: transparent;
@@ -136,7 +136,7 @@
   transform: scale(0.85);
   transform-origin: left;
 }
-/* Line price: same sans style as the product card sale price —
+/* Line price: same sans style as the product card sale price -
    1rem, weight 400, gold in dark mode. */
 .itemPrice {
   font-family: var(--font-prata);

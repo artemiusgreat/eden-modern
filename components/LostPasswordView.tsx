@@ -17,7 +17,7 @@ export default function LostPasswordView() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Standard inline validation (lib/validation.ts) — no native popovers.
+    // Standard inline validation (lib/validation.ts) - no native popovers.
     const fe = emailError(email);
     setFieldError(fe);
     if (fe) return;

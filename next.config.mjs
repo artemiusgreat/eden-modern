@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // The fragrance finder's local embedding model loads native ONNX
-  // binaries — keep it out of the webpack bundle, load it from
+  // binaries - keep it out of the webpack bundle, load it from
   // node_modules at runtime instead.
   serverExternalPackages: ['@huggingface/transformers'],
   images: {
@@ -11,7 +11,7 @@ const nextConfig = {
         hostname: 'eden.indemos.com',
         pathname: '/wp-content/uploads/**',
       },
-      // Post-migration WordPress host (WP moves to edenapi.indemos.com —
+      // Post-migration WordPress host (WP moves to edenapi.indemos.com -
       // one subdomain level, covered by the *.indemos.com Cloudflare cert).
       {
         protocol: 'https',
@@ -24,7 +24,7 @@ const nextConfig = {
     return [
       // WordPress.com connection checks (Site Health, Google/Meta plugin
       // auth) expect xmlrpc.php on the Site Address. Proxy it to the WP
-      // backend — the split-URL setup would otherwise 404 it.
+      // backend - the split-URL setup would otherwise 404 it.
       { source: '/xmlrpc.php', destination: 'https://edenapi.indemos.com/xmlrpc.php' },
     ];
   },

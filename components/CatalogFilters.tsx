@@ -29,7 +29,7 @@ function pushUrl(router: Router, params: Record<string, string>, updates: Record
   }
   p.delete('page'); // any filter change restarts at page 1
   const s = p.toString();
-  progressBegin(); // checkboxes/radios navigate via router.push — no anchor click for RouteProgress to see
+  progressBegin(); // checkboxes/radios navigate via router.push - no anchor click for RouteProgress to see
   router.push(s ? `/catalog?${s}` : '/catalog', { scroll: false });
 }
 
@@ -142,7 +142,7 @@ function FilterDropdown({
     );
 
   const q = query.trim().toLowerCase();
-  // Options always stay in their original order — selected ones are
+  // Options always stay in their original order - selected ones are
   // NOT pinned to the top, so a checked item stays where it belongs
   // in the list (e.g. "Perfumes & Colognes" stays under its parent
   // instead of jumping above "Health & Beauty").

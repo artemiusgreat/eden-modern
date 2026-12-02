@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/refunds-and-returns`, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
-  // All products (paged) — each failure mode degrades to "no entries"
+  // All products (paged) - each failure mode degrades to "no entries"
   // rather than killing the whole sitemap.
   try {
     let page = 1;
@@ -33,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             url: `${SITE}/products/${p.slug}`,
             changeFrequency: 'weekly',
             priority: 0.8,
-            // Product photos for Google Images — already on the fetched
+            // Product photos for Google Images - already on the fetched
             // product, zero extra API calls.
             images: p.images.map((i) => i.src).filter(Boolean),
           });

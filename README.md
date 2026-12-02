@@ -7,7 +7,7 @@ with WooCommerce kept as a headless backend via the Store API
 ## Design
 
 NOIR monochrome theme (rebuilt 2026-09-28 from the user's NOIR Interior Studio
-reference template): near-black `#0b0a09`, warm white text, stone gray —
+reference template): near-black `#0b0a09`, warm white text, stone gray -
 champagne gold reserved for ratings and small accents. Playfair Display for
 headings + Inter for body (Jost dropped after a font-load console error).
 No italics anywhere, no letter-spacing anywhere (per explicit user direction).
@@ -23,7 +23,7 @@ No italics anywhere, no letter-spacing anywhere (per explicit user direction).
 
 ## Stack
 
-- Next.js 14 App Router (React 18 — required by `mdb-react-ui-kit@9`)
+- Next.js 14 App Router (React 18 - required by `mdb-react-ui-kit@9`)
 - MDB React UI Kit for all UI components (design system, not migrated Elementor markup)
 - WooCommerce Store API for catalog, search, cart (no API keys needed for these)
 - WP REST API (`wp-json/wp/v2`) for blog posts and info pages
@@ -38,8 +38,8 @@ npm run build
 
 Env (`.env.local`):
 
-- `WOO_STORE_URL` — WooCommerce backend, default `https://eden.indemos.com`
-- `NEXT_PUBLIC_SITE_URL` — public URL, used for metadata
+- `WOO_STORE_URL` - WooCommerce backend, default `https://eden.indemos.com`
+- `NEXT_PUBLIC_SITE_URL` - public URL, used for metadata
 
 ## How it works
 
@@ -47,7 +47,7 @@ Env (`.env.local`):
   `revalidate: 3600` (ISR). Pages: `/` (hero, categories, bestsellers, sale,
   journal), `/category/[slug]`, `/products/[slug]` (gallery, price, stock,
   accordions, related), `/search?q=` and `/search?on_sale=1` (Private Sale).
-  HTML entities from Woo are decoded (`decodeEntities`) — no stray `&amp;`.
+  HTML entities from Woo are decoded (`decodeEntities`) - no stray `&amp;`.
   Note: the Store API ignores the `slug` param on `/products/categories`,
   so `getCategoryBySlug` filters client-side.
 - **Blog** (`/blog`, `/blog/[slug]`): real WP posts with featured images.

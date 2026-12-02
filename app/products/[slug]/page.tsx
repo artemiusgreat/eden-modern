@@ -18,7 +18,7 @@ function buildMetaDescription(product: { name: string; short_description?: strin
 
   if (desc.length < 20) {
     const cat = product.categories?.[0]?.name || '';
-    desc = `${product.name}${cat ? ` — ${cat}` : ''}. Shop authentic fragrances at competitive prices.`;
+    desc = `${product.name}${cat ? ` - ${cat}` : ''}. Shop authentic fragrances at competitive prices.`;
   } else {
     // Prefix product name when it's not already in the description (de-dupes supplier copy)
     const nameHead = product.name.split(' ').slice(0, 3).join(' ').toLowerCase();

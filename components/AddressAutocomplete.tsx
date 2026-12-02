@@ -148,7 +148,7 @@ export default function AddressAutocomplete({ id, onSelect }: Props) {
         const data = (await res.json()) as { addressComponents?: AddressComponent[] };
         onSelect(parseComponents(data.addressComponents ?? []));
       } catch {
-        // Details fetch failed — leave the typed text; user fills manually.
+        // Details fetch failed - leave the typed text; user fills manually.
       }
     },
     [onSelect]

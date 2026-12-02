@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!category) return { title: 'Category not found' };
   return {
     title: category.name,
-    description: stripHtml(category.description).slice(0, 160) || `${category.name} — Indemos`,
+    description: stripHtml(category.description).slice(0, 160) || `${category.name} - Indemos`,
   };
 }
 

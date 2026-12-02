@@ -39,7 +39,7 @@
   text-transform: uppercase;
   line-height: 1.2;
 }
-/* MDB's link/brand hover rules paint the logo dark — keep it on-theme. */
+/* MDB's link/brand hover rules paint the logo dark - keep it on-theme. */
 .navbarInner .brand:hover,
 .navbarInner .brand:focus {
   color: var(--ink);
@@ -142,7 +142,7 @@
 }
 /* Collapsed (mobile) menu: sub-links render as an indented static list. */
 @media (--breakpoint-lg) {
-  /* Flat dropdown on mobile/tablet: no shadow, border or padding — the
+  /* Flat dropdown on mobile/tablet: no shadow, border or padding - the
      links sit directly on the page, not in a card. */
   .menu .links .dropMenu {
     position: static;
@@ -215,7 +215,7 @@
 /* Bag count badge: solid red pill in both themes, so the count reads on
    the header. The background is !important because MDBBadge renders with
    the `bg-danger` utility class, whose background-color is also
-   !important — a normal rule can never beat it, so the count lost its
+   !important - a normal rule can never beat it, so the count lost its
    background (and in some builds rendered transparent). At the
    !important level the doubled class (0,2,0) beats .bg-danger (0,1,0).
    Red #c0392b matches the discount badge. No shadow. */
@@ -265,7 +265,7 @@
   order: 1;
 }
 
-/* Desktop: one clean row — brand | links | search+actions pinned right.
+/* Desktop: one clean row - brand | links | search+actions pinned right.
    The search and actions are earlier in the DOM (so they stay visible on
    mobile), so order puts them back after the links here. */
 @media not (--breakpoint-lg) {
@@ -380,7 +380,7 @@ html:not([data-theme='dark']) .menu .links .dropMenu a:hover {
   background: rgba(60, 50, 40, 0.06);
 }
 html:not([data-theme='dark']) .menu .links .dropMenu .dropAll {
-  /* Dimmed back down from 0.35 — noticeable but not heavy. */
+  /* Dimmed back down from 0.35 - noticeable but not heavy. */
   border-top-color: rgba(31, 44, 68, 0.22);
 }
 html:not([data-theme='dark']) .searchShell {

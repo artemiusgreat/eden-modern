@@ -1,10 +1,10 @@
 /* Clean, image-led product card (cf. bypalim.com/collections/all):
-   the photo is the card — square, edge to edge — and the text below is
+   the photo is the card - square, edge to edge - and the text below is
    quiet: brand, name, price. No grain, no sheen, no hover zoom,
    no wishlist icon.
    Light mode: white card with a visible border, so it reads as a card
    on the cream page instead of blending into it. Dark mode: the old
-   dark card — deep navy body, gold accents. The Add button lives
+   dark card - deep navy body, gold accents. The Add button lives
    inside the image as a hover overlay (a compact pill, centred in
    the middle of the photo, frosted glass in light mode, gold in dark
    mode); the price row below the name holds the prices only. */
@@ -18,7 +18,7 @@
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
   box-shadow: 0 1px 2px rgba(23, 20, 15, 0.04);
 }
-/* Hover changes only the shadow and border — the card itself never
+/* Hover changes only the shadow and border - the card itself never
    moves or scales, so the grid stays perfectly still and only the
    Add pill appears over the photo. */
 .card.card:hover {

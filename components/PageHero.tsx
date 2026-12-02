@@ -14,7 +14,7 @@ export interface HeroCrumb {
  * background, so they look identical on every page (same spacing: the
  * strip is py-3, the breadcrumb mb-0) whether or not the page has a
  * full hero. The hero band itself (title, gold divider, caption) only
- * renders when `full` is passed — Magazine and Contacts. Pages without
+ * renders when `full` is passed - Magazine and Contacts. Pages without
  * a full hero just get the breadcrumb strip.
  */
 export default function PageHero({
@@ -28,7 +28,7 @@ export default function PageHero({
   caption?: ReactNode;
   full?: boolean;
 }) {
-  // Mobile "Back" target: the parent level — the second-to-last crumb
+  // Mobile "Back" target: the parent level - the second-to-last crumb
   // (for a product page that's its category; for most other pages
   // that's Home). Falls back to Home if there is no parent crumb.
   const parent = crumbs.length >= 2 ? crumbs[crumbs.length - 2] : null;
@@ -39,7 +39,7 @@ export default function PageHero({
       <div className="page-crumbs">
         <MDBContainer className="py-3">
           {/* Mobile only: a single Back button (the breadcrumb list is
-              hidden on small screens — see globals.css). */}
+              hidden on small screens - see globals.css). */}
           <Link href={backHref} className="btn-gold crumbBack">
             Back
           </Link>

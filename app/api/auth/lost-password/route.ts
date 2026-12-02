@@ -3,7 +3,7 @@ import { createHmac } from 'crypto';
 import { sendEmail } from '@/lib/email';
 import { env } from '@/lib/env';
 
-// Self-contained lost password — no WordPress plugins, no WP emails.
+// Self-contained lost password - no WordPress plugins, no WP emails.
 // Generates a signed reset token and sends it via the storefront's SMTP
 // transport (configured in env).
 

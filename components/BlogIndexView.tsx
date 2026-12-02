@@ -61,7 +61,7 @@ export default function BlogIndexView({
       />
       <MDBContainer className="py-5">
         {posts.length === 0 ? (
-          <p className={styles.muted}>Stories are on their way — check back soon.</p>
+          <p className={styles.muted}>Stories are on their way - check back soon.</p>
         ) : (
           <MDBRow>
             {posts.map((p) => (

@@ -23,7 +23,7 @@ export async function generateMetadata({
   const catParam = (first(sp.category) ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 
   let title = 'Catalog';
-  let description = 'Browse the full catalog — filter by category, price, rating and more.';
+  let description = 'Browse the full catalog - filter by category, price, rating and more.';
   if (catParam.length === 1) {
     const raw = catParam[0];
     const asNum = parseInt(raw, 10);
@@ -109,7 +109,7 @@ function catalogUrl(flat: Record<string, string>): string {
 
 /** URL with one filter removed (value(s) from a comma list, or whole key).
  *  Matching is case-insensitive and accepts several spellings of the same
- *  value — the category param legitimately arrives as IDs (?category=93)
+ *  value - the category param legitimately arrives as IDs (?category=93)
  *  or slugs (?category=skin-care-cosmetics) depending on the inbound link,
  *  and a chip must strip its category in either form. Stripping only the
  *  ID from a slug-valued param used to produce the same URL, so the chip
@@ -179,7 +179,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   const page = Math.max(1, parseInt(first(sp.page) ?? '', 10) || 1);
   const search = (first(sp.search) ?? '').trim();
 
-  // Attribute filters: ?pa_brand=slug1,slug2 — resolved slug -> term id.
+  // Attribute filters: ?pa_brand=slug1,slug2 - resolved slug -> term id.
   const attrFilters: { taxonomy: string; name: string; termIds: number[]; terms: { slug: string; name: string }[] }[] = [];
   for (const attr of attributes) {
     const slugs = (first(sp[attr.taxonomy]) ?? '')

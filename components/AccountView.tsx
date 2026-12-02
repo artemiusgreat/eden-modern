@@ -33,7 +33,7 @@ function SignInForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Standard inline validation (lib/validation.ts) — no native popovers.
+    // Standard inline validation (lib/validation.ts) - no native popovers.
     const fe: typeof fieldErrors = {};
     if (!username.trim()) fe.username = 'Please enter your username or email.';
     if (!password) fe.password = 'Please enter your password.';

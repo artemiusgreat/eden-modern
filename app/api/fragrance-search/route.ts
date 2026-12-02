@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error('fragrance-search failed:', err);
     return NextResponse.json(
-      { error: 'Search is unavailable right now — please browse the catalog instead.' },
+      { error: 'Search is unavailable right now - please browse the catalog instead.' },
       { status: 500 },
     );
   }

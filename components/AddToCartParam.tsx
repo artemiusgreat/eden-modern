@@ -13,7 +13,7 @@ import { useCart } from './cart/CartProvider';
  * The add goes through the existing /api/cart proxy (WooCommerce's own
  * Store API), keeping the guest session in the same httpOnly cookie the
  * drawer and checkout already use. On success the shopper lands directly
- * on /checkout, whose order summary lists the bag — there is no standalone
+ * on /checkout, whose order summary lists the bag - there is no standalone
  * bag page anymore. On failure the params are stripped and the shopper
  * stays put, so a bad id can't send them to an empty checkout. Params are
  * consumed one-shot so a refresh can't re-add.
@@ -58,7 +58,7 @@ export default function AddToCartParam() {
 
     if (id > 0) {
       // addItem opens the bag drawer on success; close it again before
-      // leaving — both state updates batch, so it never visibly flashes.
+      // leaving - both state updates batch, so it never visibly flashes.
       addItem(id, quantity).then(
         () => {
           setDrawerOpen(false);

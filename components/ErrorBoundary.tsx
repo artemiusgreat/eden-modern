@@ -19,7 +19,7 @@ interface State {
  * with a retry button instead of letting the Next.js app-wide error page
  * ("Application error: a client-side exception has occurred") take over.
  *
- * try/catch in event handlers and async code cannot catch render errors —
+ * try/catch in event handlers and async code cannot catch render errors -
  * only an error boundary can. All async paths already report via their own
  * catch handlers; this is the safety net for everything that throws while
  * React is rendering (e.g. unexpected nulls in API response shapes).
@@ -52,7 +52,7 @@ export default class ErrorBoundary extends Component<Props, State> {
             {error.message || 'Something went wrong while showing this section.'}
           </p>
           <p className={styles.hint}>
-            Your bag is safe — nothing was charged. Try again, or come back in a moment.
+            Your bag is safe - nothing was charged. Try again, or come back in a moment.
           </p>
           <button type="button" className={styles.retry} onClick={this.retry}>
             Try again

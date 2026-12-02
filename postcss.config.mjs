@@ -5,11 +5,11 @@
  *   (including CSS Modules). Must run BEFORE postcss-custom-media.
  * - postcss-custom-media: lets stylesheets use the breakpoint
  *   variables inside @media conditions (plain CSS var() cannot be
- *   used there — the CSS spec does not allow it). Use them like:
+ *   used there - the CSS spec does not allow it). Use them like:
  *     @media (--breakpoint-md) { ... }
  *   There are exactly three breakpoints (sm / md / lg); see
  *   app/breakpoints.css. Do not introduce a new hardcoded
- *   breakpoint value — add it there first.
+ *   breakpoint value - add it there first.
  * - autoprefixer: vendor prefixes (what Next.js includes by default;
  *   kept here because a custom config replaces it).
  */

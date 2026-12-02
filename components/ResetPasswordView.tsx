@@ -21,7 +21,7 @@ export default function ResetPasswordView({ token }: { token: string }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Standard inline validation (lib/validation.ts) — no native popovers;
+    // Standard inline validation (lib/validation.ts) - no native popovers;
     // length and mismatch are field errors now, not form-level alerts.
     const fe: typeof fieldErrors = {};
     if (!password) fe.password = 'Please enter your new password.';

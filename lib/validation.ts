@@ -1,5 +1,5 @@
 /**
- * Shared client-side form validation — the site standard, set by the
+ * Shared client-side form validation - the site standard, set by the
  * contact form: forms carry `noValidate`, validate in JS on submit,
  * and show the message under the field with the input flagged
  * `aria-invalid` (which paints its border #e0655f). No native browser

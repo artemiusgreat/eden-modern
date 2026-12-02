@@ -52,7 +52,7 @@
 /* Gold button in light mode too, matching the standard gold button.
    This must beat the light-mode button unification in globals.css,
    which sets `main .btn-primary { background: transparent }` at
-   (0,3,2) — the tripled class plus `main` scores (0,4,2) for the base
+   (0,3,2) - the tripled class plus `main` scores (0,4,2) for the base
    rule and (0,6,2) on hover, so the background survives in light mode.
    Without this, the button rendered as bare text on the photo.
    The background follows the button token: frosted glass in light

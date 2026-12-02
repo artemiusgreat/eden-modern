@@ -1,17 +1,17 @@
 /**
- * Fragrance finder — natural-language perfume search over a prebuilt index
+ * Fragrance finder - natural-language perfume search over a prebuilt index
  * (data/fragrance/fragrance-index.json, built by
  * scripts/build-fragrance-index.mjs: notes + family/occasion tags +
  * bge-small embeddings per product).
  *
  * Three tiers, degrading gracefully:
- *   1. LLM intent parse (OpenRouter free-model chain) — understands
+ *   1. LLM intent parse (OpenRouter free-model chain) - understands
  *      occasions, negations ("nothing too sweet") and recipients
  *      ("for my wife"). Ranked against notes/tags, blended with the
  *      query embedding.
- *   2. Embedding-only — cosine similarity of the raw query against the
+ *   2. Embedding-only - cosine similarity of the raw query against the
  *      product vectors (local model, no API, no quota).
- *   3. Keyword — note-vocabulary overlap with the query text.
+ *   3. Keyword - note-vocabulary overlap with the query text.
  * A tier is used only when the one above it is unavailable or fails;
  * the response reports which tier answered (`mode`).
  */
@@ -140,11 +140,11 @@ function cosine(a: Float32Array, b: Float32Array): number {
 
 // ---------- tier 1: LLM intent parse via OpenRouter ----------
 
-// Free-model slugs churn without notice — re-verified 2026-10-26:
+// Free-model slugs churn without notice - re-verified 2026-10-26:
 // gemma-4-31b-it:free returned provider 502s and
 // nemotron-3-super-120b-a12b:free is gone (404); only the ultra model
 // answered. It is a reasoning model, hence the generous max_tokens in
-// parseIntent — at 500 it can spend the whole budget thinking and
+// parseIntent - at 500 it can spend the whole budget thinking and
 // truncate its own JSON. Re-test the chain before adding models back.
 const PARSE_MODELS = [
   'nvidia/nemotron-3-ultra-550b-a55b:free',
@@ -153,7 +153,7 @@ const PARSE_MODELS = [
 const PARSE_SYSTEM = `You parse perfume search queries into JSON. Reply with ONLY a JSON object, no markdown: {"liked_notes":[string],"disliked_notes":[string],"occasions":[string],"families":[string],"intensity":"light|medium|strong|any","gender":"women|men|unisex|any","free_terms":[string]}. Occasions vocabulary: office, date night, wedding, evening, daytime, summer, winter, sport, gift. Families vocabulary: citrus, floral, woody, oriental, gourmand, fruity, aquatic, green, musky, spicy, powdery, aromatic. Things the user does NOT want go in disliked_notes, including rejected qualities like sweetness (map to gourmand family and notes vanilla, caramel, tonka bean). Infer gender from recipients (wife/girlfriend/mom -> women; husband/boyfriend/dad -> men) and from phrases like "for her"/"for him".`;
 
 function extractJson(text: string): unknown | null {
-  // Reasoning models may precede the real JSON with prose — including an
+  // Reasoning models may precede the real JSON with prose - including an
   // echo of the prompt's schema with unquoted placeholders like [string],
   // which brace-balances but does not parse. A failed candidate is not
   // the end: resume scanning at the next '{' until one parses.
@@ -213,7 +213,7 @@ function coerceIntent(raw: unknown): FragranceIntent | null {
     gender,
     free_terms: strList(r.free_terms, 6),
   };
-  // A parse that extracted nothing is a failure — let the fallback answer.
+  // A parse that extracted nothing is a failure - let the fallback answer.
   // Disliked notes count as content: a pure-negation query ("scent without
   // citrus") parses to ONLY disliked_notes, and discarding that parse would
   // hand the query to tiers that cannot understand negation at all.
@@ -279,7 +279,7 @@ function termFamilies(term: string): string[] {
   return TERM_FAMILIES[term] ?? [];
 }
 
-// Note lexicon per family — mirrors FAMILY_NOTES in
+// Note lexicon per family - mirrors FAMILY_NOTES in
 // scripts/build-fragrance-index.mjs (the index builder's note->family map),
 // with 'neroli' added under citrus: for exclusion a missed note is the
 // costlier error. The index's per-product families are only a top-4
@@ -303,7 +303,7 @@ const FAMILY_NOTES: Record<string, string[]> = {
 };
 
 // True when a product carries a disliked term: as a note, in its name, via
-// a family the term maps to, or — when the term IS a family name — via any
+// a family the term maps to, or - when the term IS a family name - via any
 // of that family's lexicon notes appearing in the product's notes or name.
 function dislikedMatch(p: IndexProduct, intent: FragranceIntent): boolean {
   const nameLower = p.name.toLowerCase();
@@ -337,7 +337,7 @@ function rankByIntent(
     intent.gender === 'any' || p.gender === 'any' || p.gender === 'unisex' || p.gender === intent.gender;
 
   // Pure-negation intent ("scent without citrus"): the parse carries only
-  // disliked notes, so there is nothing to score positively — the soft
+  // disliked notes, so there is nothing to score positively - the soft
   // penalties below would sink everything under the threshold and return
   // an empty result. Treat the dislikes as a hard exclusion instead and
   // rank what survives by the query embedding. (Mixed queries keep the
@@ -469,13 +469,13 @@ function rankByKeyword(products: IndexProduct[], query: string, limit: number): 
 
 // ---------- fallback negation guard (tiers 2+3) ----------
 
-// Tiers 2+3 rank on text similarity alone and cannot understand negation —
+// Tiers 2+3 rank on text similarity alone and cannot understand negation -
 // left alone, "scent without citrus" returns the MOST citrus products.
 // This guard extracts explicitly negated terms from the raw query and
 // hard-filters them with the same dislikedMatch() the intent path uses,
 // before either fallback ranker slices to the limit. It is deliberately
 // conservative: a negated span is acted on only when it resolves to a
-// known note, a TERM_FAMILIES key, or a family name — filler like
+// known note, a TERM_FAMILIES key, or a family name - filler like
 // "nothing too strong" resolves to nothing and filters nothing.
 
 let NOTE_VOCAB: Set<string> | null = null;
@@ -514,7 +514,7 @@ function extractNegatedTerms(query: string, products: IndexProduct[]): string[] 
   const terms: string[] = [];
   const addSpan = (first: string, second?: string) => {
     // Longest resolvable span wins ("mandarin orange" over "mandarin");
-    // an unresolvable span is ignored whole — never fall through to the
+    // an unresolvable span is ignored whole - never fall through to the
     // second word alone, so "not too sweet" stays inert.
     if (second && resolvableTerm(`${first} ${second}`, vocab)) {
       const two = `${first} ${second}`;
@@ -567,7 +567,7 @@ export async function searchFragrances(
     return { mode: 'llm', intent, hits: rankByIntent(products, intent, qvec, limit) };
   }
 
-  // Tiers 2+3 cannot parse negation — run their shared pool through the
+  // Tiers 2+3 cannot parse negation - run their shared pool through the
   // deterministic negation guard before either ranker slices to limit.
   const pool = applyFallbackNegationGuard(products, query);
 

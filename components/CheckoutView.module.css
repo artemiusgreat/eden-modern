@@ -23,7 +23,7 @@
   margin-bottom: 1.4rem;
 }
 
-/* Native form fields — explicit dark-theme styles. */
+/* Native form fields - explicit dark-theme styles. */
 .field {
   margin-bottom: 1.1rem;
 }
@@ -389,7 +389,7 @@
   }
 }
 
-/* Collapsible manual address entry — collapsed by default, autocomplete only. */
+/* Collapsible manual address entry - collapsed by default, autocomplete only. */
 .manualWrap {
   display: grid;
   grid-template-rows: 0fr;

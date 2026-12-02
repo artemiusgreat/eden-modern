@@ -18,7 +18,7 @@ const EXAMPLES = [
   'Fresh and light for the office, nothing too strong',
   'Vanilla body lotion',
   'Roses and musk for a wedding',
-  'A gift set for my dad — something classic',
+  'A gift set for my dad - something classic',
   'Warm vanilla for a date night',
 ];
 
@@ -52,7 +52,7 @@ export default function FragranceFinderView() {
       setSearched(true);
       trackFinderSearch((data.results ?? []).length, data.mode ?? 'llm');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Search failed — please try again.');
+      setError(e instanceof Error ? e.message : 'Search failed - please try again.');
     } finally {
       setLoading(false);
     }
@@ -72,8 +72,8 @@ export default function FragranceFinderView() {
           <p className={styles.kicker}>Product Finder</p>
           <h1 className={styles.title}>Describe what you’re looking for</h1>
           <p className={styles.sub}>
-            Tell us what you have in mind — “something fresh for the office”, “a gentle
-            cream for dry skin”, “a gift for a wedding” — and we will match you with
+            Tell us what you have in mind - “something fresh for the office”, “a gentle
+            cream for dry skin”, “a gift for a wedding” - and we will match you with
             products from our collection of nearly three thousand items.
           </p>
           <form
@@ -112,7 +112,7 @@ export default function FragranceFinderView() {
             ))}
           </div>
           {loading && (
-            <p className={styles.status}>Finding your matches — this can take a few seconds.</p>
+            <p className={styles.status}>Finding your matches - this can take a few seconds.</p>
           )}
           {error && <p className={styles.error}>{error}</p>}
         </MDBContainer>
@@ -126,7 +126,7 @@ export default function FragranceFinderView() {
                 <h2 className={styles.resultsTitle}>Your matches</h2>
                 {mode !== 'llm' && (
                   <p className={styles.modeNote}>
-                    Smart matching is busy right now — these are the closest matches.
+                    Smart matching is busy right now - these are the closest matches.
                   </p>
                 )}
               </div>
@@ -149,7 +149,7 @@ export default function FragranceFinderView() {
             <div className={styles.empty}>
               <h2 className={styles.resultsTitle}>No close matches yet</h2>
               <p>
-                Try describing it differently — a product you want (a cream, a spray, a gift
+                Try describing it differently - a product you want (a cream, a spray, a gift
                 set), an ingredient or scent you love, or the occasion. Or{' '}
                 <Link href="/catalog">browse the catalog</Link>.
               </p>

@@ -15,8 +15,8 @@
 .hero .heroBg {
   position: absolute;
   /* Overhang BELOW the hero (not above): at scroll 0 the photo's top
-     aligns with the hero's top, so the bottles — which sit at the top
-     of the banner image — are fully visible instead of cut off. The
+     aligns with the hero's top, so the bottles - which sit at the top
+     of the banner image - are fully visible instead of cut off. The
      180px below gives the parallax room to shift the layer up (max
      160px) without ever revealing an edge at the hero's bottom. */
   left: 0;
@@ -49,7 +49,7 @@
   /* The dim knob: scales the whole gradient layer at once. */
   opacity: var(--hero-dim);
   /* Middle layer: above the photo, BELOW the text. It must never cover
-     the headline or buttons — that is what dimmed the text when the
+     the headline or buttons - that is what dimmed the text when the
      shade was given a higher z-index. */
   z-index: 1;
 }
@@ -69,7 +69,7 @@
   font-size: clamp(2.8rem, 6vw, 5rem);
   line-height: 1.12;
   color: #fff;
-  /* Title case, not uppercase — the new hero headline reads
+  /* Title case, not uppercase - the new hero headline reads
      "Your Next Signature Scent." as written. */
   margin-bottom: 1.4rem;
 }
@@ -83,7 +83,7 @@
 /* Both CTAs are exactly the same width. min-width alone did NOT do
    this: it is only a floor, so the longer gold label ("Explore
    bestsellers") grew past 240px while the shorter one stayed at 240px
-   — Sonia's screenshot measured the gold button ~12px wider than the
+   - Sonia's screenshot measured the gold button ~12px wider than the
    outlined one. A fixed width (with border-box, so the outlined
    button's 1px rim is inside it, not added to it) makes them equal
    regardless of label length. 272px leaves headroom for the gold
@@ -121,7 +121,7 @@
   color: #080d17;
 }
 /* Frosted-glass background like the "Add to bag" button (the dark smoked
-   glass from its light-mode look), in both themes — the hero photo is
+   glass from its light-mode look), in both themes - the hero photo is
    dark in both, so the button token's dark-mode gold would make this
    button gold like the first one. Background only: no bag icon, and the
    button keeps its own rectangular shape, padding and arrow. */
@@ -626,8 +626,8 @@ html:not([data-theme='dark']) .featuredCollections {
      bottom-aligned: when the box is shorter than the photo's aspect,
      the overflow is cropped from the TOP, so the perfume bottle at
      the bottom of the photo stays visible at any size. The photo is
-     still absolutely positioned, so it does not set the row height —
-     the text panel does — and the section still scales with the
+     still absolutely positioned, so it does not set the row height -
+     the text panel does - and the section still scales with the
      font / browser zoom. */
   object-fit: cover;
   object-position: 100% 80%;

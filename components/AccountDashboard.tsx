@@ -65,12 +65,12 @@ function Field({
 function SessionExpired() {
   const handleSignInAgain = async (e: React.MouseEvent) => {
     e.preventDefault();
-    // Clear the stale wordpress_logged_in_* cookie first — otherwise
+    // Clear the stale wordpress_logged_in_* cookie first - otherwise
     // /account sees the dead cookie and renders this dashboard again (loop).
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
     } catch {
-      // Ignore — proceed to sign-in anyway.
+      // Ignore - proceed to sign-in anyway.
     }
     window.location.href = '/account';
   };
@@ -97,7 +97,7 @@ function SetupNeeded({ message }: { message: string }) {
 }
 
 // A 401 with reason=customer_not_found means the WordPress session is valid
-// but the account has no WooCommerce customer record — not an expired session.
+// but the account has no WooCommerce customer record - not an expired session.
 const isCustomerMissing = (data: any) => data?.reason === 'customer_not_found';
 const noCustomerMsg =
   'You are signed in, but this account has no customer record in the store yet. Place an order or contact us and we will link it up.';
@@ -296,7 +296,7 @@ function OrdersTab() {
                       <h4 className={styles.detailH}>Totals</h4>
                       <div className={styles.lineItem}>
                         <span className={styles.muted}>Payment</span>
-                        <span>{detail.payment_method || '—'}</span>
+                        <span>{detail.payment_method || '-'}</span>
                       </div>
                       {detail.shipping_total != null && (
                         <div className={styles.lineItem}>
@@ -543,7 +543,7 @@ function AccountTab() {
   const save = async () => {
     setError(null);
     setSaved(false);
-    // Standard inline validation (lib/validation.ts) — field errors under
+    // Standard inline validation (lib/validation.ts) - field errors under
     // the inputs, the same wording as the reset-password form.
     const fe: { email?: string; pw1?: string; pw2?: string } = {};
     const ee = emailError(email);

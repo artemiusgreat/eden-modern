@@ -4,18 +4,18 @@
  *   node scripts/build-fragrance-index.mjs
  *
  * Inputs:
- *   data/fragrance/notes_index.json — scent notes extracted from product
+ *   data/fragrance/notes_index.json - scent notes extracted from product
  *     descriptions (offline prototype, ~/workspace/perfume-search).
- *   Live Woo Store API (WC_STORE_URL from .env.local) — catalog fields:
+ *   Live Woo Store API (WC_STORE_URL from .env.local) - catalog fields:
  *     slug, categories, stock, description.
  *
  * Output:
- *   data/fragrance/fragrance-index.json — one entry per fragrance product:
+ *   data/fragrance/fragrance-index.json - one entry per fragrance product:
  *     { id, name, gender, families[], occasions[], intensity,
  *       notes[], vec } where vec is a base64 Float32Array (384 dims,
  *     bge-small-en-v1.5, mean-pooled, L2-normalized).
  *
- * Families/occasions are deterministic heuristics over the note list —
+ * Families/occasions are deterministic heuristics over the note list -
  * consistent vocabulary matters more than perfection here, because the
  * query parser (lib/fragrance.ts) maps visitor text onto the same tags.
  * Re-run when the catalog changes materially.
@@ -106,7 +106,7 @@ const entries = [];
 let skipped = 0;
 for (const p of catalog) {
   // Home fragrance and non-scent items carry notes in their prose but are
-  // not wearable fragrance — they polluted results (candles topping
+  // not wearable fragrance - they polluted results (candles topping
   // "smells like the sea" queries). Scented body products (lotions, gels,
   // deodorant sprays) stay: they are how the scent is worn.
   if (/\bcandle\b|diffuser|\bsoap\b|shampoo|supplement|magnesium/i.test(p.name)) { skipped++; continue; }

@@ -17,7 +17,7 @@ const NAMED_ENTITIES: Record<string, string> = {
   '&#39;': "'",
   '&nbsp;': ' ',
   '&hellip;': '…',
-  '&mdash;': '—',
+  '&mdash;': '-',
   '&ndash;': '–',
   '&rsquo;': '’',
   '&lsquo;': '‘',
@@ -219,7 +219,7 @@ export async function getProductsPaged(q: ProductQuery = {}) {
   return { products: data.map(decodeProduct), totalPages };
 }
 
-/** Fetch specific products by ID. Order is NOT preserved — callers re-sort. */
+/** Fetch specific products by ID. Order is NOT preserved - callers re-sort. */
 export async function getProductsByIds(ids: number[]) {
   if (!ids.length) return [];
   const products = await wooGet<StoreProduct[]>('/products', {
@@ -234,12 +234,12 @@ export const getProductBySlug = cache(async (slug: string): Promise<StoreProduct
   const products = await getProducts({ slug, per_page: 1 });
   if (products[0]) return products[0];
 
-  // Fallback: the product may be catalog-hidden — invisible to Store API
+  // Fallback: the product may be catalog-hidden - invisible to Store API
   // queries (like `?slug=`), the same way hidden products don't appear in
   // WP shop loops. But WP still serves them on direct URL access, so for URL
   // parity we resolve the ID via wp/v2 and fetch by ID: a direct ID lookup
   // bypasses the Store API's visibility filter.
-  // NOTE: wp/v2 with auth returns draft products too — filter to publish only,
+  // NOTE: wp/v2 with auth returns draft products too - filter to publish only,
   // otherwise supplier-marked drafts (out of stock) leak through here.
   try {
     const wpProducts = await wpGet<{ id: number; slug: string; status: string }[]>('/product', {
@@ -275,7 +275,7 @@ export async function getCategoryBySlug(slug: string): Promise<StoreCategory | n
 }
 
 /** In-memory filter: drop out-of-stock and $0-price products from listings.
- * No extra API/DB queries — runs on already-fetched data. */
+ * No extra API/DB queries - runs on already-fetched data. */
 export function isSellable(p: StoreProduct): boolean {
   return p.is_in_stock && Number(p.prices?.price || 0) > 0;
 }
@@ -311,7 +311,7 @@ function toPost(p: WpPostRaw, withContent: boolean): WpPost {
 }
 
 export async function getPosts(perPage = 9): Promise<WpPost[]> {
-  // NOTE: `_fields` is intentionally not used here — WordPress skips `_embed`
+  // NOTE: `_fields` is intentionally not used here - WordPress skips `_embed`
   // when `_fields` is present, which broke featured images.
   const posts = await wpGet<WpPostRaw[]>('/posts', {
     per_page: perPage,
@@ -320,7 +320,7 @@ export async function getPosts(perPage = 9): Promise<WpPost[]> {
   return posts.map((p) => toPost(p, false));
 }
 
-/** Paged posts for /magazine — also returns WP's total page count. */
+/** Paged posts for /magazine - also returns WP's total page count. */
 export async function getPostsPaged(
   perPage = 12,
   page = 1
@@ -438,7 +438,7 @@ export async function getCatalogProducts(f: CatalogFilters): Promise<CatalogResu
   // attributes[i][attribute]=<taxonomy> + attributes[i][term_id]=<ids,
   // comma-joined (the endpoint parses it with wp_parse_id_list). The old
   // wc/v3-style `attribute`/`attribute_term` params are silently IGNORED
-  // by the Store API — that was the "filters don't filter" bug. All
+  // by the Store API - that was the "filters don't filter" bug. All
   // selected attributes go server-side (attribute_relation=and), so
   // totals and pagination stay correct for multi-attribute selections.
   f.attributes.forEach((attr, i) => {
@@ -456,7 +456,7 @@ export async function getProductAttributes(): Promise<CatalogAttribute[]> {
   const attrs = await wooGet<{ id: number; name: string; taxonomy: string }[]>('/products/attributes');
   const out: CatalogAttribute[] = [];
   for (const a of attrs) {
-    // Terms paginate at 100 — pa_brand alone has ~500. Fetch every page,
+    // Terms paginate at 100 - pa_brand alone has ~500. Fetch every page,
     // otherwise most terms never reach the sidebar (and slug -> id
     // resolution in the catalog page silently drops those selections).
     const terms: CatalogAttributeTerm[] = [];

@@ -3,7 +3,7 @@ node_modules/
 # next.js
 .next/
 out/
-# env (Woo URL etc. — never commit)
+# env (Woo URL etc. - never commit)
 .env*
 !.env.example
 # logs
@@ -18,7 +18,7 @@ appsettings.Production.json
 Releases/
 Events
 Logs
-# Tick-history databases (21 GB, local only — never commit)
+# Tick-history databases (21 GB, local only - never commit)
 Data/
 
 # User-specific files
