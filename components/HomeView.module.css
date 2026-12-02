@@ -20,7 +20,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.62;
+  /* Full opacity: the promo banner's bottles stay vivid and the
+     .heroShade gradient (dark on the left) carries the text contrast. */
+  opacity: 1;
 }
 .hero .heroShade {
   position: absolute;
@@ -41,8 +43,92 @@
   font-size: clamp(2.8rem, 6vw, 5rem);
   line-height: 1.12;
   color: #fff;
-  text-transform: uppercase;
+  /* Title case, not uppercase — the new hero headline reads
+     "Your Next Signature Scent." as written. */
   margin-bottom: 1.4rem;
+}
+/* Gold kicker above the hero headline, with a short rule on the left
+   and a longer rule on the right (matches the supplied design). */
+.hero .heroKicker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #c9a35f;
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.hero .heroKicker::before,
+.hero .heroKicker::after {
+  content: "";
+  height: 1px;
+  background: rgba(201, 163, 95, 0.6);
+}
+.hero .heroKicker::before {
+  width: 40px;
+}
+.hero .heroKicker::after {
+  flex: 1;
+  max-width: 220px;
+}
+@media (--breakpoint-sm) {
+  /* On mobile the kicker would wrap to two lines; drop the long right
+     rule and tighten the tracking so it stays on one line. */
+  .hero .heroKicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    gap: 0.75rem;
+  }
+  .hero .heroKicker::before {
+    width: 24px;
+  }
+  .hero .heroKicker::after {
+    display: none;
+  }
+}
+/* The two hero CTAs side by side: gold button + underlined text link. */
+.hero .heroCtas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+}
+/* Gold button for the hero. Theme-independent: the hero image is dark
+   in both themes, so this always uses the pale gold gradient with dark
+   text (the light-mode btn-gold is dark frosted glass and would vanish
+   into the dark photo). */
+.hero .heroBtn {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(180deg, #d9b46c, #b08a2e);
+  color: #080d17;
+  border: none;
+  border-radius: 2px;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  padding: 0.95rem 2.2rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.hero .heroBtn:hover {
+  transform: scale(1.03);
+  filter: brightness(1.06);
+  color: #080d17;
+}
+/* Underlined text-link CTA beside the gold button. */
+.hero .heroLink {
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.hero .heroLink:hover {
+  color: #d9b46c;
 }
 .hero .heroRule {
   width: 56px;

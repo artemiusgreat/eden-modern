@@ -172,23 +172,29 @@ export default function HomeView({
     <>
       {/* ============ HERO ============ */}
       <section className={styles.hero}>
-        {heroImg && <HeroParallax src="/images/ambient-perfume.jpg" />}
+        {heroImg && <HeroParallax src="/images/promo-banner.jpg" />}
         <div className={styles.heroShade} />
         <div className={styles.heroGlow} aria-hidden="true" />
         <MDBContainer className={`${styles.heroContent} py-5`}>
           <MDBRow>
             <MDBCol lg="7">
+              <p className={styles.heroKicker}>Discover the art of fragrance</p>
               <h1>
-                Scents That
+                Your Next
                 <br />
-                Inspire
+                Signature Scent.
               </h1>
               <p className={`${styles.heroSub} me-3`}>
-                We offer organic skincare and signature perfumes designed to enhance your natural glow and leave a lasting impression.
+                Discover designer fragrances and beauty essentials selected to make every impression unforgettable.
               </p>
-              <Link href="#featured-products" className="btn-noir">
-                Shop bestsellers
-              </Link>
+              <div className={styles.heroCtas}>
+                <Link href="#featured-products" className={styles.heroBtn}>
+                  Explore bestsellers <MDBIcon fas icon="chevron-right" className="ms-1" />
+                </Link>
+                <Link href="/product-finder" className={styles.heroLink}>
+                  Find your perfect scent <MDBIcon fas icon="arrow-right" className="ms-1" />
+                </Link>
+              </div>
             </MDBCol>
           </MDBRow>
         </MDBContainer>
