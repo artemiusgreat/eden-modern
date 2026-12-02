@@ -225,7 +225,7 @@ export default function HomeView({
         <section className={"noir-section pb-5 " + styles.scrollMt} id="featured-products">
           <MDBContainer>
             <div className="noir-head-split">
-              <h2>Featured products</h2>
+              <h2>Trending products</h2>
               <Link href="/catalog">
                 View all <MDBIcon fas icon="arrow-right" className="ms-1" />
               </Link>
