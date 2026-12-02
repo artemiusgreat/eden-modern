@@ -19,7 +19,6 @@
      of the banner image — are fully visible instead of cut off. The
      180px below gives the parallax room to shift the layer up (max
      160px) without ever revealing an edge at the hero's bottom. */
-  top: 0;
   left: 0;
   right: 0;
   height: calc(100% + 180px);
@@ -46,7 +45,7 @@
      the right. Note: the last stop was given as #080c16 (fully opaque);
      it is #080c1600 here (transparent) so the right side actually fades
      away instead of being covered in solid dark. */
-  background: linear-gradient(90deg, #080c16e6 0%, #080c1680 55%, #080c1600 100%);
+  background: linear-gradient(90deg, #080c16e6 0%, #080c1680 50%, #080c1600 100%);
   /* The dim knob: scales the whole gradient layer at once. */
   opacity: var(--hero-dim);
   /* Middle layer: above the photo, BELOW the text. It must never cover
@@ -340,6 +339,9 @@
   }
 }
 @media (--breakpoint-sm) {
+  .hero .heroShade {
+    background: linear-gradient(90deg, #080c16e6 50%, #080c1680 100%);
+  }
   .heroSlideInner {
     padding: 1rem;
     gap: 0.9rem;

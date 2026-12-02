@@ -185,7 +185,7 @@ export default function HomeView({
               <b className={styles.strong}>100% authentic</b> perfumes from the brands you already love. <br /><b className={styles.strong}>Discounts</b> up to 50% automatically applied. 
               </p>
               <div className={styles.heroCtas}>
-                <Link href="#featured-products" className={styles.heroBtn}>
+                <Link href="/catalog?orderby=popularity" className={styles.heroBtn}>
                   Bestsellers <MDBIcon fas icon="arrow-right" className="ms-3" />
                 </Link>
                 <Link href="/product-finder" className={styles.heroLink}>
@@ -232,7 +232,7 @@ export default function HomeView({
           <MDBContainer>
             <div className="noir-head-split">
               <h2>Trending products</h2>
-              <Link href="/catalog">
+              <Link href="/catalog?orderby=popularity">
                 View all <MDBIcon fas icon="arrow-right" className="ms-1" />
               </Link>
             </div>
