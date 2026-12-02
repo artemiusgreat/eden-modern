@@ -493,9 +493,12 @@ html:not([data-theme='dark']) .calcBtn:hover:not(:disabled) {
    primary action. The global light button unification would otherwise make
    .btn-primary transparent, so this needs the tripled class + main to win
    (same pattern as .cartBtn in AddToCartButton.module.css). The button is
-   deliberately NOT in the transparent lists above. */
+   deliberately NOT in the transparent lists above.
+   The gradient is the hero "Bestsellers" button's pale gold, hardcoded:
+   the --gold-soft / --gold-deep tokens both resolve to #8f6e22 in light
+   mode, so a token gradient collapses to a flat dirty orange. */
 html:not([data-theme='dark']) main .placeBtn.placeBtn.placeBtn {
-  background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
+  background: linear-gradient(180deg, #d9b46c, #b08a2e);
   border: none;
   color: #14100a;
   box-shadow: 0 0 28px rgba(201, 163, 95, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45);

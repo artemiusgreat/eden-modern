@@ -1029,3 +1029,12 @@ html:not([data-theme='dark']) .page-crumbs {
   filter: brightness(1.08);
   color: #14100a;
 }
+/* Light mode: the Elementor form button uses the hero "Bestsellers"
+   button's pale gold gradient, hardcoded. The --gold-soft / --gold-deep
+   tokens both resolve to #8f6e22 in light mode, so the token gradient
+   above collapses to a flat muddy orange - and this rule's specificity
+   (0,3,0) beats the light button unification (0,2,3), so the button
+   keeps its gradient instead of going transparent like the others. */
+html:not([data-theme='dark']) .prose-wp .e-form__buttons .elementor-button {
+  background: linear-gradient(180deg, #d9b46c, #b08a2e);
+}
