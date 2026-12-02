@@ -186,6 +186,7 @@ export interface ProductQuery {
   search?: string;
   slug?: string;
   on_sale?: boolean;
+  featured?: boolean;
   min_price?: number; // minor units; listings pass 1 to exclude $0 products
   orderby?: 'menu_order' | 'popularity' | 'rating' | 'date' | 'price' | 'price-desc';
 }
@@ -202,6 +203,7 @@ function productParams(q: ProductQuery): Record<string, string | number | undefi
     search: q.search,
     slug: q.slug,
     on_sale: q.on_sale ? 'true' : undefined,
+    featured: q.featured ? 'true' : undefined,
     min_price: q.min_price,
     orderby,
     order,
