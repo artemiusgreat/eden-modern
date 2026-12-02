@@ -81,6 +81,9 @@
    regardless of label length. 272px leaves headroom for the gold
    label plus its icon at this padding, and still fits a 320px phone
    when the buttons stack. */
+.strong {
+  font-weight: 900;
+}
 .hero .heroBtn,
 .hero .heroLink {
   width: 272px;
@@ -99,10 +102,7 @@
   color: #080d17;
   border: none;
   border-radius: 2px;
-  text-transform: uppercase;
-  font-size: 0.78rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
   padding: 0.95rem 2.2rem;
   text-decoration: none;
   transition: transform 0.2s ease, filter 0.2s ease;
@@ -126,10 +126,7 @@
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 2px;
-  text-transform: uppercase;
-  font-size: 0.78rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
   padding: 0.95rem 2.2rem;
   text-decoration: none;
   transition: border-color 0.2s ease, background 0.2s ease;

@@ -179,23 +179,21 @@ export default function HomeView({
           <MDBRow>
             <MDBCol lg="7">
               <h1>
-                Your Next
-                <br />
-                Signature Scent.
+                Signature scents
               </h1>
               <p className={`${styles.heroSub} me-3`}>
-                Discover designer fragrances and beauty essentials selected to make every impression unforgettable.
+              <b className={styles.strong}>100% authentic</b> perfumes from the brands you already love. <br /><b className={styles.strong}>Discounts</b> up to 50% automatically applied. 
               </p>
               <div className={styles.heroCtas}>
                 <Link href="#featured-products" className={styles.heroBtn}>
-                  Explore bestsellers <MDBIcon fas icon="chevron-right" className="ms-1" />
+                  Bestsellers <MDBIcon fas icon="arrow-right" className="ms-3" />
                 </Link>
                 <Link href="/product-finder" className={styles.heroLink}>
-                  Find your scent <MDBIcon fas icon="arrow-right" className="ms-1" />
+                  Find your scent <MDBIcon fas icon="arrow-right" className="ms-3" />
                 </Link>
               </div>
               <p className={styles.heroTrust}>
-                100% Authentic &middot; Free shipping over $50 &middot; 30-day returns
+                Free shipping over $50 &middot; 30-day returns
               </p>
             </MDBCol>
           </MDBRow>
