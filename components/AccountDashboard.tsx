@@ -494,7 +494,7 @@ function AddressesTab() {
           <AddressForm title="Shipping address" value={shipping} onChange={(v) => { setShipping(v); setSaved(false); }} />
         </MDBCol>
       </MDBRow>
-      <button type="button" className={`btn-gold ${styles.saveBtn}`} disabled={busy} onClick={save}>
+      <button type="button" className="btn-gold" disabled={busy} onClick={save}>
         {busy ? 'Saving…' : 'Save addresses'}
       </button>
     </div>
@@ -603,7 +603,7 @@ function AccountTab() {
         <Field label="New password" type="password" value={pw1} onChange={(e) => setPw1(e.target.value)} autoComplete="new-password" error={fieldErrors.pw1} />
         <Field label="Confirm new password" type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" error={fieldErrors.pw2} />
       </div>
-      <button type="button" className={`btn-gold mt-2 ${styles.saveBtn}`} disabled={busy} onClick={save}>
+      <button type="button" className="btn-gold mt-2" disabled={busy} onClick={save}>
         {busy ? 'Saving…' : 'Save changes'}
       </button>
     </>
