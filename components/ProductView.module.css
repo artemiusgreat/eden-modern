@@ -302,7 +302,7 @@ html:not([data-theme='dark']) .qtyStepper span {
   margin-bottom: 2rem;
 }
 
-@media (max-width: 991.98px) {
+@media (--breakpoint-md) {
   .pdp.pdp {
     padding-top: 1rem !important;
     padding-bottom: 2rem !important;

@@ -141,7 +141,7 @@
   color: var(--gold-soft);
 }
 /* Collapsed (mobile) menu: sub-links render as an indented static list. */
-@media (max-width: 1199.98px) {
+@media (--breakpoint-lg) {
   /* Flat dropdown on mobile/tablet: no shadow, border or padding — the
      links sit directly on the page, not in a card. */
   .menu .links .dropMenu {
@@ -268,7 +268,7 @@
 /* Desktop: one clean row — brand | links | search+actions pinned right.
    The search and actions are earlier in the DOM (so they stay visible on
    mobile), so order puts them back after the links here. */
-@media (min-width: 1200px) {
+@media not (--breakpoint-lg) {
   .navbarInner {
     flex-wrap: nowrap;
   }

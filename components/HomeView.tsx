@@ -250,7 +250,7 @@ export default function HomeView({
           </div>
           <MDBRow>
             {BRANDS.map((brand) => (
-              <MDBCol lg="2" md="4" className="mb-4" key={brand.name}>
+              <MDBCol xl="2" lg="4" md="6" sm="6" className="mb-4" key={brand.name}>
                 <Link href={brand.href} className={styles.collectionCard}>
                   <div className={styles.collectionMedia}>
                     <img src={brand.image} alt={`${brand.name} fragrance collection`} loading="lazy" />

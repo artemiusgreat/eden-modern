@@ -1,0 +1,28 @@
+/* Central breakpoint variables for the whole storefront.
+ *
+ * Plain CSS custom properties (var(--...)) CANNOT be used inside
+ * @media conditions — the CSS spec does not allow it. These are
+ * @custom-media definitions instead, resolved at build time by the
+ * postcss-custom-media plugin. They are loaded into every stylesheet
+ * (including CSS Modules) by the postcss-global-data plugin — see
+ * postcss.config.mjs. Use them in media queries like:
+ *
+ *   @media (--breakpoint-md) { ... }
+ *
+ * There are exactly three breakpoints, matching Bootstrap's grid
+ * (sm 576 / md 768 / lg 992 / xl 1200), so the MDBCol column props
+ * (sm/md/lg/xl) and the CSS media queries wrap at the same widths:
+ *   --breakpoint-sm  small  — mobile phones, below 576px
+ *   --breakpoint-md  medium — tablets and below, below 992px
+ *   --breakpoint-lg  large  — below desktop, below 1200px
+ *
+ * For "desktop and up" (>= 1200px), negate the large one:
+ *   @media not (--breakpoint-lg) { ... }
+ *
+ * Do not introduce a new hardcoded breakpoint value — add it here
+ * first. This file is not imported by the app; it is only read by
+ * the PostCSS plugins at build time.
+ */
+@custom-media --breakpoint-sm (max-width: 575.98px);
+@custom-media --breakpoint-md (max-width: 991.98px);
+@custom-media --breakpoint-lg (max-width: 1199.98px);

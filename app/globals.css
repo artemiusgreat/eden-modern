@@ -662,7 +662,7 @@ html:not([data-theme='dark']) .page-crumbs {
    button that goes up one level (the parent crumb — the category
    on a product page, Home on most other pages). The stacked
    breadcrumb from round 49 is superseded by this. */
-@media (max-width: 991.98px) {
+@media (--breakpoint-md) {
   .page-crumbs .breadcrumb {
     display: none;
   }

@@ -243,7 +243,7 @@
   grid-column: span 2;
 }
 
-@media (max-width: 575px) {
+@media (--breakpoint-sm) {
   .grid2 {
     grid-template-columns: 1fr;
   }
@@ -362,7 +362,7 @@
   margin-bottom: 0;
 }
 
-@media (max-width: 767px) {
+@media (--breakpoint-md) {
   .detailGrid {
     grid-template-columns: 1fr;
   }

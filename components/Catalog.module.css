@@ -456,7 +456,7 @@
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 991.98px) {
+@media (--breakpoint-md) {
   .layout {
     grid-template-columns: 1fr;
     /* Less vertical space between the sidebar (Filters button) and

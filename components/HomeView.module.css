@@ -229,7 +229,7 @@
     display: none;
   }
 }
-@media (max-width: 575.98px) {
+@media (--breakpoint-sm) {
   .heroSlideInner {
     padding: 1rem;
     gap: 0.9rem;
@@ -241,7 +241,7 @@
     font-size: 1.2rem;
   }
 }
-@media (max-width: 991.98px) {
+@media (--breakpoint-md) {
   .heroFeatured {
     margin-top: 2rem;
   }
@@ -360,7 +360,7 @@
   font-weight: var(--fw-medium);
   text-transform: uppercase;
 }
-@media (max-width: 767.98px) {
+@media (--breakpoint-md) {
   .brandGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
