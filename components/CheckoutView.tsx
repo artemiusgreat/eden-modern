@@ -49,6 +49,31 @@ const PAYMENT_LABELS: Record<string, string> = {
 };
 
 /**
+ * Stripe Payment Element appearance, per theme. The Element lives in a
+ * Stripe iframe the site's CSS cannot reach, so its look comes only from
+ * these variables. In light mode the payment-method rows match the standard
+ * dark button (warm black #1c1a17, white text, 2px radius); in dark mode
+ * they keep the night navy that matches the dark surface. The frosted
+ * glass + blur of the site button cannot be reproduced inside Stripe's
+ * iframe, so the solid warm black is the closest equivalent - and the
+ * background must be solid, not translucent: a translucent value would
+ * composite over the light page behind the iframe and wash out.
+ */
+function stripeAppearance(theme: 'light' | 'dark') {
+  return {
+    theme: 'night' as const,
+    variables: {
+      colorPrimary: '#c9a35f',
+      colorBackground: theme === 'dark' ? '#121b2e' : '#1c1a17',
+      colorText: theme === 'dark' ? '#f2f2f2' : '#ffffff',
+      colorDanger: '#e0655f',
+      fontFamily: 'Inter, system-ui, sans-serif',
+      borderRadius: theme === 'dark' ? '3px' : '2px',
+    },
+  };
+}
+
+/**
  * Stripe-only checkout: the merchant uses Stripe exclusively. Instead of a
  * blocklist of PayPal sub-gateway IDs (which broke when the PayPal Payments
  * plugin changed its ID format - raw IDs like "ppcp axo gateway" leaked
@@ -177,6 +202,20 @@ export default function CheckoutView() {
   const [error, setError] = useState('');
   const [orderNumber, setOrderNumber] = useState('');
 
+  // Track the site theme so the Stripe Payment Element appearance can
+  // follow it (the Element is an iframe; it only restyles via
+  // elements.update()). The theme lives on documentElement.dataset.theme.
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+  );
+  useEffect(() => {
+    const sync = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => obs.disconnect();
+  }, []);
+
   const stripeRef = useRef<Stripe | null>(null);
   const elementsRef = useRef<StripeElements | null>(null);
   const paymentElRef = useRef<StripeElement | null>(null);
@@ -275,17 +314,10 @@ export default function CheckoutView() {
           // payment_method_types), and Stripe rejects an explicit-mode
           // confirmation token against it. stripeUpeTypes() above is still
           // used for gateway detection (whether to mount the Element).
-          appearance: {
-            theme: 'night',
-            variables: {
-              colorPrimary: '#c9a35f',
-              colorBackground: '#121b2e',
-              colorText: '#f2f2f2',
-              colorDanger: '#e0655f',
-              fontFamily: 'Inter, system-ui, sans-serif',
-              borderRadius: '3px',
-            },
-          },
+          // NOTE: theme is intentionally NOT a dep of this effect - a theme
+          // switch restyles the Element via elements.update() below instead
+          // of rebuilding it (a rebuild would wipe entered card details).
+          appearance: stripeAppearance(theme),
         });
         if (cancelled) return;
         elementsRef.current = elements;
@@ -317,6 +349,15 @@ export default function CheckoutView() {
       elementsRef.current.update({ amount: parseInt(totals.total_price, 10) || 0 });
     }
   }, [totals]);
+
+  // Keep the Payment Element appearance in sync with the theme. Updating
+  // in place (not rebuilding) so a theme switch never wipes entered card
+  // details.
+  useEffect(() => {
+    if (elementsRef.current) {
+      elementsRef.current.update({ appearance: stripeAppearance(theme) });
+    }
+  }, [theme]);
 
   const setShipField = (k: keyof CheckoutAddress, v: string) =>
     setShip((s) => ({ ...s, [k]: v }));

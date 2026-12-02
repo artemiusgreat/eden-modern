@@ -146,10 +146,13 @@
 
 .checkRow {
   display: flex;
-  align-items: center;
+  /* Top-aligned: with two lines of text the box sits on the first line,
+     not centred on the whole block. */
+  align-items: flex-start;
   gap: 0.7rem;
   color: var(--ink);
-  font-size: 0.92rem;
+  /* Smaller than the input labels (0.8rem) on this page. */
+  font-size: 0.75rem;
   cursor: pointer;
   margin-bottom: 1.2rem;
 }
@@ -159,6 +162,9 @@
   height: 1rem;
   /* Breathing room so the checkbox's left border never touches the edge. */
   margin-left: 2px;
+  /* Nudge down so the box lines up with the first line's cap height. */
+  margin-top: 3px;
+  flex-shrink: 0;
 }
 
 .stripeBox {
@@ -465,7 +471,6 @@ html:not([data-theme='dark']) .error {
 }
 
 html:not([data-theme='dark']) .ghostBtn,
-html:not([data-theme='dark']) .placeBtn.placeBtn,
 html:not([data-theme='dark']) .goldBtn,
 html:not([data-theme='dark']) .calcBtn {
   background: transparent;
@@ -477,13 +482,37 @@ html:not([data-theme='dark']) .calcBtn {
 }
 html:not([data-theme='dark']) .ghostBtn:hover,
 html:not([data-theme='dark']) .ghostBtn:focus,
-html:not([data-theme='dark']) .placeBtn.placeBtn:hover:not(:disabled),
-html:not([data-theme='dark']) .placeBtn.placeBtn:focus:not(:disabled),
 html:not([data-theme='dark']) .goldBtn:hover,
 html:not([data-theme='dark']) .calcBtn:hover:not(:disabled) {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
+}
+
+/* Light mode: the Pay button keeps its gold background - it is the page's
+   primary action. The global light button unification would otherwise make
+   .btn-primary transparent, so this needs the tripled class + main to win
+   (same pattern as .cartBtn in AddToCartButton.module.css). The button is
+   deliberately NOT in the transparent lists above. */
+html:not([data-theme='dark']) main .placeBtn.placeBtn.placeBtn {
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
+  border: none;
+  color: #14100a;
+  box-shadow: 0 0 28px rgba(201, 163, 95, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45);
+  text-shadow: none;
+}
+html:not([data-theme='dark']) main .placeBtn.placeBtn.placeBtn:hover:not(:disabled),
+html:not([data-theme='dark']) main .placeBtn.placeBtn.placeBtn:focus:not(:disabled) {
+  filter: brightness(1.1);
+  color: #14100a;
+  transform: scale(1.015);
+  box-shadow: 0 0 38px rgba(201, 163, 95, 0.55), 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+
+/* Light mode: the order total amount is the same dark colour as the
+   "Total" label (it stays gold in dark mode). */
+html:not([data-theme='dark']) .totals .grand dd {
+  color: var(--ink);
 }
 html:not([data-theme='dark']) .manualToggle {
   background: transparent;
