@@ -177,9 +177,9 @@ export default function HomeView({
         <div className={styles.heroGlow} aria-hidden="true" />
         <MDBContainer className={`${styles.heroContent} py-5`}>
           <MDBRow>
-            <MDBCol lg="7">
+            <MDBCol lg="8">
               <h1>
-                Signature scents
+                Your signature scent
               </h1>
               <p className={`${styles.heroSub} me-3`}>
               <b className={styles.strong}>100% authentic</b> perfumes from the brands you already love. <br /><b className={styles.strong}>Discounts</b> up to 50% automatically applied. 
