@@ -121,5 +121,5 @@ html:not([data-theme='dark']) .footer :global(.btn-outline-noir) {
 html:not([data-theme='dark']) .footer :global(.btn-outline-noir:hover) {
   background: var(--gold-btn-bg-hover);
   border-color: var(--gold-btn-border-hover);
-  color: var(--bg);
+  color: var(--gold-btn-text);
 }
