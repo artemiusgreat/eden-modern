@@ -290,7 +290,7 @@ export default function HomeView({
               </MDBCol>
               <MDBCol md="6">
                 <div className={styles.storyPanel}>
-                  <p className={`${styles.kicker} kicker mb-3`}>Find your scent</p>
+                  <p className={`${styles.kicker} kicker mb-3`}>Your signature scent</p>
                   <h2>
                     Beauty is personal
                     <br />
@@ -300,17 +300,18 @@ export default function HomeView({
                     With nearly three thousand fragrances to choose from, finding
                     the right one - especially as a gift - can feel overwhelming.
                     Just describe what you have in mind in plain words - who it is
-                    for, the occasion, the kind of scent you love - and our Product
-                    Finder will match you with the scents that fit.
+                    for, the occasion, the kind of scent you love - and our <a className={styles.contentLink} href="/product-finder">
+                      Product Finder
+                    </a> will match you with the scents that fit.
                   </p>
                   <p>
                     Every match comes with a short explanation of why it suits you,
                     so you can choose with confidence instead of guessing - no
-                    endless scrolling, no account needed.
+                    endless scrolling.
                   </p>
                   <div className="mt-3">
                     <Link href="/product-finder" className="btn-outline-noir">
-                      Find a perfect present
+                      Claim your signature
                     </Link>
                   </div>
                 </div>

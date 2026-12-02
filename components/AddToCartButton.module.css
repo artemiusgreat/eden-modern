@@ -38,11 +38,13 @@
   margin-left: 0;
   border-radius: 5px;
   padding: 0 1.2rem;
+  box-shadow: none;
 }
 .cartBtn.cartBtn:hover:not(:disabled) {
   background: var(--gold-btn-bg-hover);
   border: 1px solid var(--gold-btn-border-hover);
   color: var(--gold-btn-text);
+  box-shadow: none;
 }
 .cartBtn.cartBtn:disabled {
   opacity: 0.35;
@@ -68,5 +70,4 @@ html:not([data-theme='dark']) main .cartBtn.cartBtn.cartBtn:hover:not(:disabled)
   background: var(--gold-btn-bg-hover);
   border: 1px solid var(--gold-btn-border-hover);
   color: var(--gold-btn-text);
-  box-shadow: none;
 }
