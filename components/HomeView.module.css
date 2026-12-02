@@ -592,8 +592,19 @@ html:not([data-theme='dark']) .featuredCollections {
   font-size: 0.95rem;
   margin-bottom: 1.1rem;
 }
+/* Inline link inside the story panel text: it must read as part of the
+   paragraph, in both themes. Do NOT colour it with a theme token such
+   as var(--faint) - that token resolves to a different value per theme
+   (#6b7488 dark, #ccc light inside main) while the paragraph stays
+   #9aa3b5 in both, so the link stood out and changed with the theme.
+   Inheriting the paragraph colour keeps it identical in both themes;
+   the underline appears only on hover, so the link stays discoverable. */
 .storyPanel .contentLink {
-  color: var(--faint);
+  color: inherit;
+  text-decoration: none;
+}
+.storyPanel .contentLink:hover {
+  text-decoration: underline;
 }
 .storyMedia {
   position: relative;
