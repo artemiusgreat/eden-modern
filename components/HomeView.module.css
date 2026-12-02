@@ -14,7 +14,12 @@
 }
 .hero .heroBg {
   position: absolute;
-  top: -180px;
+  /* Overhang BELOW the hero (not above): at scroll 0 the photo's top
+     aligns with the hero's top, so the bottles — which sit at the top
+     of the banner image — are fully visible instead of cut off. The
+     180px below gives the parallax room to shift the layer up (max
+     160px) without ever revealing an edge at the hero's bottom. */
+  top: 0;
   left: 0;
   right: 0;
   height: calc(100% + 180px);
@@ -26,6 +31,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Anchor the photo to the top: when the hero is wider than the
+     image's aspect ratio, the vertical crop comes off the bottom
+     (the table/reflections) instead of the top (the bottles). */
+  object-position: center top;
   /* Full opacity: the promo banner's bottles stay vivid and the
      .heroShade gradient (dark on the left) carries the text contrast. */
   opacity: 1;
