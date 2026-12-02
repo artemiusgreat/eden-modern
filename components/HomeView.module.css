@@ -7,6 +7,10 @@
   align-items: center;
   overflow: hidden;
   background: #070c15;
+  /* One knob for how dim the banner is: 1 = the shade layer at full
+     strength (current look), 0 = no shade, photo at full brightness.
+     Lower it to brighten the banner, raise it to dim it. */
+  --hero-dim: 1;
 }
 .hero .heroBg {
   position: absolute;
@@ -28,6 +32,8 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(100deg, rgba(8, 12, 22, 0.9) 0%, rgba(8, 12, 22, 0.5) 55%, rgba(8, 12, 22, 0.18) 100%);
+  /* The dim knob: scales the whole gradient layer at once. */
+  opacity: var(--hero-dim);
 }
 /* Ambient light: champagne glow near the slideshow, cool blue wash low-left. */
 .hero .heroGlow {
@@ -46,46 +52,6 @@
   /* Title case, not uppercase — the new hero headline reads
      "Your Next Signature Scent." as written. */
   margin-bottom: 1.4rem;
-}
-/* Gold kicker above the hero headline, with a short rule on the left
-   and a longer rule on the right (matches the supplied design). */
-.hero .heroKicker {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  color: #c9a35f;
-  font-size: 0.8rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  margin-bottom: 1.2rem;
-}
-.hero .heroKicker::before,
-.hero .heroKicker::after {
-  content: "";
-  height: 1px;
-  background: rgba(201, 163, 95, 0.6);
-}
-.hero .heroKicker::before {
-  width: 40px;
-}
-.hero .heroKicker::after {
-  flex: 1;
-  max-width: 220px;
-}
-@media (--breakpoint-sm) {
-  /* On mobile the kicker would wrap to two lines; drop the long right
-     rule and tighten the tracking so it stays on one line. */
-  .hero .heroKicker {
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    gap: 0.75rem;
-  }
-  .hero .heroKicker::before {
-    width: 24px;
-  }
-  .hero .heroKicker::after {
-    display: none;
-  }
 }
 /* The two hero CTAs side by side: gold button + underlined text link. */
 .hero .heroCtas {
@@ -118,17 +84,34 @@
   filter: brightness(1.06);
   color: #080d17;
 }
-/* Underlined text-link CTA beside the gold button. */
+/* Outlined button beside the gold one (matches the supplied example:
+   transparent with a light rim, white text). */
 .hero .heroLink {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
   color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
   text-transform: uppercase;
   font-size: 0.78rem;
+  font-weight: 400;
   letter-spacing: 0.08em;
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  padding: 0.95rem 2.2rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 .hero .heroLink:hover {
-  color: #d9b46c;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+/* Trust line under the hero CTAs. */
+.hero .heroTrust {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0;
 }
 .hero .heroRule {
   width: 56px;

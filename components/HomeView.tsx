@@ -178,7 +178,6 @@ export default function HomeView({
         <MDBContainer className={`${styles.heroContent} py-5`}>
           <MDBRow>
             <MDBCol lg="7">
-              <p className={styles.heroKicker}>Discover the art of fragrance</p>
               <h1>
                 Your Next
                 <br />
@@ -195,6 +194,9 @@ export default function HomeView({
                   Find your perfect scent <MDBIcon fas icon="arrow-right" className="ms-1" />
                 </Link>
               </div>
+              <p className={styles.heroTrust}>
+                100% Authentic &middot; Free shipping over $50 &middot; 30-day returns
+              </p>
             </MDBCol>
           </MDBRow>
         </MDBContainer>
