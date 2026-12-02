@@ -85,21 +85,19 @@
   pointer-events: auto;
 }
 
-/* Mobile (touch, no hover): the Add button is always visible, pinned to
-   the bottom-right corner of the image instead of centred on hover.
-   The hover/focus selectors are repeated here so a tap (which fires
-   :hover on touch screens) cannot move it back to the centre. */
+/* Mobile (touch, no hover): the Add button is always visible in the
+   price row at the bottom-right corner of the whole card (see
+   .mobileAdd below), and the image hover overlay is hidden. */
+.mobileAdd {
+  display: none;
+}
 @media (--breakpoint-md) {
-  .hoverAdd,
-  .card.card:hover .hoverAdd,
-  .card.card:focus-within .hoverAdd {
-    left: auto;
-    top: auto;
-    right: 12px;
-    bottom: 12px;
-    transform: none;
-    opacity: 1;
-    pointer-events: auto;
+  .hoverAdd {
+    display: none;
+  }
+  .mobileAdd {
+    display: block;
+    margin-left: auto;
   }
 }
 
@@ -138,10 +136,11 @@
   color: #6b655a;
 }
 
-/* Price row at the bottom of the card: the prices only. The Add button
-   lives inside the image as a hover overlay (see .hoverAdd above), so
-   this row no longer carries a button. Sans-serif like everything
-   else on the card. */
+/* Price row at the bottom of the card: the prices on the left, and on
+   mobile the always-visible Add button at the right end (see
+   .mobileAdd above). On desktop the Add button lives inside the image
+   as a hover overlay (see .hoverAdd above), so this row carries no
+   button there. Sans-serif like everything else on the card. */
 .priceRow {
   display: flex;
   align-items: center;

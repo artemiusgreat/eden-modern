@@ -34,6 +34,30 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
   const purchasable = isSellable(product);
   const brand = brandName(product);
 
+  /** The Add/View button in two variants: the hover overlay inside the
+      image (desktop) and the always-visible button in the price row at
+      the card's bottom-right corner (mobile). Only one is shown at a
+      time (see .mobileAdd / .hoverAdd in ProductCard.module.css). */
+  const renderAdd = (overlay: boolean) => {
+    const cls = overlay ? `${btnStyles.cartBtn} ${btnStyles.hoverBtn}` : btnStyles.cartBtn;
+    return product.type === 'variable' ? (
+      <Link href={`/products/${product.slug}`} className={cls} aria-label={`View ${product.name}`}>
+        <MDBIcon fas icon="list-check" />
+        <span className={styles.cartLabel}>View</span>
+      </Link>
+    ) : (
+      <AddToCartButton
+        productId={product.id}
+        disabled={!purchasable}
+        className={cls}
+        ariaLabel={purchasable ? `Add ${product.name} to bag` : 'Out of stock'}
+      >
+        <MDBIcon fas icon="bag-shopping" />
+        <span className={styles.cartLabel}>Add</span>
+      </AddToCartButton>
+    );
+  };
+
   return (
     <MDBCard className={`h-100 ${styles.card}`}>
       <div className={styles.media}>
@@ -54,24 +78,7 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
             </span>
           )}
         </Link>
-        <div className={styles.hoverAdd}>
-          {product.type === 'variable' ? (
-            <Link href={`/products/${product.slug}`} className={`${btnStyles.cartBtn} ${btnStyles.hoverBtn}`} aria-label={`View ${product.name}`}>
-              <MDBIcon fas icon="list-check" />
-              <span className={styles.cartLabel}>View</span>
-            </Link>
-          ) : (
-            <AddToCartButton
-              productId={product.id}
-              disabled={!purchasable}
-              className={`${btnStyles.cartBtn} ${btnStyles.hoverBtn}`}
-              ariaLabel={purchasable ? `Add ${product.name} to bag` : 'Out of stock'}
-            >
-              <MDBIcon fas icon="bag-shopping" />
-              <span className={styles.cartLabel}>Add</span>
-            </AddToCartButton>
-          )}
-        </div>
+        <div className={styles.hoverAdd}>{renderAdd(true)}</div>
       </div>
       <MDBCardBody className={styles.cardBody}>
         <h3 className={styles.name}>
@@ -100,6 +107,7 @@ export default function ProductCard({ product, badge }: { product: StoreProduct;
               </span>
             )}
           </div>
+          <div className={styles.mobileAdd}>{renderAdd(false)}</div>
         </div>
       </MDBCardBody>
     </MDBCard>
