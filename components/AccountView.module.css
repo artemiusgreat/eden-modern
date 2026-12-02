@@ -567,3 +567,11 @@ html:not([data-theme='dark']) .orderDetail {
 html:not([data-theme='dark']) .lineItem {
   border-bottom-color: rgba(31, 44, 68, 0.14);
 }
+/* Light mode: order amounts are black, like the other numbers on the page
+   (item prices, shipping, tax already use --ink). They stay gold in dark
+   mode. Covers the total in each order row and the Total row inside an
+   expanded order. */
+html:not([data-theme='dark']) .orderTotal,
+html:not([data-theme='dark']) .lineTotal span:last-child {
+  color: var(--ink);
+}
