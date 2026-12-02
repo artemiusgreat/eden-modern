@@ -471,8 +471,7 @@ html:not([data-theme='dark']) .error {
 }
 
 html:not([data-theme='dark']) .ghostBtn,
-html:not([data-theme='dark']) .goldBtn,
-html:not([data-theme='dark']) .calcBtn {
+html:not([data-theme='dark']) .goldBtn {
   background: transparent;
   border-color: var(--line-strong);
   color: var(--ink);
@@ -482,11 +481,25 @@ html:not([data-theme='dark']) .calcBtn {
 }
 html:not([data-theme='dark']) .ghostBtn:hover,
 html:not([data-theme='dark']) .ghostBtn:focus,
-html:not([data-theme='dark']) .goldBtn:hover,
-html:not([data-theme='dark']) .calcBtn:hover:not(:disabled) {
+html:not([data-theme='dark']) .goldBtn:hover {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
+}
+
+/* Light mode: the Calculate shipping button looks like the standard dark
+   button (frosted dark glass, white text, no border) instead of the
+   transparent ghost style. It is deliberately NOT in the transparent
+   lists above. Hover uses the standard button's hover background. */
+html:not([data-theme='dark']) .calcBtn {
+  background: var(--gold-btn-bg);
+  border: none;
+  color: var(--gold-btn-text);
+}
+html:not([data-theme='dark']) .calcBtn:hover:not(:disabled) {
+  background: var(--gold-btn-bg-hover);
+  border: none;
+  color: var(--gold-btn-text);
 }
 
 /* Light mode: the Pay button keeps its gold background - it is the page's
