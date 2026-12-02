@@ -112,14 +112,19 @@
   filter: brightness(1.06);
   color: #080d17;
 }
-/* Outlined button beside the gold one (matches the supplied example:
-   transparent with a light rim, white text). */
+/* Frosted-glass background like the "Add to bag" button (the dark smoked
+   glass from its light-mode look), in both themes — the hero photo is
+   dark in both, so the button token's dark-mode gold would make this
+   button gold like the first one. Background only: no bag icon, and the
+   button keeps its own rectangular shape, padding and arrow. */
 .hero .heroLink {
   display: inline-flex;
   align-items: center;
-  background: transparent;
+  background: rgba(20, 20, 20, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 2px;
   text-transform: uppercase;
   font-size: 0.78rem;
@@ -130,8 +135,8 @@
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 .hero .heroLink:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(20, 20, 20, 0.85);
+  border-color: rgba(255, 255, 255, 0.35);
   color: #fff;
 }
 /* Trust line under the hero CTAs. */
