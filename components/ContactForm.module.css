@@ -106,17 +106,20 @@ html:not([data-theme='dark']) .error {
   color: #c1493e;
 }
 
+/* Light mode: the submit button looks like the standard dark button
+   (frosted dark glass, white text) instead of the transparent ghost
+   style. Hover uses the standard button's hover background. */
 html:not([data-theme='dark']) .submit {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--line-strong);
+  background: var(--gold-btn-bg);
+  color: var(--gold-btn-text);
+  border: none;
   box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) .submit:hover:not(:disabled) {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--gold-btn-bg-hover);
+  color: var(--gold-btn-text);
+  border: none;
 }
 
 .sent {

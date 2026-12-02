@@ -155,6 +155,22 @@
   color: var(--gold);
   background: rgba(201, 163, 95, 0.08);
 }
+/* The Save buttons on the Addresses and Account details tabs look like
+   the hero "Bestsellers" button - the pale gold gradient with dark text -
+   in both themes. (The standard .btn-gold is dark frosted glass in light
+   mode, so these two buttons get their own class on top of btn-gold,
+   which still supplies the metrics and the scale + brightness hover.)
+   The fourfold class beats .btn-gold.btn-gold and also the light-mode
+   .btn-gold colour rule (0,3,1), which would otherwise turn the text
+   white in light mode. The hover rule keeps the dark text for the same
+   reason. */
+.saveBtn.saveBtn.saveBtn.saveBtn {
+  background: linear-gradient(180deg, #d9b46c, #b08a2e);
+  color: #080d17;
+}
+.saveBtn.saveBtn.saveBtn:hover:not(:disabled) {
+  color: #080d17;
+}
 .sideIcon {
   color: var(--gold);
   font-size: 0.95rem;
