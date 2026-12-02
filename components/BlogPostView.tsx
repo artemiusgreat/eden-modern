@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { MDBContainer, MDBRow, MDBCol, MDBBreadcrumb, MDBBreadcrumbItem, MDBIcon } from 'mdb-react-ui-kit';
+import { MDBContainer, MDBRow, MDBCol, MDBIcon } from 'mdb-react-ui-kit';
+import PageHero from './PageHero';
 import type { WpPost } from '@/lib/woo';
 import styles from './BlogPostView.module.css';
 
@@ -13,17 +14,16 @@ export default function BlogPostView({ post, related }: { post: WpPost; related:
   });
 
   return (
-    <MDBContainer className="py-5">
-      <MDBBreadcrumb className="mb-4">
-        <MDBBreadcrumbItem>
-          <Link href="/">Home</Link>
-        </MDBBreadcrumbItem>
-        <MDBBreadcrumbItem>
-          <Link href="/magazine">Magazine</Link>
-        </MDBBreadcrumbItem>
-        <MDBBreadcrumbItem active>{post.title}</MDBBreadcrumbItem>
-      </MDBBreadcrumb>
-
+    <>
+      <PageHero
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Magazine', href: '/magazine' },
+          { label: post.title },
+        ]}
+        title={post.title}
+      />
+      <MDBContainer className="py-5">
       <p className="kicker mb-2">{date}</p>
       <h1 className={"font-serif mb-4 " + styles.title}>{post.title}</h1>
 
@@ -69,5 +69,6 @@ export default function BlogPostView({ post, related }: { post: WpPost; related:
         </section>
       )}
     </MDBContainer>
+    </>
   );
 }

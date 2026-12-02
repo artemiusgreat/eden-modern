@@ -403,6 +403,13 @@ html:not([data-theme='dark']) main textarea::placeholder {
   color: var(--ink);
   margin-bottom: 3rem;
 }
+/* A heading that is itself a link (e.g. "Stories & rituals" on the
+   home page) must keep the heading's ink colour — otherwise the
+   browser/Bootstrap default link blue shows through. */
+.noir-title a {
+  color: inherit;
+  text-decoration: none;
+}
 .noir-head-split {
   display: flex;
   justify-content: space-between;
