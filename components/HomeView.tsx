@@ -232,7 +232,7 @@ export default function HomeView({
           <MDBContainer>
             <div className="noir-head-split">
               <h2>Trending products</h2>
-              <Link href="/catalog?orderby=popularity">
+              <Link href="/catalog?orderby=featured">
                 View all <MDBIcon fas icon="arrow-right" className="ms-1" />
               </Link>
             </div>
