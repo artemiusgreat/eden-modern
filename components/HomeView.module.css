@@ -65,19 +65,27 @@
      "Your Next Signature Scent." as written. */
   margin-bottom: 1.4rem;
 }
-/* The two hero CTAs side by side: gold button + underlined text link. */
+/* The two hero CTAs side by side: gold button + outlined button. */
 .hero .heroCtas {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.8rem 2rem;
 }
-/* Both CTAs share one width so they look like a matched pair. The gold
-   button measured 237px and the outlined one 272px; the shared
-   min-width (with the shorter second label) makes them exactly equal. */
+/* Both CTAs are exactly the same width. min-width alone did NOT do
+   this: it is only a floor, so the longer gold label ("Explore
+   bestsellers") grew past 240px while the shorter one stayed at 240px
+   — Sonia's screenshot measured the gold button ~12px wider than the
+   outlined one. A fixed width (with border-box, so the outlined
+   button's 1px rim is inside it, not added to it) makes them equal
+   regardless of label length. 272px leaves headroom for the gold
+   label plus its icon at this padding, and still fits a 320px phone
+   when the buttons stack. */
 .hero .heroBtn,
 .hero .heroLink {
-  min-width: 240px;
+  width: 272px;
+  box-sizing: border-box;
+  white-space: nowrap;
   justify-content: center;
 }
 /* Gold button for the hero. Theme-independent: the hero image is dark
