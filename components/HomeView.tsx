@@ -191,7 +191,7 @@ export default function HomeView({
                   Explore bestsellers <MDBIcon fas icon="chevron-right" className="ms-1" />
                 </Link>
                 <Link href="/product-finder" className={styles.heroLink}>
-                  Find your perfect scent <MDBIcon fas icon="arrow-right" className="ms-1" />
+                  Find your scent <MDBIcon fas icon="arrow-right" className="ms-1" />
                 </Link>
               </div>
               <p className={styles.heroTrust}>

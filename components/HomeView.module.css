@@ -19,6 +19,8 @@
   right: 0;
   height: calc(100% + 180px);
   will-change: transform;
+  /* Bottom layer: the photo itself. */
+  z-index: 0;
 }
 .hero .heroBg img {
   width: 100%;
@@ -34,6 +36,10 @@
   background: linear-gradient(100deg, rgba(8, 12, 22, 0.9) 0%, rgba(8, 12, 22, 0.5) 55%, rgba(8, 12, 22, 0.18) 100%);
   /* The dim knob: scales the whole gradient layer at once. */
   opacity: var(--hero-dim);
+  /* Middle layer: above the photo, BELOW the text. It must never cover
+     the headline or buttons — that is what dimmed the text when the
+     shade was given a higher z-index. */
+  z-index: 1;
 }
 /* Ambient light: champagne glow near the slideshow, cool blue wash low-left. */
 .hero .heroGlow {
@@ -43,7 +49,9 @@
 }
 .hero .heroContent {
   position: relative;
-  z-index: 1;
+  /* Top layer: the text and buttons always sit above the shade, so the
+     dimming can only ever affect the photo behind them. */
+  z-index: 2;
 }
 .hero h1 {
   font-size: clamp(2.8rem, 6vw, 5rem);
@@ -59,6 +67,14 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.8rem 2rem;
+}
+/* Both CTAs share one width so they look like a matched pair. The gold
+   button measured 237px and the outlined one 272px; the shared
+   min-width (with the shorter second label) makes them exactly equal. */
+.hero .heroBtn,
+.hero .heroLink {
+  min-width: 240px;
+  justify-content: center;
 }
 /* Gold button for the hero. Theme-independent: the hero image is dark
    in both themes, so this always uses the pale gold gradient with dark
