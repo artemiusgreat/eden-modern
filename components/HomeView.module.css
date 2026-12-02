@@ -560,7 +560,7 @@ html:not([data-theme='dark']) .featuredCollections {
 .collectionCard p {
   font-size: 0.72rem;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--muted);
   margin: 0;
 }
 

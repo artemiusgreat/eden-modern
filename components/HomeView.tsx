@@ -42,9 +42,9 @@ const BRANDS = [
    a supported catalog filter. Images reuse existing local assets. */
 const COLLECTIONS = [
   { name: 'Best Sellers', image: '/images/ambient-perfume.jpg', href: '/catalog?orderby=popularity', sub: 'Our most-loved scents' },
-  { name: 'Fragrances for men', image: '/images/categories/fragrances-category.jpg', href: '/catalog?category=perfumes-colognes&pa_gender=men', sub: 'Woody · Spicy · Fresh' },
-  { name: 'Fragrances for women', image: '/images/categories/beauty-category.jpg', href: '/catalog?category=perfumes-colognes&pa_gender=women', sub: 'Floral · Fruity · Musky' },
-  { name: 'Gifts under $50', image: '/images/categories/sale-category.jpg', href: '/catalog?max_price=50', sub: 'Thoughtful gifts · Under $50' },
+  { name: 'Fragrances for men', image: '/images/categories/men-perfumes.jpg', href: '/catalog?category=perfumes-colognes&pa_gender=men', sub: 'Woody · Spicy · Fresh' },
+  { name: 'Fragrances for women', image: '/images/categories/women-perfumes.jpg', href: '/catalog?category=perfumes-colognes&pa_gender=women', sub: 'Floral · Fruity · Musky' },
+  { name: 'Gifts under $50', image: '/images/categories/presents.jpg', href: '/catalog?max_price=50', sub: 'Thoughtful gifts · Under $50' },
 ];
 
 function NewsletterCta() {
