@@ -470,8 +470,7 @@ html:not([data-theme='dark']) .error {
   background: rgba(193, 73, 62, 0.12);
 }
 
-html:not([data-theme='dark']) .ghostBtn,
-html:not([data-theme='dark']) .goldBtn {
+html:not([data-theme='dark']) .ghostBtn {
   background: transparent;
   border-color: var(--line-strong);
   color: var(--ink);
@@ -480,11 +479,28 @@ html:not([data-theme='dark']) .goldBtn {
   text-shadow: none;
 }
 html:not([data-theme='dark']) .ghostBtn:hover,
-html:not([data-theme='dark']) .ghostBtn:focus,
-html:not([data-theme='dark']) .goldBtn:hover {
+html:not([data-theme='dark']) .ghostBtn:focus {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
+}
+
+/* Light mode: the thank-you "Continue shopping" button looks like the
+   standard dark button (frosted dark glass, white text, no border)
+   instead of the transparent ghost style. It is deliberately NOT in the
+   transparent lists above. */
+html:not([data-theme='dark']) .goldBtn {
+  background: var(--gold-btn-bg);
+  border: none;
+  color: var(--gold-btn-text);
+  text-decoration: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+html:not([data-theme='dark']) .goldBtn:hover {
+  background: var(--gold-btn-bg-hover);
+  border: none;
+  color: var(--gold-btn-text);
 }
 
 /* Light mode: the Calculate shipping button looks like the standard dark
