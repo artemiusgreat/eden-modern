@@ -870,12 +870,6 @@ export default function CheckoutView() {
             <p className={styles.hint}>Enter your shipping address to see delivery options and payment.</p>
           )}
 
-          {/* Pay button is always visible and clickable: with incomplete
-              fields it triggers validation (errors shown at the top);
-              with everything filled it submits the order. */}
-          <MDBBtn className={styles.placeBtn} onClick={placeOrder} disabled={placing}>
-            {placing ? 'Placing order…' : totals ? `Pay ${money(totals.total_price, totals)}` : 'Place order'}
-          </MDBBtn>
         </MDBCol>
 
         {/* Summary */}
@@ -941,6 +935,14 @@ export default function CheckoutView() {
                 </div>
               </dl>
             )}
+            {/* Pay button lives at the bottom of the order summary, so it is
+                always visible and clickable: with incomplete fields it
+                triggers validation (errors shown at the top); with everything
+                filled it submits the order. On mobile the summary stacks
+                below the form, so the button is displayed last. */}
+            <MDBBtn className={styles.placeBtn} onClick={placeOrder} disabled={placing}>
+              {placing ? 'Placing order…' : totals ? `Pay ${money(totals.total_price, totals)}` : 'Place order'}
+            </MDBBtn>
           </aside>
         </MDBCol>
       </MDBRow>
