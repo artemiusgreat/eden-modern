@@ -28,7 +28,7 @@ export default function BlogPostView({ post, related }: { post: WpPost; related:
       <h1 className={"font-serif mb-4 " + styles.title}>{post.title}</h1>
 
       {post.image && (
-        <div className={`${styles.heroImg} mb-5`}>
+        <div className={`${styles.heroImg} mb-4`}>
           <img src={post.image} alt={post.title} className={styles.heroImage} />
         </div>
       )}

@@ -686,7 +686,7 @@ html:not([data-theme='dark']) .page-crumbs {
   font-family: var(--font-serif);
   color: var(--ink);
   margin: 1rem 0;
-  line-height: 1.85;
+  line-height: 1.6;
 }
 .prose-wp p {
   margin-bottom: 1.1rem;
