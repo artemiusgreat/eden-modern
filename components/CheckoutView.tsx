@@ -941,7 +941,7 @@ export default function CheckoutView() {
                 filled it submits the order. On mobile the summary stacks
                 below the form, so the button is displayed last. */}
             <MDBBtn className={styles.placeBtn} onClick={placeOrder} disabled={placing}>
-              {placing ? 'Placing order…' : totals ? `Pay ${money(totals.total_price, totals)}` : 'Place order'}
+              {placing ? 'Placing order…' : totals ? 'Pay' : 'Place order'}
             </MDBBtn>
           </aside>
         </MDBCol>
