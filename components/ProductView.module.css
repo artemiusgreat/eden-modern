@@ -53,11 +53,12 @@ html[data-theme='dark'] .related {
 }
 
 /* Light mode: the gallery panel is pure white, matching the product
-   photo, so it reads as a distinct panel on the cream page. */
+   photo, framed like dark mode - a 1px line and the same 1.6rem mat -
+   but in light-mode colours, so the image reads the same size. */
 html:not([data-theme='dark']) .gallery {
   background: #ffffff;
-  border: 0;
-  padding: 0;
+  border: 1px solid var(--line);
+  padding: 1.6rem;
 }
 
 /* Buy-box panel (right column): a card that mirrors the gallery panel,
