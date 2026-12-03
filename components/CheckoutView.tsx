@@ -943,11 +943,15 @@ export default function CheckoutView() {
                 {totals.total_discount !== '0' && (
                   <div><dt>Discount</dt><dd>−{money(totals.total_discount, totals)}</dd></div>
                 )}
-                <div>
-                  <dt>Shipping</dt>
-                  <dd>{totals.total_shipping === null ? '-' : money(totals.total_shipping, totals)}</dd>
-                </div>
-                <div><dt>Taxes</dt><dd>{money(totals.total_tax, totals)}</dd></div>
+                {totals.total_shipping !== '0' && (
+                  <div>
+                    <dt>Shipping</dt>
+                    <dd>{totals.total_shipping === null ? '-' : money(totals.total_shipping, totals)}</dd>
+                  </div>
+                )}
+                {totals.total_tax !== '0' && (
+                  <div><dt>Taxes</dt><dd>{money(totals.total_tax, totals)}</dd></div>
+                )}
                 <div className={styles.grand}>
                   <dt>Total</dt><dd>{money(totals.total_price, totals)}</dd>
                 </div>
