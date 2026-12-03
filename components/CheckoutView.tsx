@@ -27,6 +27,7 @@ import type {
   CheckoutShippingPackage,
   CheckoutShippingRate,
 } from '@/lib/woo-cart';
+import PageHero from './PageHero';
 import styles from './CheckoutView.module.css';
 
 const COUNTRIES: [string, string][] = [
@@ -723,6 +724,14 @@ export default function CheckoutView() {
 
   if (orderNumber) {
     return (
+      <>
+        <PageHero
+          crumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'Checkout' },
+          ]}
+          title="Checkout"
+        />
       <MDBContainer className="py-5">
         <MDBRow className="justify-content-center">
           <MDBCol md="8" lg="6">
@@ -740,6 +749,7 @@ export default function CheckoutView() {
           </MDBCol>
         </MDBRow>
       </MDBContainer>
+      </>
     );
   }
 
@@ -756,6 +766,14 @@ export default function CheckoutView() {
   const stripeAvailable = paymentMethods.includes('stripe') && !!stripePromise;
 
   return (
+    <>
+      <PageHero
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Checkout' },
+        ]}
+        title="Checkout"
+      />
     <MDBContainer className="py-5">
       <h1 className={styles.title}>Checkout</h1>
       <div ref={errorRef} aria-live="polite">
@@ -947,5 +965,6 @@ export default function CheckoutView() {
         </MDBCol>
       </MDBRow>
     </MDBContainer>
+    </>
   );
 }
