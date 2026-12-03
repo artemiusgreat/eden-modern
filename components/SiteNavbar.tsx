@@ -50,7 +50,10 @@ const MENU: MenuEntry[] = [
       {
         label: null,
         links: [
-          { name: 'Perfumes & Colognes', href: '/catalog?category=perfumes-colognes' },
+          { name: 'Perfumes for kids', href: '/catalog?category=perfumes-colognes&pa_gender=kids' },
+          { name: 'Perfumes for men', href: '/catalog?category=perfumes-colognes&pa_gender=men' },
+          { name: 'Perfumes for women', href: '/catalog?category=perfumes-colognes&pa_gender=women' },
+          { name: 'Unisex', href: '/catalog?category=perfumes-colognes&pa_gender=unisex' },
           { name: 'Home Fragrances', href: '/catalog?category=home-fragrances' },
           { name: 'Shop all fragrances', href: '/catalog?category=89,92', highlight: true },
         ],
