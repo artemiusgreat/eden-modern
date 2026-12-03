@@ -502,27 +502,27 @@ html:not([data-theme='dark']) .calcBtn:hover:not(:disabled) {
   color: var(--gold-btn-text);
 }
 
-/* Light mode: the Pay button keeps its gold background - it is the page's
-   primary action. The global light button unification would otherwise make
-   .btn-primary transparent, so this needs the tripled class + main to win
-   (same pattern as .cartBtn in AddToCartButton.module.css). The button is
-   deliberately NOT in the transparent lists above.
-   The gradient is the hero "Bestsellers" button's pale gold, hardcoded:
-   the --gold-soft / --gold-deep tokens both resolve to #8f6e22 in light
-   mode, so a token gradient collapses to a flat dirty orange. */
+/* Light mode: the Pay button is the standard dark button. This reverses
+   the round-74 gold treatment (and the round-74 follow-up hero gradient):
+   in light mode the page's primary action matches the other dark buttons.
+   The button is deliberately NOT in the transparent lists above.
+   The tripled class + main wins over the base gold rule (same pattern as
+   .cartBtn in AddToCartButton.module.css). */
 html:not([data-theme='dark']) main .placeBtn.placeBtn.placeBtn {
-  background: linear-gradient(180deg, #d9b46c, #b08a2e);
+  background: var(--gold-btn-bg);
   border: none;
-  color: #14100a;
-  box-shadow: 0 0 28px rgba(201, 163, 95, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45);
+  color: var(--gold-btn-text);
+  --mdb-btn-color: var(--gold-btn-text);
+  --mdb-btn-hover-color: var(--gold-btn-text);
+  --mdb-btn-disabled-color: var(--gold-btn-text);
+  box-shadow: none;
   text-shadow: none;
 }
 html:not([data-theme='dark']) main .placeBtn.placeBtn.placeBtn:hover:not(:disabled),
 html:not([data-theme='dark']) main .placeBtn.placeBtn.placeBtn:focus:not(:disabled) {
-  filter: brightness(1.1);
-  color: #14100a;
-  transform: scale(1.015);
-  box-shadow: 0 0 38px rgba(201, 163, 95, 0.55), 0 8px 22px rgba(0, 0, 0, 0.5);
+  background: var(--gold-btn-bg-hover);
+  color: var(--gold-btn-text);
+  box-shadow: none;
 }
 
 /* Light mode: the order total amount is the same dark colour as the
