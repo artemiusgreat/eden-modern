@@ -176,7 +176,7 @@ function CartDrawer() {
             <div className="text-center mt-5">
               <MDBIcon fas icon="bag-shopping" size="3x" className={"mb-3 " + styles.emptyIcon} />
               <p className={styles.muted}>Your bag is empty.</p>
-              <button type="button" className="btn-outline-noir mt-2" onClick={() => setDrawerOpen(false)}>
+              <button type="button" className={"btn-outline-noir mt-2 " + styles.startBtn} onClick={() => setDrawerOpen(false)}>
                 Start shopping
               </button>
             </div>

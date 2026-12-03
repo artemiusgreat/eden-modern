@@ -166,6 +166,20 @@ html:not([data-theme='dark']) .drawer {
   box-shadow: -20px 0 50px rgba(17, 26, 42, 0.2);
   color: #202a3d;
 }
+/* Empty-cart "Start shopping": the standard dark button in light mode.
+   The drawer sits outside <main>, so the light-mode button unification
+   (scoped to main) never reaches this btn-outline-noir, and its --ink text
+   resolves to the dark :root value (near-white on a light drawer). */
+html:not([data-theme='dark']) .startBtn.startBtn {
+  background: var(--gold-btn-bg);
+  border: none;
+  color: var(--gold-btn-text);
+}
+html:not([data-theme='dark']) .startBtn.startBtn:hover {
+  background: var(--gold-btn-bg-hover);
+  border: none;
+  color: var(--gold-btn-text);
+}
 html:not([data-theme='dark']) .line {
   border-bottom-color: rgba(31, 44, 68, 0.14);
 }
