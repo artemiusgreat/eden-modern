@@ -774,8 +774,7 @@ export default function CheckoutView() {
         ]}
         title="Checkout"
       />
-    <MDBContainer className="py-5">
-      <h1 className={styles.title}>Checkout</h1>
+    <MDBContainer className="pt-4 pb-5">
       <div ref={errorRef} aria-live="polite">
         {error && <p className={styles.error}>{error}</p>}
       </div>
