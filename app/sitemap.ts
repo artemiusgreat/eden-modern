@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE}/contacts`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE}/refunds-and-returns`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE}/shipping`, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   // All products (paged) - each failure mode degrades to "no entries"

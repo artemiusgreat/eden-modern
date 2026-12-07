@@ -98,6 +98,7 @@ export default function SiteFooter({ categories }: { categories: StoreCategory[]
           </span>
           <span className={styles.legalTextNoColor}>
             <Link href="/privacy" className={"me-3 " + styles.faintLink}>Privacy Policy</Link>
+            <Link href="/shipping" className={"me-3 " + styles.faintLink}>Shipping Policy</Link>
             <Link href="/refunds-and-returns" className={styles.faintLink}>Refunds & Returns</Link>
           </span>
         </MDBContainer>
