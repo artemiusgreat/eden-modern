@@ -27,12 +27,12 @@ const BRANDS = [
   // Brand product shots uploaded by Sonia (commit b2388e1); all square.
   // Prada has two shots - Brand-Prada.jpg (Paradoxe) is the card image;
   // Brand-Prada-Green.jpg is spare for now.
-  { name: 'Yves Saint Laurent', image: '/images/brands/Brand-YSL.jpg', href: '/brands/yves-saint-laurent', sub: 'Designer fragrance' },
-  { name: 'Parfums de Marly', image: '/images/brands/Brand-Marly.jpg', href: '/brands/parfums-de-marly', sub: 'French niche perfumery' },
-  { name: 'Afnan', image: '/images/brands/Brand-Afnan.jpg', href: '/brands/afnan', sub: 'Arabian scents' },
-  { name: 'Prada', image: '/images/brands/Brand-Prada.jpg', href: '/brands/prada', sub: 'Italian luxury' },
-  { name: 'Dior', image: '/images/brands/Brand-Jadore.jpg', href: '/brands/christian-dior', sub: 'Parisian fashion' },
-  { name: 'Hermès', image: '/images/brands/Brand-Hermes.jpg', href: '/brands/hermes', sub: 'Luxury goods' },
+  { name: 'Yves Saint Laurent', image: '/images/brands/Brand-YSL.jpg', href: '/catalog?pa_brand=yves-saint-laurent', sub: 'Designer fragrance' },
+  { name: 'Parfums de Marly', image: '/images/brands/Brand-Marly.jpg', href: '/catalog?pa_brand=parfums-de-marly', sub: 'French niche perfumery' },
+  { name: 'Afnan', image: '/images/brands/Brand-Afnan.jpg', href: '/catalog?pa_brand=afnan', sub: 'Arabian scents' },
+  { name: 'Prada', image: '/images/brands/Brand-Prada.jpg', href: '/catalog?pa_brand=prada', sub: 'Italian luxury' },
+  { name: 'Dior', image: '/images/brands/Brand-Jadore.jpg', href: '/catalog?pa_brand=christian-dior', sub: 'Parisian fashion' },
+  { name: 'Hermès', image: '/images/brands/Brand-Hermes.jpg', href: '/catalog?pa_brand=hermes', sub: 'Luxury goods' },
 ];
 
 /* Shop-by-intent cards, right under the hero (cf. theperfumespot.com).
@@ -40,10 +40,10 @@ const BRANDS = [
    WooCommerce attribute terms (917 / 1,383 products), and max_price=50 is
    a supported catalog filter. Images reuse existing local assets. */
 const COLLECTIONS = [
-  { name: 'Best Sellers', image: '/images/ambient-perfume.jpg', href: '/collections/bestsellers', sub: 'Our most-loved scents' },
-  { name: 'Fragrances for men', image: '/images/categories/men-perfumes.jpg', href: '/collections/perfumes-colognes/men', sub: 'Woody · Spicy · Fresh' },
-  { name: 'Fragrances for women', image: '/images/categories/women-perfumes.jpg', href: '/collections/perfumes-colognes/women', sub: 'Floral · Fruity · Musky' },
-  { name: 'Gifts under $50', image: '/images/categories/presents.jpg', href: '/collections/gifts-under-50', sub: 'Thoughtful gifts · Under $50' },
+  { name: 'Best Sellers', image: '/images/ambient-perfume.jpg', href: '/catalog?orderby=popularity', sub: 'Our most-loved scents' },
+  { name: 'Fragrances for men', image: '/images/categories/men-perfumes.jpg', href: '/catalog?category=perfumes-colognes&pa_gender=men', sub: 'Woody · Spicy · Fresh' },
+  { name: 'Fragrances for women', image: '/images/categories/women-perfumes.jpg', href: '/catalog?category=perfumes-colognes&pa_gender=women', sub: 'Floral · Fruity · Musky' },
+  { name: 'Gifts under $50', image: '/images/categories/presents.jpg', href: '/catalog?max_price=50', sub: 'Thoughtful gifts · Under $50' },
 ];
 
 function NewsletterCta() {
@@ -184,7 +184,7 @@ export default function HomeView({
               <b className={styles.strong}>100% authentic</b> perfumes from the brands you already love. <br /><b className={styles.strong}>Discounts</b> up to 50% automatically applied. 
               </p>
               <div className={styles.heroCtas}>
-                <Link href="/collections/bestsellers" className={styles.heroBtn}>
+                <Link href="/catalog?orderby=popularity" className={styles.heroBtn}>
                   Bestsellers <MDBIcon fas icon="arrow-right" className="ms-3" />
                 </Link>
                 <Link href="/product-finder" className={styles.heroLink}>

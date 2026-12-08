@@ -13,6 +13,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   // getCategories() / getProductAttributes() are React-cached: this shares
   // the page's own fetch, so resolving names costs zero extra API calls.
+  // The title / description come from the query params, so a filtered
+  // view (a category, a brand, a search, the sale) keeps its own SEO
+  // title and ranks for it - the pretty URL is only a redirect to
+  // this page, not a page of its own. The canonical is this page
+  // itself: the pretty URL redirects here, so it cannot be the
+  // canonical (a canonical that redirects is contradictory).
   const sp = await searchParams;
   const [categories, attributes] = await Promise.all([
     getCategories().catch(() => []),
@@ -23,12 +29,9 @@ export async function generateMetadata({
     .split(',')
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
-  const page = Math.max(1, parseInt(first(sp.page) ?? '1', 10) || 1);
-  const pageQs = page > 1 ? `?page=${page}` : '';
 
   let title = 'Catalog';
   let description = 'Browse the full catalog - filter by category, price, rating and more.';
-  let canonical: string | null = null;
 
   if (catParam.length === 1) {
     const raw = catParam[0];
@@ -40,24 +43,6 @@ export async function generateMetadata({
       title = `${cat.name} | Catalog`;
       const catDesc = stripHtml(cat.description || '').slice(0, 160);
       if (catDesc) description = catDesc;
-      // A single-category filter is the same page as the canonical
-      // collection route, so it canonicalizes to it. A category +
-      // gender filter canonicalizes to the nested collection route.
-      const genderParam = (first(sp.pa_gender) ?? '')
-        .split(',')
-        .map((s) => s.trim().toLowerCase())
-        .filter(Boolean);
-      if (genderParam.length === 1) {
-        const genderAttr = attributes.find((a) => a.taxonomy === 'pa_gender');
-        const genderTerm = genderAttr?.terms.find((t) => t.slug.toLowerCase() === genderParam[0]);
-        if (genderTerm) {
-          canonical = `/collections/${cat.slug}/${genderTerm.slug}${pageQs}`;
-        } else {
-          canonical = `/collections/${cat.slug}${pageQs}`;
-        }
-      } else {
-        canonical = `/collections/${cat.slug}${pageQs}`;
-      }
     }
   } else if (brandParam.length === 1) {
     const brandAttr = attributes.find((a) => a.taxonomy === 'pa_brand');
@@ -66,9 +51,6 @@ export async function generateMetadata({
       title = `${term.name} | Catalog`;
       const brandDesc = stripHtml(term.description || '').slice(0, 160);
       if (brandDesc) description = brandDesc;
-      // A single-brand filter is the same page as the pretty brand
-      // route, so it canonicalizes to it.
-      canonical = `/brands/${term.slug}${pageQs}`;
     }
   } else if (first(sp.search)) {
     title = `Search: ${first(sp.search)} | Catalog`;
@@ -76,16 +58,14 @@ export async function generateMetadata({
     title = 'Sale | Catalog';
   }
 
-  if (!canonical) {
-    // Canonical: keep filters, drop page=1 (page 2+ self-canonicalizes).
-    const params = new URLSearchParams();
-    for (const [k, v] of Object.entries(flatParams(sp))) {
-      if (k === 'page' && v === '1') continue;
-      params.set(k, v);
-    }
-    const qs = params.toString();
-    canonical = qs ? `/catalog?${qs}` : '/catalog';
+  // Canonical: keep filters, drop page=1 (page 2+ self-canonicalizes).
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries(flatParams(sp))) {
+    if (k === 'page' && v === '1') continue;
+    params.set(k, v);
   }
+  const qs = params.toString();
+  const canonical = qs ? `/catalog?${qs}` : '/catalog';
 
   return {
     title,
@@ -96,16 +76,5 @@ export async function generateMetadata({
 
 export default async function CatalogPageRoute({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  return (
-    <CatalogPage
-      searchParams={sp}
-      basePath="/catalog"
-      heroTitle="Our Catalog"
-      heroCaption="Every piece, in one place - filter by what matters to you."
-      heroCrumbs={[
-        { label: 'Home', href: '/' },
-        { label: 'Catalog' },
-      ]}
-    />
-  );
+  return <CatalogPage searchParams={sp} />;
 }
