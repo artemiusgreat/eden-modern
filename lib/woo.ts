@@ -371,6 +371,7 @@ export interface CatalogAttributeTerm {
   id: number;
   name: string;
   slug: string;
+  description: string;
   count: number;
 }
 
@@ -554,8 +555,19 @@ export async function getProductAttributes(): Promise<CatalogAttribute[]> {
       id: a.id,
       name: decodeEntities(a.name),
       taxonomy: a.taxonomy,
-      terms: terms.map((t) => ({ ...t, name: decodeEntities(t.name) })),
+      terms: terms.map((t) => ({
+        ...t,
+        name: decodeEntities(t.name),
+        description: decodeEntities(t.description ?? ''),
+      })),
     });
   }
   return out;
 }
+
+/** A single brand (pa_brand term) by slug, for the /brands/[slug] landing page. */
+export const getBrandBySlug = cache(async (slug: string): Promise<CatalogAttributeTerm | null> => {
+  const attrs = await getProductAttributes();
+  const brand = attrs.find((a) => a.taxonomy === 'pa_brand');
+  return brand?.terms.find((t) => t.slug === slug) ?? null;
+});

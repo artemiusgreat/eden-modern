@@ -33,13 +33,11 @@ const nextConfig = {
       // Legacy WooCommerce endpoints -> headless equivalents (301).
       { source: '/my-account/:path*', destination: '/account', permanent: true },
       { source: '/shop/:path*', destination: '/catalog', permanent: true },
-      // Category archives now live on /catalog?category= (301).
-      // Single-segment URLs redirect here (this runs before the [slug] page,
-      // which would otherwise shadow the catch-all for one-segment paths).
-      { source: '/product-category/:slug', destination: '/catalog?category=:slug', permanent: true },
-      // Multi-segment hierarchical legacy URLs fall through to
+      // Single-segment /product-category/<slug> URLs are real landing pages
+      // (app/product-category/[slug]/page.tsx) - no redirect. Multi-segment
+      // hierarchical legacy URLs fall through to
       // app/product-category/[[...path]]/page.tsx, which resolves the deepest
-      // valid slug from the path.
+      // valid slug from the path and redirects to that category page.
       // Legacy WP blog taxonomy archives -> magazine (301).
       { source: '/category/:slug', destination: '/magazine/:slug', permanent: true },
       { source: '/tag/:slug', destination: '/magazine/:slug', permanent: true },

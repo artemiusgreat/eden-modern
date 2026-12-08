@@ -14,11 +14,14 @@ export default function CategoryView({
   products,
   page,
   totalPages,
+  basePath,
 }: {
   category: StoreCategory;
   products: StoreProduct[];
   page: number;
   totalPages: number;
+  /** Pagination base path. Defaults to the category URL; brand pages pass /brands/<slug>. */
+  basePath?: string;
 }) {
   const description = stripHtml(category.description || '').slice(0, 220);
 
@@ -56,7 +59,7 @@ export default function CategoryView({
               page={page}
               totalPages={totalPages}
               params={{}}
-              basePath={`/product-category/${category.slug}`}
+              basePath={basePath ?? `/product-category/${category.slug}`}
             />
           </>
         )}

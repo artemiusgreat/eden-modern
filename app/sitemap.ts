@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { env } from '@/lib/env';
-import { getProductsPaged, getPosts } from '@/lib/woo';
+import { getProductsPaged, getPosts, getCategories, getProductAttributes } from '@/lib/woo';
 
 // Canonical public URL of the storefront (what Google/FB/Pinterest should index).
 const SITE = env.NEXT_PUBLIC_SITE_URL;
@@ -58,6 +58,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.6,
         ...(p.image ? { images: [p.image] } : {}),
       });
+    }
+  } catch {
+    /* ignore */
+  }
+
+  // Category landing pages (/product-category/<slug>) - real URLs with
+  // unique titles and self-canonicals, so Google discovers them
+  // systematically instead of only when it stumbles on a filtered catalog URL.
+  try {
+    const categories = await getCategories();
+    for (const c of categories) {
+      if (c.slug) {
+        entries.push({
+          url: `${SITE}/product-category/${c.slug}`,
+          changeFrequency: 'weekly',
+          priority: 0.7,
+        });
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+
+  // Brand landing pages (/brands/<slug>). Only brands with enough products
+  // to make a landing page worth indexing (10+); the long tail stays as
+  // catalog filters.
+  try {
+    const attrs = await getProductAttributes();
+    const brand = attrs.find((a) => a.taxonomy === 'pa_brand');
+    for (const t of brand?.terms ?? []) {
+      if (t.slug && t.count >= 10) {
+        entries.push({
+          url: `${SITE}/brands/${t.slug}`,
+          changeFrequency: 'weekly',
+          priority: 0.6,
+        });
+      }
     }
   } catch {
     /* ignore */
