@@ -1,5 +1,5 @@
 import { getProducts, getCategories, getPosts } from '@/lib/woo';
-import { organizationJsonLd } from '@/lib/seo';
+import { organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import HomeView from '@/components/HomeView';
 
 export const revalidate = 3600;
@@ -7,6 +7,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: 'Indemos - Designer Perfumes, Skincare & Cosmetics',
   description: 'Shop authentic designer fragrances, skincare and cosmetics. New arrivals, bestsellers and exclusive deals on top brands.',
+  alternates: { canonical: '/' },
 };
 
 export default async function HomePage() {
@@ -39,6 +40,10 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
       />
       <HomeView
       onSale={onSale}

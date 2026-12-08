@@ -50,6 +50,46 @@ export function productJsonLd(p: StoreProduct): Record<string, unknown> {
       availability: p.is_in_stock
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
+      // Shipping Policy (WordPress page "shipping", round 93): flat $7.95
+      // per order in the US, 2-5 business days; orders processed the same
+      // business day, or the next one if received after the daily cutoff.
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '7.95',
+          currency: 'USD',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'US',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 2,
+            maxValue: 5,
+            unitCode: 'DAY',
+          },
+        },
+      },
+      // Refunds & Returns (WordPress, updated by Sonia to 30 days):
+      // no invented fees/method - the policy page carries the detail.
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'US',
+        returnPolicyCategory:
+          'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 30,
+        merchantReturnLink: siteUrl('/refunds-and-returns'),
+      },
     },
   };
   if (Number.isFinite(rating) && rating > 0 && p.review_count > 0) {
@@ -60,6 +100,42 @@ export function productJsonLd(p: StoreProduct): Record<string, unknown> {
     };
   }
   return schema;
+}
+
+/** BreadcrumbList schema, mirroring the on-page breadcrumb strip exactly
+ * (Home, then the first category, then the product's display name). */
+export function breadcrumbJsonLd(
+  crumbs: { label: string; href?: string }[]
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: siteUrl(c.href) } : {}),
+    })),
+  };
+}
+
+/** WebSite schema with a sitelinks search action. The catalog's search
+ * param is `search` (see app/catalog/page.tsx; /search redirects ?q= to it). */
+export function websiteJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Eden by Indemos',
+    url: siteBase(),
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: siteUrl('/catalog?search={search_term_string}'),
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  };
 }
 
 /** Organization + WebSite schema for the homepage. */

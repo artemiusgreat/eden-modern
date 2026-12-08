@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProductBySlug, getRelatedProducts } from '@/lib/woo';
 import { stripHtml, decodeEntities } from '@/lib/format';
-import { productJsonLd, siteUrl } from '@/lib/seo';
+import { productJsonLd, breadcrumbJsonLd, siteUrl } from '@/lib/seo';
 import ProductView from '@/components/ProductView';
 
 export const revalidate = 3600;
@@ -67,11 +67,30 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!product) notFound();
 
   const related = await getRelatedProducts(product.id).catch(() => []);
+  // BreadcrumbList mirrors the PageHero crumbs in ProductView exactly:
+  // Home, first category, display name (before the first comma).
+  const displayName = product.name.split(',')[0].trim();
+  const crumbs = [
+    { label: 'Home', href: '/' },
+    ...(product.categories[0]
+      ? [
+          {
+            label: product.categories[0].name,
+            href: `/catalog?category=${product.categories[0].slug}`,
+          },
+        ]
+      : []),
+    { label: displayName },
+  ];
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs)) }}
       />
       <ProductView product={product} related={related} />
     </>
