@@ -138,6 +138,74 @@ function withoutFilter(
   return pageUrl(basePath, Object.fromEntries(p.entries()));
 }
 
+/** URL after removing one of the route's own presets - the filter the URL
+ * path itself stands for (the category of /collections/<slug>, the brand
+ * of /brands/<slug>, the gender of /collections/<slug>/<gender>).
+ * The remaining presets decide the destination route: a remaining
+ * category -> its /collections/ route (with gender when it remains), a
+ * remaining brand -> /brands/<slug>, otherwise the plain /catalog.
+ * A preset the destination path encodes is dropped from the query (the
+ * path carries it); a remaining gender without a category has no route
+ * of its own, so it stays in the query on /catalog. The removed preset's
+ * value is dropped from the query too, while any other (user-applied)
+ * filter values are kept. */
+function removePresetUrl(
+  flat: Record<string, string>,
+  presets: { categoryId?: number; categorySlug?: string; brandSlug?: string; genderSlug?: string },
+  target: 'category' | 'brand' | 'gender'
+): string {
+  const remaining = { ...presets };
+  if (target === 'category') {
+    delete remaining.categoryId;
+    delete remaining.categorySlug;
+  }
+  if (target === 'brand') delete remaining.brandSlug;
+  if (target === 'gender') delete remaining.genderSlug;
+
+  // Destination route from the remaining presets.
+  let dest = '/catalog';
+  const inPath = new Set<string>(); // query params the path carries
+  if (remaining.categorySlug) {
+    dest = `/collections/${remaining.categorySlug}`;
+    inPath.add('category');
+    if (remaining.genderSlug) {
+      dest += `/${remaining.genderSlug}`;
+      inPath.add('pa_gender');
+    }
+  } else if (remaining.brandSlug) {
+    dest = `/brands/${remaining.brandSlug}`;
+    inPath.add('pa_brand');
+  }
+
+  // Build the query: drop the removed preset's value, and drop any
+  // remaining preset's value that the destination path now encodes.
+  const p = new URLSearchParams(flat);
+  const dropValue = (key: string, value: string) => {
+    // Split, drop empties (an absent param splits to [''], not []),
+    // and drop the value (case-insensitive).
+    const vals = (p.get(key) ?? '')
+      .split(',')
+      .map((v) => v.trim())
+      .filter((v) => v !== '' && v.toLowerCase() !== value.toLowerCase());
+    if (vals.length) p.set(key, vals.join(','));
+    else p.delete(key);
+  };
+  if (target === 'category' && presets.categoryId !== undefined) {
+    dropValue('category', String(presets.categoryId));
+    if (presets.categorySlug) dropValue('category', presets.categorySlug);
+  }
+  if (target === 'brand' && presets.brandSlug) dropValue('pa_brand', presets.brandSlug);
+  if (target === 'gender' && presets.genderSlug) dropValue('pa_gender', presets.genderSlug);
+  if (inPath.has('category') && remaining.categoryId !== undefined) {
+    dropValue('category', String(remaining.categoryId));
+    if (remaining.categorySlug) dropValue('category', remaining.categorySlug);
+  }
+  if (inPath.has('pa_brand') && remaining.brandSlug) dropValue('pa_brand', remaining.brandSlug);
+  if (inPath.has('pa_gender') && remaining.genderSlug) dropValue('pa_gender', remaining.genderSlug);
+  p.delete('page');
+  return pageUrl(dest, Object.fromEntries(p.entries()));
+}
+
 export default async function CatalogPage({
   searchParams,
   basePath,
@@ -304,17 +372,54 @@ export default async function CatalogPage({
   }
 
   // ---- Active filter chips ----
-  // The preset is the page itself, so it gets no removable chip - the
-  // hero names it. Every other applied filter gets one, as before.
+  // The route's own preset (category / brand / gender) gets a chip too,
+  // exactly like a filter selected on /catalog: a canonical URL should
+  // show its filter as a chip. Removing a preset leaves the route that
+  // the remaining presets stand for (the plain catalog when none remain).
+  const presetCat = presetCategoryIds.length ? catById.get(presetCategoryIds[0]) : undefined;
+  const presets = {
+    categoryId: presetCat?.id,
+    categorySlug: presetCat?.slug,
+    brandSlug: presetBrandLower,
+    genderSlug: presetGenderLower,
+  };
+  // Chip hrefs are built from the query WITHOUT the route's own presets:
+  // the path already encodes them, so they must not also appear as query
+  // params, or a canonical URL would carry a redundant query string
+  // (e.g. /collections/perfumes-colognes?category=89). Only the preset's
+  // own value is stripped - a value the user added on top (a second
+  // category, say) stays in the query. removePresetUrl still takes the
+  // full `flat`, because it needs the preset values to decide which of
+  // them survive in the query on the destination route (a gender
+  // without a category has no route of its own, so it stays).
+  const chipParams: Record<string, string> = { ...flat };
+  const stripPresetValue = (key: string, value: string) => {
+    const vals = (chipParams[key] ?? '')
+      .split(',')
+      .map((v) => v.trim())
+      .filter((v) => v !== '' && v.toLowerCase() !== value.toLowerCase());
+    if (vals.length) chipParams[key] = vals.join(',');
+    else delete chipParams[key];
+  };
+  if (presetCat) {
+    stripPresetValue('category', String(presetCat.id));
+    if (presetCat.slug) stripPresetValue('category', presetCat.slug);
+  }
+  if (presetBrandLower) stripPresetValue('pa_brand', presetBrandLower);
+  if (presetGenderLower) stripPresetValue('pa_gender', presetGenderLower);
   const presetCatIds = new Set(presetCategoryIds);
   const chips: ActiveChip[] = [];
   if (search) {
-    chips.push({ label: `Search: “${search}”`, href: withoutFilter(basePath, flat, 'search') });
+    chips.push({ label: `Search: “${search}”`, href: withoutFilter(basePath, chipParams, 'search') });
   }
   for (const id of categoryIds) {
-    if (presetCatIds.has(id)) continue;
     const c = catById.get(id);
-    if (c) chips.push({ label: c.name, href: withoutFilter(basePath, flat, 'category', [String(id), c.slug]) });
+    if (!c) continue;
+    if (presetCatIds.has(id)) {
+      chips.push({ label: c.name, href: removePresetUrl(flat, presets, 'category') });
+    } else {
+      chips.push({ label: c.name, href: withoutFilter(basePath, chipParams, 'category', [String(id), c.slug]) });
+    }
   }
   if (minPrice !== null || maxPrice !== null) {
     // The price-cap preset is the page itself, so it gets no chip
@@ -324,7 +429,7 @@ export default async function CatalogPage({
     if (!isPresetCapOnly) {
       const lo = minPrice !== null ? `$${minPrice.toFixed(0)}` : '$0';
       const hi = maxPrice !== null ? `$${maxPrice.toFixed(0)}` : 'any';
-      const p = new URLSearchParams(flat);
+      const p = new URLSearchParams(chipParams);
       p.delete('min_price');
       p.delete('max_price');
       p.delete('page');
@@ -334,19 +439,25 @@ export default async function CatalogPage({
   if (rating) {
     chips.push({
       label: rating === 5 ? 'Rated 5 stars' : `Rated ${rating}★ & up`,
-      href: withoutFilter(basePath, flat, 'rating'),
+      href: withoutFilter(basePath, chipParams, 'rating'),
     });
   }
   for (const a of attrFilters) {
     for (const t of a.terms) {
-      if (a.taxonomy === 'pa_brand' && presetBrandLower && t.slug.toLowerCase() === presetBrandLower) continue;
-      if (a.taxonomy === 'pa_gender' && presetGenderLower && t.slug.toLowerCase() === presetGenderLower) continue;
-      chips.push({ label: t.name, href: withoutFilter(basePath, flat, a.taxonomy, t.slug) });
+      if (a.taxonomy === 'pa_brand' && presetBrandLower && t.slug.toLowerCase() === presetBrandLower) {
+        chips.push({ label: t.name, href: removePresetUrl(flat, presets, 'brand') });
+        continue;
+      }
+      if (a.taxonomy === 'pa_gender' && presetGenderLower && t.slug.toLowerCase() === presetGenderLower) {
+        chips.push({ label: t.name, href: removePresetUrl(flat, presets, 'gender') });
+        continue;
+      }
+      chips.push({ label: t.name, href: withoutFilter(basePath, chipParams, a.taxonomy, t.slug) });
     }
   }
   // The sale preset is the page itself, so it gets no removable chip.
-  if (filters.onSale && !presetOnSale) chips.push({ label: 'On sale', href: withoutFilter(basePath, flat, 'on_sale') });
-  if (filters.inStock) chips.push({ label: 'In stock', href: withoutFilter(basePath, flat, 'in_stock') });
+  if (filters.onSale && !presetOnSale) chips.push({ label: 'On sale', href: withoutFilter(basePath, chipParams, 'on_sale') });
+  if (filters.inStock) chips.push({ label: 'In stock', href: withoutFilter(basePath, chipParams, 'in_stock') });
 
   // ---- Faceted counts for the sidebar ----
   // The stored term/category `count` is global and counts $0-price

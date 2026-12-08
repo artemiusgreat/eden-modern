@@ -407,11 +407,12 @@ export interface CatalogResult {
 
 async function wooGetPaged<T>(
   path: string,
-  params: Record<string, string | number | undefined> = {}
+  params: Record<string, string | number | undefined> = {},
+  revalidate = 300 // catalog pages revalidate every 5 minutes
 ): Promise<{ data: T; total: number; totalPages: number }> {
   const res = await fetch(apiUrl(`/wp-json/wc/store/v1${path}`, params), {
     headers: { Accept: 'application/json' },
-    next: { revalidate: 300 }, // catalog pages revalidate every 5 minutes
+    next: { revalidate },
   });
   if (!res.ok) {
     throw new Error(`Woo Store API ${path} failed: ${res.status}`);
@@ -553,9 +554,18 @@ export async function getCatalogProductsFeaturedFirst(f: CatalogFilters): Promis
  * count endpoint (the terms endpoint ignores a ?category= param), so
  * the counts are computed from a bulk product fetch: _fields keeps each
  * product to id + categories + attributes, and the pages are fetched in
- * parallel and cached for 5 minutes like the rest of the catalog.
+ * parallel and cached like the rest of the catalog.
  * If the bulk fetch fails, the caller falls back to the stored counts
  * (ok=false) so the catalog still renders.
+ * PERFORMANCE: the Store API is slow (~3s per request), so fetching a
+ * 3,000-product base set costs ~19s cold, whatever the concurrency
+ * (the API, not the batching, is the bottleneck - wc/v3 is slower).
+ * The facet pages are therefore cached for an HOUR (like the rest of
+ * the catalog data via wooGet), not 5 minutes, so a cold load happens
+ * at most once an hour per filter combination; warm loads are ~0.1s.
+ * The counts can lag product changes by up to an hour, but the grid
+ * itself still revalidates every 5 minutes, so what is shown is
+ * always fresh - only the guide numbers can be briefly stale.
  */
 
 /** Lightweight product shape for facet counting (via _fields). */
@@ -593,24 +603,27 @@ function facetParams(
 }
 
 /** Fetch EVERY product matching `params` (all pages), keeping only the
- * fields facet counting needs. Pages after the first are fetched in
- * parallel in small batches so a 3,000-product base set costs roughly
- * one round trip, not thirty. */
+ * fields facet counting needs. All pages are fetched in parallel: the
+ * Store API is slow per request (2-5s), so sequential pages would make
+ * a 3,000-product base set take over 30s and time the page out. The
+ * pages are small (_fields) and read-only, and Next caches them for
+ * 5 minutes, so the burst is bounded. */
 async function getAllFacetProducts(
   params: Record<string, string | number | undefined>
 ): Promise<FacetProduct[]> {
   const base = { ...params, per_page: 100, _fields: 'id,attributes,categories' };
-  const first = await wooGetPaged<FacetProduct[]>('/products', { ...base, page: 1 });
+  // Facet pages revalidate hourly (see the note above): a cold bulk
+  // fetch is ~19s, so it must not repeat every 5 minutes.
+  const first = await wooGetPaged<FacetProduct[]>('/products', { ...base, page: 1 }, 3600);
   const all = [...first.data];
   const totalPages = first.totalPages;
-  const BATCH = 8;
-  for (let start = 2; start <= totalPages; start += BATCH) {
-    const batch = await Promise.all(
-      Array.from({ length: Math.min(BATCH, totalPages - start + 1) }, (_, i) =>
-        wooGetPaged<FacetProduct[]>('/products', { ...base, page: start + i }).then((r) => r.data)
+  if (totalPages > 1) {
+    const rest = await Promise.all(
+      Array.from({ length: totalPages - 1 }, (_, i) =>
+        wooGetPaged<FacetProduct[]>('/products', { ...base, page: i + 2 }, 3600).then((r) => r.data)
       )
     );
-    for (const page of batch) all.push(...page);
+    for (const page of rest) all.push(...page);
   }
   return all;
 }
@@ -650,12 +663,16 @@ export async function getCatalogFacetCounts(
     // Attribute base: every active filter EXCEPT the attribute filters.
     // Category base: every active filter EXCEPT the category filter.
     // When no category/attribute filter is active the two bases are the
-    // same set, so fetch it once.
+    // same set, so fetch it once. The two bases are fetched in parallel:
+    // the Store API is slow per request, so sequential bases would
+    // double the facet time and could time the page out.
     const attrParams = facetParams(f, { includeCategory: true, includeAttributes: false });
     const catParams = facetParams(f, { includeCategory: false, includeAttributes: true });
     const sameBase = JSON.stringify(attrParams) === JSON.stringify(catParams);
-    const attrBase = await getAllFacetProducts(attrParams);
-    const catBase = sameBase ? attrBase : await getAllFacetProducts(catParams);
+    const [attrBase, catBase] = sameBase
+      ? [await getAllFacetProducts(attrParams), null as FacetProduct[] | null]
+      : await Promise.all([getAllFacetProducts(attrParams), getAllFacetProducts(catParams)]);
+    const catBaseProducts = catBase ?? attrBase;
 
     // Attribute counts, faceted: for attribute T, count the attribute-base
     // products that match every OTHER attribute's active selection,
@@ -680,7 +697,7 @@ export async function getCatalogFacetCounts(
     // category's count is within the other active filters. A product in
     // several categories counts toward each, like the stored count.)
     const categoryCounts = new Map<number, number>();
-    for (const p of catBase) {
+    for (const p of catBaseProducts) {
       for (const c of p.categories) {
         categoryCounts.set(c.id, (categoryCounts.get(c.id) ?? 0) + 1);
       }
