@@ -17,11 +17,18 @@ interface Props {
   rating: number | null;
   onSale: boolean;
   inStock: boolean;
+  /** URL the catalog lives at; filter changes stay on it. */
+  basePath?: string;
 }
 
 type Router = ReturnType<typeof useRouter>;
 
-function pushUrl(router: Router, params: Record<string, string>, updates: Record<string, string | undefined>) {
+function pushUrl(
+  router: Router,
+  basePath: string,
+  params: Record<string, string>,
+  updates: Record<string, string | undefined>
+) {
   const p = new URLSearchParams(params);
   for (const [k, v] of Object.entries(updates)) {
     if (v === undefined || v === '') p.delete(k);
@@ -30,7 +37,7 @@ function pushUrl(router: Router, params: Record<string, string>, updates: Record
   p.delete('page'); // any filter change restarts at page 1
   const s = p.toString();
   progressBegin(); // checkboxes/radios navigate via router.push - no anchor click for RouteProgress to see
-  router.push(s ? `/catalog?${s}` : '/catalog', { scroll: false });
+  router.push(s ? `${basePath}?${s}` : basePath, { scroll: false });
 }
 
 interface CatNode {
@@ -209,10 +216,12 @@ function AttributeDropdown({
   attr,
   params,
   router,
+  basePath,
 }: {
   attr: CatalogAttribute;
   params: Record<string, string>;
   router: Router;
+  basePath: string;
 }) {
   return (
     <FilterDropdown
@@ -220,7 +229,7 @@ function AttributeDropdown({
       options={attr.terms.map((t) => ({ value: t.slug, label: t.name, count: t.count }))}
       appliedValues={(params[attr.taxonomy] ?? '').split(',').filter(Boolean)}
       onApply={(values) =>
-        pushUrl(router, params, {
+        pushUrl(router, basePath, params, {
           [attr.taxonomy]: values.length ? values.join(',') : undefined,
         })
       }
@@ -236,7 +245,7 @@ const RATING_OPTIONS: { value: number | null; label: string }[] = [
 ];
 
 export default function CatalogFilters(props: Props) {
-  const { params, attributes, selectedCategoryIds, rating, onSale, inStock } = props;
+  const { params, attributes, selectedCategoryIds, rating, onSale, inStock, basePath = '/catalog' } = props;
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
@@ -254,7 +263,7 @@ export default function CatalogFilters(props: Props) {
       const n = parseFloat(s);
       return s.trim() !== '' && Number.isFinite(n) && n >= 0 ? String(Math.round(n * 100) / 100) : undefined;
     };
-    pushUrl(router, params, { min_price: clean(minInput), max_price: clean(maxInput) });
+    pushUrl(router, basePath, params, { min_price: clean(minInput), max_price: clean(maxInput) });
   };
 
   return (
@@ -277,7 +286,7 @@ export default function CatalogFilters(props: Props) {
             options={catOptions}
             appliedValues={selectedCategoryIds.map(String)}
             onApply={(values) =>
-              pushUrl(router, params, { category: values.length ? values.join(',') : undefined })
+              pushUrl(router, basePath, params, { category: values.length ? values.join(',') : undefined })
             }
           />
         </div>
@@ -285,7 +294,7 @@ export default function CatalogFilters(props: Props) {
         {attributes.map((attr) => (
           <div className={styles.group} key={attr.taxonomy}>
             <h3 className={styles.groupTitle}>{attr.name}</h3>
-            <AttributeDropdown attr={attr} params={params} router={router} />
+            <AttributeDropdown attr={attr} params={params} router={router} basePath={basePath} />
           </div>
         ))}
 
@@ -328,7 +337,7 @@ export default function CatalogFilters(props: Props) {
                 name="catalog-rating"
                 checked={rating === o.value}
                 onChange={() =>
-                  pushUrl(router, params, { rating: o.value === null ? undefined : String(o.value) })
+                  pushUrl(router, basePath, params, { rating: o.value === null ? undefined : String(o.value) })
                 }
               />
               <span className={styles.checkLabel}>{o.label}</span>

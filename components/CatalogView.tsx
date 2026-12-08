@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { MDBContainer, MDBRow, MDBCol, MDBIcon } from 'mdb-react-ui-kit';
 import type { CatalogAttribute, StoreCategory, StoreProduct } from '@/lib/woo';
-import type { SortOption } from '@/app/catalog/page';
+import type { SortOption, HeroCrumb } from '@/components/CatalogPage';
 import ProductCard from '@/components/ProductCard';
 import CatalogFilters from '@/components/CatalogFilters';
 import CatalogToolbar from '@/components/CatalogToolbar';
@@ -39,6 +39,18 @@ interface Props {
   rating: number | null;
   onSale: boolean;
   inStock: boolean;
+  /** URL the catalog lives at. All filter / sort / pagination links are
+      built on it, so the catalog stays on its route (the plain catalog
+      uses '/catalog', the pretty brand/category routes their own path). */
+  basePath?: string;
+  /** Page heading, defined per route by the caller. */
+  heroTitle?: string;
+  heroCaption?: string;
+  heroCrumbs?: HeroCrumb[];
+  /** Show the full hero band (title + caption). The plain catalog
+      keeps just the breadcrumb strip; the pretty brand/category
+      routes show their name as the page heading. */
+  heroFull?: boolean;
 }
 
 export default function CatalogView(props: Props) {
@@ -65,17 +77,25 @@ export default function CatalogView(props: Props) {
     rating,
     onSale,
     inStock,
+    basePath = '/catalog',
+    heroTitle = 'Our Catalog',
+    heroCaption = 'Every piece, in one place - filter by what matters to you.',
+    heroCrumbs,
+    heroFull = false,
   } = props;
 
   return (
     <>
       <PageHero
-        crumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Catalog' },
-        ]}
-        title="Our Catalog"
-        caption="Every piece, in one place - filter by what matters to you."
+        crumbs={
+          heroCrumbs ?? [
+            { label: 'Home', href: '/' },
+            { label: 'Catalog' },
+          ]
+        }
+        title={heroTitle}
+        caption={heroCaption}
+        full={heroFull}
       />
 
       <MDBContainer className={styles.wrap}>
@@ -90,6 +110,7 @@ export default function CatalogView(props: Props) {
             rating={rating}
             onSale={onSale}
             inStock={inStock}
+            basePath={basePath}
           />
 
           <div className={styles.main}>
@@ -103,6 +124,7 @@ export default function CatalogView(props: Props) {
               sortKey={sortKey}
               sortOptions={sortOptions}
               search={search}
+              basePath={basePath}
             />
 
             {chips.length > 0 && (
@@ -113,7 +135,7 @@ export default function CatalogView(props: Props) {
                     <MDBIcon fas icon="xmark" className="ms-2" />
                   </Link>
                 ))}
-                <Link href="/catalog" className={styles.clearAll}>
+                <Link href={basePath} className={styles.clearAll}>
                   Clear all
                 </Link>
               </div>
@@ -123,7 +145,7 @@ export default function CatalogView(props: Props) {
               <div className={styles.empty}>
                 <MDBIcon fas icon="magnifying-glass" size="2x" className={"mb-3 " + styles.faintIcon} />
                 <p className="mb-3">No products match these filters.</p>
-                <Link href="/catalog" className="btn btn-outline-light">
+                <Link href={basePath} className="btn btn-outline-light">
                   Clear all filters
                 </Link>
               </div>
@@ -137,7 +159,7 @@ export default function CatalogView(props: Props) {
               </MDBRow>
             )}
 
-            <CatalogPagination page={page} totalPages={totalPages} params={params} />
+            <CatalogPagination page={page} totalPages={totalPages} params={params} basePath={basePath} />
           </div>
         </div>
       </MDBContainer>

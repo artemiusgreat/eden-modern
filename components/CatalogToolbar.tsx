@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { progressBegin } from '@/lib/progress';
-import type { SortOption } from '@/app/catalog/page';
+import type { SortOption } from '@/components/CatalogPage';
 import styles from './Catalog.module.css';
 
 interface Props {
@@ -15,6 +15,8 @@ interface Props {
   sortKey: string;
   sortOptions: SortOption[];
   search: string | null;
+  /** URL the catalog lives at; sort / per-page changes stay on it. */
+  basePath?: string;
 }
 
 export default function CatalogToolbar({
@@ -27,6 +29,7 @@ export default function CatalogToolbar({
   sortKey,
   sortOptions,
   search,
+  basePath = '/catalog',
 }: Props) {
   const router = useRouter();
 
@@ -39,7 +42,7 @@ export default function CatalogToolbar({
     p.delete('page');
     const s = p.toString();
     progressBegin(); // selects navigate via router.push - no anchor click for RouteProgress to see
-    router.push(s ? `/catalog?${s}` : '/catalog', { scroll: false });
+    router.push(s ? `${basePath}?${s}` : basePath, { scroll: false });
   };
 
   const onSortChange = (key: string) => {

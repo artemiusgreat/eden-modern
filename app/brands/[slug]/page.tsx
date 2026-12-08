@@ -1,12 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getBrandBySlug, getCatalogProducts, type StoreCategory } from '@/lib/woo';
+import { getBrandBySlug } from '@/lib/woo';
 import { stripHtml } from '@/lib/format';
-import CategoryView from '@/components/CategoryView';
+import CatalogPage, { type SP } from '@/components/CatalogPage';
 
 export const revalidate = 3600;
-
-const PER_PAGE = 12;
 
 export async function generateMetadata({
   params,
@@ -35,41 +33,30 @@ export default async function BrandPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<SP>;
 }) {
   const { slug } = await params;
-  const { page: pageParam } = await searchParams;
+  const sp = await searchParams;
   const brand = await getBrandBySlug(slug).catch(() => null);
   if (!brand) notFound();
 
-  const page = Math.max(1, parseInt(pageParam ?? '1', 10) || 1);
-  const { products, totalPages } = await getCatalogProducts({
-    categoryIds: [],
-    attributes: [{ taxonomy: 'pa_brand', termIds: [brand.id] }],
-    orderby: 'menu_order',
-    page,
-    perPage: PER_PAGE,
-  }).catch(() => ({ products: [], total: 0, totalPages: 0 }));
-
-  // Reuse the category listing view: a brand page is the same shape
-  // (name, description, product count, product grid, pagination).
-  const category: StoreCategory = {
-    id: brand.id,
-    name: brand.name,
-    slug: brand.slug,
-    description: brand.description,
-    parent: 0,
-    count: brand.count,
-    image: null,
-  };
+  const caption =
+    stripHtml(brand.description || '').slice(0, 160) ||
+    `Browse ${brand.name} - filter by what matters to you.`;
 
   return (
-    <CategoryView
-      category={category}
-      products={products}
-      page={page}
-      totalPages={totalPages}
-      basePath={`/brands/${brand.slug}`}
+    <CatalogPage
+      searchParams={sp}
+      basePath={`/brands/${slug}`}
+      presetBrandSlug={brand.slug}
+      heroTitle={brand.name}
+      heroCaption={caption}
+      heroCrumbs={[
+        { label: 'Home', href: '/' },
+        { label: 'Catalog', href: '/catalog' },
+        { label: brand.name },
+      ]}
+      heroFull
     />
   );
 }
