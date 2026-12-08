@@ -41,6 +41,19 @@ interface CatalogPageProps {
   basePath: string;
   presetCategoryIds?: number[];
   presetBrandSlug?: string;
+  /** Gender term slug pinned by the route (pa_gender), e.g. 'men' for
+      /product-category/perfumes-colognes/men. Merged into the filters
+      and excluded from the removable chips, like the brand preset. */
+  presetGenderSlug?: string;
+  /** Default sort for the route (e.g. 'popularity' for /bestsellers).
+      The URL's ?orderby= wins when present, so the user can re-sort. */
+  presetOrderby?: string;
+  /** Price cap pinned by the route (e.g. 50 for /gifts-under-50).
+      Merged into the filters and excluded from the removable chips. */
+  presetMaxPrice?: number;
+  /** Sale flag pinned by the route (e.g. true for /sale). Merged
+      into the filters and excluded from the removable chips. */
+  presetOnSale?: boolean;
   heroTitle: string;
   heroCaption: string;
   heroCrumbs: HeroCrumb[];
@@ -129,6 +142,10 @@ export default async function CatalogPage({
   basePath,
   presetCategoryIds = [],
   presetBrandSlug,
+  presetGenderSlug,
+  presetOrderby,
+  presetMaxPrice,
+  presetOnSale,
   heroTitle,
   heroCaption,
   heroCrumbs,
@@ -156,6 +173,27 @@ export default async function CatalogPage({
       .filter(Boolean);
     const merged = [...new Set([presetBrandLower, ...existing])];
     effectiveSp.pa_brand = merged.join(',');
+  }
+  const presetGenderLower = presetGenderSlug?.toLowerCase();
+  if (presetGenderLower) {
+    const existing = (first(sp.pa_gender) ?? '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    const merged = [...new Set([presetGenderLower, ...existing])];
+    effectiveSp.pa_gender = merged.join(',');
+  }
+  // Sort is a presentation choice, not a filter: the preset is only
+  // the default, and the URL's ?orderby= wins when the user re-sorts.
+  if (presetOrderby && !first(sp.orderby)) {
+    effectiveSp.orderby = presetOrderby;
+  }
+  // Price cap / sale flag are the page itself, so they are pinned.
+  if (presetMaxPrice !== undefined) {
+    effectiveSp.max_price = String(presetMaxPrice);
+  }
+  if (presetOnSale) {
+    effectiveSp.on_sale = '1';
   }
 
   const flat = flatParams(effectiveSp);
@@ -271,13 +309,19 @@ export default async function CatalogPage({
     if (c) chips.push({ label: c.name, href: withoutFilter(basePath, flat, 'category', [String(id), c.slug]) });
   }
   if (minPrice !== null || maxPrice !== null) {
-    const lo = minPrice !== null ? `$${minPrice.toFixed(0)}` : '$0';
-    const hi = maxPrice !== null ? `$${maxPrice.toFixed(0)}` : 'any';
-    const p = new URLSearchParams(flat);
-    p.delete('min_price');
-    p.delete('max_price');
-    p.delete('page');
-    chips.push({ label: `Price: ${lo} – ${hi}`, href: pageUrl(basePath, Object.fromEntries(p.entries())) });
+    // The price-cap preset is the page itself, so it gets no chip
+    // unless the user also set a minimum price.
+    const isPresetCapOnly =
+      presetMaxPrice !== undefined && minPrice === null && maxPrice === presetMaxPrice;
+    if (!isPresetCapOnly) {
+      const lo = minPrice !== null ? `$${minPrice.toFixed(0)}` : '$0';
+      const hi = maxPrice !== null ? `$${maxPrice.toFixed(0)}` : 'any';
+      const p = new URLSearchParams(flat);
+      p.delete('min_price');
+      p.delete('max_price');
+      p.delete('page');
+      chips.push({ label: `Price: ${lo} – ${hi}`, href: pageUrl(basePath, Object.fromEntries(p.entries())) });
+    }
   }
   if (rating) {
     chips.push({
@@ -288,10 +332,12 @@ export default async function CatalogPage({
   for (const a of attrFilters) {
     for (const t of a.terms) {
       if (a.taxonomy === 'pa_brand' && presetBrandLower && t.slug.toLowerCase() === presetBrandLower) continue;
+      if (a.taxonomy === 'pa_gender' && presetGenderLower && t.slug.toLowerCase() === presetGenderLower) continue;
       chips.push({ label: t.name, href: withoutFilter(basePath, flat, a.taxonomy, t.slug) });
     }
   }
-  if (filters.onSale) chips.push({ label: 'On sale', href: withoutFilter(basePath, flat, 'on_sale') });
+  // The sale preset is the page itself, so it gets no removable chip.
+  if (filters.onSale && !presetOnSale) chips.push({ label: 'On sale', href: withoutFilter(basePath, flat, 'on_sale') });
   if (filters.inStock) chips.push({ label: 'In stock', href: withoutFilter(basePath, flat, 'in_stock') });
 
   const topCats = categories.filter((c) => c.parent === 0);

@@ -71,7 +71,7 @@ export default function SiteFooter({ categories }: { categories: StoreCategory[]
                 {c.name}
               </Link>
             ))}
-            <Link href="/catalog?on_sale=1" className={styles.flink}>On sale</Link>
+            <Link href="/sale" className={styles.flink}>On sale</Link>
           </MDBCol>
 
           <MDBCol md="3" className="mb-4">
@@ -84,7 +84,7 @@ export default function SiteFooter({ categories }: { categories: StoreCategory[]
               <MDBIcon fas icon="tablet-screen-button" />
               <a href="tel:+12258002005">+1 (225) 800-2005</a>
             </div>
-            <Link href="/catalog?on_sale=1" className="btn-outline-noir mt-3">
+            <Link href="/sale" className="btn-outline-noir mt-3">
               Shop sale
             </Link>
           </MDBCol>
