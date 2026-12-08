@@ -58,9 +58,12 @@
   background: var(--bg);
   color: var(--ink);
 }
-/* Chrome forces a white background on autofilled fields while our text stays
-   near-white. Paint over the UA background with an inset shadow (it covers it
-   in paint order, so no !important is needed) and keep the dark-theme text. */
+/* Chrome paints autofilled fields with its own background (dark when the
+   browser/OS is in dark mode) while our text stays the theme color, so
+   autofilled values turn unreadable. Paint over the UA background with
+   an inset shadow in the theme background color (it covers it in paint
+   order) and keep the theme text color. The long transition is a backup
+   that delays Chrome's own background-color change. */
    .field select:-webkit-autofill,
    .field select:-webkit-autofill:hover,
    .field select:-webkit-autofill:active,
@@ -69,15 +72,15 @@
    .field input:-webkit-autofill:active {
   -webkit-text-fill-color: var(--ink);
   caret-color: var(--ink);
-  box-shadow: none!important;
-  -webkit-box-shadow: none!important;
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  box-shadow: 0 0 0 1000px var(--bg) inset;
   transition: background-color 5000s ease-in-out 0s;
 }
 .field input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--ink);
   caret-color: var(--ink);
-  box-shadow: none!important;
-  -webkit-box-shadow: none!important;
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  box-shadow: 0 0 0 1000px var(--bg) inset;
   border-color: var(--gold);
   transition: background-color 5000s ease-in-out 0s;
 }

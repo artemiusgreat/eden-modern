@@ -49,17 +49,18 @@ html:not([data-theme='dark']) .field textarea::placeholder {
   border-color: var(--gold);
 }
 
-/* Chrome autofill paints fields white - force the dark theme back so
-   light text stays readable. */
+/* Chrome paints autofilled fields with its own background; paint over it
+   with an inset shadow in the field's white background so the dark text
+   stays readable. */
 .field input:-webkit-autofill,
 .field input:-webkit-autofill:hover,
 .field input:-webkit-autofill:focus,
 .field textarea:-webkit-autofill,
 .field textarea:-webkit-autofill:hover,
 .field textarea:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--ink);
-  box-shadow: none!important;
-  -webkit-box-shadow: none!important;
+  -webkit-text-fill-color: #202a3d;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  box-shadow: 0 0 0 1000px #ffffff inset;
   transition: background-color 5000s ease-in-out 0s;
 }
 
