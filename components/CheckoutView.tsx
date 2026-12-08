@@ -52,23 +52,21 @@ const PAYMENT_LABELS: Record<string, string> = {
 /**
  * Stripe Payment Element appearance, per theme. The Element lives in a
  * Stripe iframe the site's CSS cannot reach, so its look comes only from
- * these variables. In light mode the payment-method rows match the
- * standard dark button (ink #161e2e, white text, 2px radius) and sit
- * flat with no box shadow, like the site's own buttons; in dark mode
- * they keep the night navy that matches the dark surface, with Stripe's
- * default tab shadow. The frosted glass + blur of the site button
- * cannot be reproduced inside Stripe's iframe, so the solid ink is the
- * closest equivalent - and the background must be solid, not
+ * these variables. In light mode the payment-method rows are light
+ * (background #F5F5F5, dark #333 text, 2px radius, no box shadow) on
+ * Stripe's light theme, matching the accordion look; in dark mode they
+ * keep the night navy (#121b2e) that matches the dark surface, with
+ * Stripe's default tab shadow. The background must be solid, not
  * translucent: a translucent value would composite over the light page
  * behind the iframe and wash out.
  */
 function stripeAppearance(theme: 'light' | 'dark') {
   return {
-    theme: 'night' as const,
+    theme: (theme === 'dark' ? 'night' : 'stripe') as 'night' | 'stripe',
     variables: {
       colorPrimary: '#c9a35f',
-      colorBackground: theme === 'dark' ? '#121b2e' : '#161e2e',
-      colorText: theme === 'dark' ? '#f2f2f2' : '#ffffff',
+      colorBackground: theme === 'dark' ? '#121b2e' : '#F5F5F5',
+      colorText: theme === 'dark' ? '#f2f2f2' : '#333333',
       colorDanger: '#e0655f',
       fontFamily: 'Inter, system-ui, sans-serif',
       borderRadius: theme === 'dark' ? '3px' : '2px',
