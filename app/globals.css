@@ -94,6 +94,13 @@ html body {
   --font-card-title: var(--font-prata);
 }
 
+/* Links never show a focus outline (the browser's default ring on
+   click/tab). */
+a:focus,
+a:focus-visible {
+  outline: none;
+}
+
 html[data-theme='dark'] body {
   color-scheme: dark;
 }
