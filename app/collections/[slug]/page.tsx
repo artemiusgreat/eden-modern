@@ -49,6 +49,7 @@ export default async function CollectionPage({
       searchParams={sp}
       basePath={`/collections/${slug}`}
       presetCategoryIds={[category.id]}
+      presetChips={[{ label: category.name, href: '/catalog' }]}
       heroTitle={category.name}
       heroCaption={caption}
       heroCrumbs={[

@@ -49,6 +49,7 @@ export default async function BrandPage({
       searchParams={sp}
       basePath={`/brands/${slug}`}
       presetBrandSlug={brand.slug}
+      presetChips={[{ label: brand.name, href: '/catalog' }]}
       heroTitle={brand.name}
       heroCaption={caption}
       heroCrumbs={[

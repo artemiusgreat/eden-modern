@@ -75,6 +75,13 @@ export default async function CategoryGenderPage({
       basePath={`/product-category/${slug}/${genderTerm.slug}`}
       presetCategoryIds={[category.id]}
       presetGenderSlug={genderTerm.slug}
+      presetChips={[
+        // Removing the category keeps the gender (it has no route of
+        // its own, so it stays as a query on the plain catalog);
+        // removing the gender leaves the canonical category route.
+        { label: category.name, href: `/catalog?pa_gender=${genderTerm.slug}` },
+        { label: genderTerm.name, href: `/collections/${slug}` },
+      ]}
       heroTitle={title}
       heroCaption={caption}
       heroCrumbs={[

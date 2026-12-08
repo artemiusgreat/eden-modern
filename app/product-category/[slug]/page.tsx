@@ -50,6 +50,7 @@ export default async function CategoryPage({
       searchParams={sp}
       basePath={`/product-category/${slug}`}
       presetCategoryIds={[category.id]}
+      presetChips={[{ label: category.name, href: '/catalog' }]}
       heroTitle={category.name}
       heroCaption={caption}
       heroCrumbs={[
