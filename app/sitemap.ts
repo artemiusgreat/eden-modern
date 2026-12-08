@@ -16,9 +16,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     { url: `${SITE}/`, lastModified: now, changeFrequency: 'daily', priority: 1 },
     { url: `${SITE}/catalog`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${SITE}/catalog?orderby=popularity`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${SITE}/catalog?on_sale=1`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${SITE}/catalog?max_price=50`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE}/collections/bestsellers`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${SITE}/collections/sale`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${SITE}/collections/gifts-under-50`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE}/magazine`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${SITE}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE}/contacts`, changeFrequency: 'yearly', priority: 0.3 },
@@ -67,20 +67,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     /* ignore */
   }
 
-  // Category-filtered catalog views (/catalog?category=<slug>) - the
-  // canonical collection URLs, with unique titles and self-canonicals,
-  // so Google discovers them systematically instead of only when it
-  // stumbles on a filtered catalog URL. The old pretty /collections/
-  // URLs redirect here.
-  // Gender-filtered category views
-  // (/catalog?category=<slug>&pa_gender=<gender>) are listed too -
-  // they are linked from the nav and the home page.
+  // Category collection pages (/collections/<slug>) - the canonical
+  // collection URLs, with unique titles and self-canonicals, so Google
+  // discovers them systematically instead of only when it stumbles on a
+  // filtered catalog URL. The /product-category/<slug> routes stay for
+  // compatibility but canonicalize to these.
+  // Gender-filtered category pages (/collections/<slug>/<gender>)
+  // are listed too - they are linked from the nav and the home page.
   try {
     const categories = await getCategories();
     for (const c of categories) {
       if (c.slug) {
         entries.push({
-          url: `${SITE}/catalog?category=${c.slug}`,
+          url: `${SITE}/collections/${c.slug}`,
           changeFrequency: 'weekly',
           priority: 0.7,
         });
@@ -90,7 +89,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (perfumes) {
       for (const gender of ['kids', 'men', 'women', 'unisex']) {
         entries.push({
-          url: `${SITE}/catalog?category=perfumes-colognes&pa_gender=${gender}`,
+          url: `${SITE}/collections/perfumes-colognes/${gender}`,
           changeFrequency: 'weekly',
           priority: 0.6,
         });
@@ -100,16 +99,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     /* ignore */
   }
 
-  // Brand-filtered catalog views (/catalog?pa_brand=<slug>). Only
-  // brands with enough products to make a landing page worth indexing
-  // (10+); the long tail stays as catalog filters.
+  // Brand landing pages (/brands/<slug>). Only brands with enough products
+  // to make a landing page worth indexing (10+); the long tail stays as
+  // catalog filters.
   try {
     const attrs = await getProductAttributes();
     const brand = attrs.find((a) => a.taxonomy === 'pa_brand');
     for (const t of brand?.terms ?? []) {
       if (t.slug && t.count >= 10) {
         entries.push({
-          url: `${SITE}/catalog?pa_brand=${t.slug}`,
+          url: `${SITE}/brands/${t.slug}`,
           changeFrequency: 'weekly',
           priority: 0.6,
         });

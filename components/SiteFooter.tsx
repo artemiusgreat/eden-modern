@@ -67,11 +67,11 @@ export default function SiteFooter({ categories }: { categories: StoreCategory[]
           <MDBCol md="2" sm="6" className="mb-4">
             <h6>Shop</h6>
             {shopCats.map((c) => (
-              <Link key={c.id} href={`/catalog?category=${c.slug}`} className={styles.flink}>
+              <Link key={c.id} href={`/collections/${c.slug}`} className={styles.flink}>
                 {c.name}
               </Link>
             ))}
-            <Link href="/catalog?on_sale=1" className={styles.flink}>On sale</Link>
+            <Link href="/collections/sale" className={styles.flink}>On sale</Link>
           </MDBCol>
 
           <MDBCol md="3" className="mb-4">
@@ -84,7 +84,7 @@ export default function SiteFooter({ categories }: { categories: StoreCategory[]
               <MDBIcon fas icon="tablet-screen-button" />
               <a href="tel:+12258002005">+1 (225) 800-2005</a>
             </div>
-            <Link href="/catalog?on_sale=1" className="btn-outline-noir mt-3">
+            <Link href="/collections/sale" className="btn-outline-noir mt-3">
               Shop sale
             </Link>
           </MDBCol>

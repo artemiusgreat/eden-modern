@@ -266,6 +266,16 @@ export const getCategories = cache(async () => {
   return cats.map((c) => ({ ...c, name: decodeEntities(c.name) }));
 });
 
+export async function getCategoryBySlug(slug: string): Promise<StoreCategory | null> {
+  // NOTE: the Store API ignores the `slug` query param (returns the full list),
+  // so filter client-side instead of trusting `cats[0]`.
+  const cats = await wooGet<StoreCategory[]>('/products/categories', {
+    per_page: 100,
+  } as Record<string, string | number | undefined>);
+  const c = cats.find((cat) => cat.slug === slug);
+  return c ? { ...c, name: decodeEntities(c.name) } : null;
+}
+
 /** In-memory filter: drop out-of-stock and $0-price products from listings.
  * No extra API/DB queries - runs on already-fetched data. */
 export function isSellable(p: StoreProduct): boolean {
@@ -555,3 +565,9 @@ export async function getProductAttributes(): Promise<CatalogAttribute[]> {
   return out;
 }
 
+/** A single brand (pa_brand term) by slug, for the /brands/[slug] landing page. */
+export const getBrandBySlug = cache(async (slug: string): Promise<CatalogAttributeTerm | null> => {
+  const attrs = await getProductAttributes();
+  const brand = attrs.find((a) => a.taxonomy === 'pa_brand');
+  return brand?.terms.find((t) => t.slug === slug) ?? null;
+});

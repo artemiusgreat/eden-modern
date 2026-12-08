@@ -11,27 +11,62 @@ import {
 import CatalogView, { type ActiveChip } from '@/components/CatalogView';
 
 /**
- * The catalog page. There is exactly one catalog route - /catalog -
- * and every filter is a query param (?category=, ?pa_brand=,
- * ?pa_gender=, ?on_sale=1, ?max_price=, ?orderby=, ...). The old
- * pretty routes (/collections/<slug>, /brands/<slug>, ...) redirect
- * to /catalog with the equivalent query string (see next.config
- * redirects), so this component needs no per-route presets, no
- * basePath and no preset chips: a filter in the query string is a
- * regular filter, shown selected in the sidebar and as a removable
- * chip, exactly like one the user picked on the page.
+ * Shared catalog renderer (the higher-order component that wraps the
+ * catalog). Each route that shows the catalog renders this component
+ * and defines its own metadata in its own generateMetadata - the
+ * catalog itself carries no per-category / per-brand titles, so the
+ * pretty brand/category routes get correct titles without hardcoding
+ * them into the catalog page.
  *
- * Titles, description and canonical for SEO come from
- * app/catalog/page.tsx's generateMetadata, which resolves the
- * category / brand / gender names from the same query params. The
- * breadcrumb crumbs are derived here from the active filters
- * (single category / brand / category+gender), so the strip names
- * the view the user is in.
+ * - `basePath` is the URL the catalog lives at: '/catalog' for the
+ *   plain catalog, '/collections/<slug>' and '/brands/<slug>' for the
+ *   pretty routes. All filter / sort / pagination links are built on
+ *   it, so interacting with the catalog stays on the route.
+ * - `presetCategoryIds` / `presetBrandSlug` pin the route's filter:
+ *   the category or brand the URL itself stands for. It is merged
+ *   into the effective filters and shown selected in the sidebar.
+ * - `presetChips` is the route's own filter shown as a removable chip
+ *   at the top, exactly like a filter selected on /catalog: a
+ *   canonical URL cannot carry its filter as a query param (the path
+ *   is the filter), so the route passes the chip itself - label and
+ *   remove link - as a prop instead of the catalog computing it.
+ *   The sale / bestsellers / gifts presets get no chip: they are the
+ *   page itself, not a category or brand filter.
+ * - `heroTitle` / `heroCaption` / `heroCrumbs` are the page's own
+ *   heading, also defined per route.
  */
 
 export interface HeroCrumb {
   label: string;
   href?: string;
+}
+
+interface CatalogPageProps {
+  searchParams: SP;
+  basePath: string;
+  presetCategoryIds?: number[];
+  presetBrandSlug?: string;
+  /** Gender term slug pinned by the route (pa_gender), e.g. 'men' for
+      /product-category/perfumes-colognes/men. Merged into the filters
+      and excluded from the removable chips, like the brand preset. */
+  presetGenderSlug?: string;
+  /** The route's own filter as removable chip(s), e.g. the category
+      of /collections/<slug> or the brand of /brands/<slug>. The route
+      passes label + remove link; the catalog just renders them first,
+      before the chips for filters the user applied on the page. */
+  presetChips?: ActiveChip[];
+  /** Default sort for the route (e.g. 'popularity' for /bestsellers).
+      The URL's ?orderby= wins when present, so the user can re-sort. */
+  presetOrderby?: string;
+  /** Price cap pinned by the route (e.g. 50 for /gifts-under-50).
+      Merged into the filters and excluded from the removable chips. */
+  presetMaxPrice?: number;
+  /** Sale flag pinned by the route (e.g. true for /sale). Merged
+      into the filters and excluded from the removable chips. */
+  presetOnSale?: boolean;
+  heroTitle: string;
+  heroCaption: string;
+  heroCrumbs: HeroCrumb[];
 }
 
 type OrderbyKey = (typeof ORDERBYS)[number];
@@ -81,11 +116,9 @@ export function flatParams(sp: SP): Record<string, string> {
   return out;
 }
 
-const BASE_PATH = '/catalog';
-
-function pageUrl(flat: Record<string, string>): string {
+function pageUrl(basePath: string, flat: Record<string, string>): string {
   const s = new URLSearchParams(flat).toString();
-  return s ? `${BASE_PATH}?${s}` : BASE_PATH;
+  return s ? `${basePath}?${s}` : basePath;
 }
 
 /** URL with one filter removed (value(s) from a comma list, or whole key).
@@ -96,6 +129,7 @@ function pageUrl(flat: Record<string, string>): string {
  *  ID from a slug-valued param used to produce the same URL, so the chip
  *  click showed the loading bar and changed nothing. */
 function withoutFilter(
+  basePath: string,
   flat: Record<string, string>,
   key: string,
   value?: string | string[]
@@ -110,12 +144,84 @@ function withoutFilter(
     else p.delete(key);
   }
   p.delete('page');
-  return pageUrl(Object.fromEntries(p.entries()));
+  return pageUrl(basePath, Object.fromEntries(p.entries()));
 }
 
-export default async function CatalogPage({ searchParams }: { searchParams: SP }) {
+/** Merge the filters the user applied on the page (chipParams) into a
+ * preset chip's href, so removing the route's filter keeps them.
+ * Params already in the href win (e.g. the gender the category chip
+ * on a gender page carries). */
+function mergePresetChipHref(href: string, chipParams: Record<string, string>): string {
+  const [path, query] = href.split('?');
+  const p = new URLSearchParams(query ?? '');
+  for (const [key, value] of Object.entries(chipParams)) {
+    if (!p.has(key)) p.set(key, value);
+  }
+  const s = p.toString();
+  return s ? `${path}?${s}` : path;
+}
+
+export default async function CatalogPage({
+  searchParams,
+  basePath,
+  presetCategoryIds = [],
+  presetBrandSlug,
+  presetGenderSlug,
+  presetChips = [],
+  presetOrderby,
+  presetMaxPrice,
+  presetOnSale,
+  heroTitle,
+  heroCaption,
+  heroCrumbs,
+}: CatalogPageProps) {
   const sp = searchParams;
-  const flat = flatParams(sp);
+
+  // ---- Merge the route's preset into the effective params ----
+  // The preset is the filter the URL path itself stands for, so it is
+  // folded into the same params the catalog logic parses. That keeps
+  // the sidebar selection, chips and client URL building consistent.
+  const effectiveSp: SP = { ...sp };
+  if (presetCategoryIds.length) {
+    const existing = (first(sp.category) ?? '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const merged = [...new Set([...presetCategoryIds.map(String), ...existing])];
+    effectiveSp.category = merged.join(',');
+  }
+  const presetBrandLower = presetBrandSlug?.toLowerCase();
+  if (presetBrandLower) {
+    const existing = (first(sp.pa_brand) ?? '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    const merged = [...new Set([presetBrandLower, ...existing])];
+    effectiveSp.pa_brand = merged.join(',');
+  }
+  const presetGenderLower = presetGenderSlug?.toLowerCase();
+  if (presetGenderLower) {
+    const existing = (first(sp.pa_gender) ?? '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    const merged = [...new Set([presetGenderLower, ...existing])];
+    effectiveSp.pa_gender = merged.join(',');
+  }
+  // Sort is a presentation choice, not a filter: the preset is only
+  // the default, and the URL's ?orderby= wins when the user re-sorts.
+  if (presetOrderby && !first(sp.orderby)) {
+    effectiveSp.orderby = presetOrderby;
+  }
+  // Price cap / sale flag are the page itself, so they are pinned.
+  if (presetMaxPrice !== undefined) {
+    effectiveSp.max_price = String(presetMaxPrice);
+  }
+  if (presetOnSale) {
+    effectiveSp.on_sale = '1';
+  }
+
+  const flat = flatParams(effectiveSp);
   const [categories, attributes] = await Promise.all([getCategories(), getProductAttributes()]);
   const catById = new Map<number, StoreCategory>(categories.map((c) => [c.id, c]));
   const catBySlug = new Map<string, StoreCategory>(
@@ -125,7 +231,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: SP }
   // ---- Parse URL filters ----
   // ?category= accepts numeric IDs and slugs (e.g. ?category=perfumes-colognes).
   const categoryIds: number[] = [];
-  for (const raw of (first(sp.category) ?? '').split(',').map((s) => s.trim()).filter(Boolean)) {
+  for (const raw of (first(effectiveSp.category) ?? '').split(',').map((s) => s.trim()).filter(Boolean)) {
     const asNum = parseInt(raw, 10);
     if (asNum > 0 && catById.has(asNum)) {
       categoryIds.push(asNum);
@@ -134,20 +240,20 @@ export default async function CatalogPage({ searchParams }: { searchParams: SP }
       if (cat) categoryIds.push(cat.id);
     }
   }
-  const minDollars = parseFloat(first(sp.min_price) ?? '');
-  const maxDollars = parseFloat(first(sp.max_price) ?? '');
-  const ratingRaw = parseInt(first(sp.rating) ?? '', 10);
+  const minDollars = parseFloat(first(effectiveSp.min_price) ?? '');
+  const maxDollars = parseFloat(first(effectiveSp.max_price) ?? '');
+  const ratingRaw = parseInt(first(effectiveSp.rating) ?? '', 10);
   // ?orderby= + ?order= are separate params. ?order= is only honored for
   // price (the only sort with two directions); legacy ?orderby=price-desc
   // URLs (bookmarks, indexed) map to orderby=price&order=desc.
-  const rawOrderby = first(sp.orderby) ?? '';
+  const rawOrderby = first(effectiveSp.orderby) ?? '';
   const legacyDesc = rawOrderby === 'price-desc';
   const orderbyKey: OrderbyKey = legacyDesc
     ? 'price'
     : (ORDERBYS as readonly string[]).includes(rawOrderby)
       ? (rawOrderby as OrderbyKey)
       : 'featured';
-  const rawOrder = first(sp.order) ?? '';
+  const rawOrder = first(effectiveSp.order) ?? '';
   const orderDir: OrderDir | undefined =
     orderbyKey !== 'price'
       ? undefined
@@ -159,15 +265,15 @@ export default async function CatalogPage({ searchParams }: { searchParams: SP }
   const sortKey =
     SORT_OPTIONS.find((o) => o.orderby === orderbyKey && (o.order ?? undefined) === orderDir)
       ?.key ?? 'featured';
-  const perPageRaw = parseInt(first(sp.per_page) ?? '', 10);
+  const perPageRaw = parseInt(first(effectiveSp.per_page) ?? '', 10);
   const perPage = PER_PAGE_OPTIONS.includes(perPageRaw) ? perPageRaw : 12;
-  const page = Math.max(1, parseInt(first(sp.page) ?? '', 10) || 1);
-  const search = (first(sp.search) ?? '').trim();
+  const page = Math.max(1, parseInt(first(effectiveSp.page) ?? '', 10) || 1);
+  const search = (first(effectiveSp.search) ?? '').trim();
 
   // Attribute filters: ?pa_brand=slug1,slug2 - resolved slug -> term id.
   const attrFilters: { taxonomy: string; name: string; termIds: number[]; terms: { slug: string; name: string }[] }[] = [];
   for (const attr of attributes) {
-    const slugs = (first(sp[attr.taxonomy]) ?? '')
+    const slugs = (first(effectiveSp[attr.taxonomy]) ?? '')
       .split(',')
       .map((s) => s.trim().toLowerCase())
       .filter(Boolean);
@@ -194,8 +300,8 @@ export default async function CatalogPage({ searchParams }: { searchParams: SP }
     maxPrice: maxPrice !== null ? Math.round(maxPrice * 100) : undefined,
     rating: rating ?? undefined,
     attributes: attrFilters,
-    onSale: first(sp.on_sale) === '1',
-    inStock: first(sp.in_stock) === '1',
+    onSale: first(effectiveSp.on_sale) === '1',
+    inStock: first(effectiveSp.in_stock) === '1',
     orderby: ORDERBY_API[orderbyKey],
     order: orderDir,
     page,
@@ -211,67 +317,83 @@ export default async function CatalogPage({ searchParams }: { searchParams: SP }
   if (page > totalPages && totalPages > 0) {
     const p = new URLSearchParams(flat);
     p.set('page', String(totalPages));
-    redirect(pageUrl(Object.fromEntries(p.entries())));
+    redirect(pageUrl(basePath, Object.fromEntries(p.entries())));
   }
 
   // ---- Active filter chips ----
-  // Every filter in the query string gets a removable chip, including
-  // the category / brand / gender the old pretty URL used to stand
-  // for - it arrives here as a plain query param, so it is a regular
-  // filter and the chip shows exactly like one the user picked.
-  const chips: ActiveChip[] = [];
+  // The route's own filter comes first, as the prop it passed
+  // (presetChips): a canonical URL shows its filter as a chip, exactly
+  // like a filter selected on /catalog. The chips for filters the user
+  // applied on the page follow; the preset values are skipped here
+  // (they are already the prop chips, not a second chip).
+  // Chip hrefs are built from the query WITHOUT the route's own presets:
+  // the path already encodes them, so they must not also appear as query
+  // params, or a canonical URL would carry a redundant query string
+  // (e.g. /collections/perfumes-colognes?category=89). Only the preset's
+  // own value is stripped - a value the user added on top (a second
+  // category, say) stays in the query.
+  const presetCat = presetCategoryIds.length ? catById.get(presetCategoryIds[0]) : undefined;
+  const chipParams: Record<string, string> = { ...flat };
+  const stripPresetValue = (key: string, value: string) => {
+    const vals = (chipParams[key] ?? '')
+      .split(',')
+      .map((v) => v.trim())
+      .filter((v) => v !== '' && v.toLowerCase() !== value.toLowerCase());
+    if (vals.length) chipParams[key] = vals.join(',');
+    else delete chipParams[key];
+  };
+  if (presetCat) {
+    stripPresetValue('category', String(presetCat.id));
+    if (presetCat.slug) stripPresetValue('category', presetCat.slug);
+  }
+  if (presetBrandLower) stripPresetValue('pa_brand', presetBrandLower);
+  if (presetGenderLower) stripPresetValue('pa_gender', presetGenderLower);
+  const presetCatIds = new Set(presetCategoryIds);
+  // The route's chips, with the filters the user applied on the page
+  // merged in, so removing the route's filter keeps those filters.
+  const chips: ActiveChip[] = presetChips.map((chip) => ({
+    ...chip,
+    href: mergePresetChipHref(chip.href, chipParams),
+  }));
   if (search) {
-    chips.push({ label: `Search: “${search}”`, href: withoutFilter(flat, 'search') });
+    chips.push({ label: `Search: “${search}”`, href: withoutFilter(basePath, chipParams, 'search') });
   }
   for (const id of categoryIds) {
+    if (presetCatIds.has(id)) continue;
     const c = catById.get(id);
-    if (c) chips.push({ label: c.name, href: withoutFilter(flat, 'category', [String(id), c.slug]) });
+    if (c) chips.push({ label: c.name, href: withoutFilter(basePath, chipParams, 'category', [String(id), c.slug]) });
   }
   if (minPrice !== null || maxPrice !== null) {
-    const lo = minPrice !== null ? `$${minPrice.toFixed(0)}` : '$0';
-    const hi = maxPrice !== null ? `$${maxPrice.toFixed(0)}` : 'any';
-    const p = new URLSearchParams(flat);
-    p.delete('min_price');
-    p.delete('max_price');
-    p.delete('page');
-    chips.push({ label: `Price: ${lo} – ${hi}`, href: pageUrl(Object.fromEntries(p.entries())) });
+    // The price-cap preset is the page itself, so it gets no chip
+    // unless the user also set a minimum price.
+    const isPresetCapOnly =
+      presetMaxPrice !== undefined && minPrice === null && maxPrice === presetMaxPrice;
+    if (!isPresetCapOnly) {
+      const lo = minPrice !== null ? `$${minPrice.toFixed(0)}` : '$0';
+      const hi = maxPrice !== null ? `$${maxPrice.toFixed(0)}` : 'any';
+      const p = new URLSearchParams(chipParams);
+      p.delete('min_price');
+      p.delete('max_price');
+      p.delete('page');
+      chips.push({ label: `Price: ${lo} – ${hi}`, href: pageUrl(basePath, Object.fromEntries(p.entries())) });
+    }
   }
   if (rating) {
     chips.push({
       label: rating === 5 ? 'Rated 5 stars' : `Rated ${rating}★ & up`,
-      href: withoutFilter(flat, 'rating'),
+      href: withoutFilter(basePath, chipParams, 'rating'),
     });
   }
   for (const a of attrFilters) {
     for (const t of a.terms) {
-      chips.push({ label: t.name, href: withoutFilter(flat, a.taxonomy, t.slug) });
+      if (a.taxonomy === 'pa_brand' && presetBrandLower && t.slug.toLowerCase() === presetBrandLower) continue;
+      if (a.taxonomy === 'pa_gender' && presetGenderLower && t.slug.toLowerCase() === presetGenderLower) continue;
+      chips.push({ label: t.name, href: withoutFilter(basePath, chipParams, a.taxonomy, t.slug) });
     }
   }
-  if (filters.onSale) chips.push({ label: 'On sale', href: withoutFilter(flat, 'on_sale') });
-  if (filters.inStock) chips.push({ label: 'In stock', href: withoutFilter(flat, 'in_stock') });
-
-  // ---- Breadcrumb crumbs ----
-  // A single category / brand (or category+gender) names the view, so
-  // the strip reads Home / Catalog / <name>. Anything else is the
-  // plain catalog.
-  const crumbs: HeroCrumb[] = [{ label: 'Home', href: '/' }, { label: 'Catalog' }];
-  if (categoryIds.length === 1) {
-    const c = catById.get(categoryIds[0]);
-    const genderAttr = attrFilters.find((a) => a.taxonomy === 'pa_gender');
-    if (c && genderAttr?.terms.length === 1) {
-      crumbs.push(
-        { label: c.name, href: `/catalog?category=${c.slug}` },
-        { label: genderAttr.terms[0].name }
-      );
-    } else if (c) {
-      crumbs.push({ label: c.name });
-    }
-  } else if (categoryIds.length === 0) {
-    const brandAttr = attrFilters.find((a) => a.taxonomy === 'pa_brand');
-    if (brandAttr?.terms.length === 1) {
-      crumbs.push({ label: brandAttr.terms[0].name });
-    }
-  }
+  // The sale preset is the page itself, so it gets no removable chip.
+  if (filters.onSale && !presetOnSale) chips.push({ label: 'On sale', href: withoutFilter(basePath, chipParams, 'on_sale') });
+  if (filters.inStock) chips.push({ label: 'In stock', href: withoutFilter(basePath, chipParams, 'in_stock') });
 
   const topCats = categories.filter((c) => c.parent === 0);
   const from = total === 0 ? 0 : (page - 1) * perPage + 1;
@@ -302,8 +424,10 @@ export default async function CatalogPage({ searchParams }: { searchParams: SP }
         rating={rating}
         onSale={!!filters.onSale}
         inStock={!!filters.inStock}
-        basePath={BASE_PATH}
-        heroCrumbs={crumbs}
+        basePath={basePath}
+        heroTitle={heroTitle}
+        heroCaption={heroCaption}
+        heroCrumbs={heroCrumbs}
       />
     </Suspense>
   );

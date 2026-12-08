@@ -4,9 +4,9 @@ import { getCategories } from '@/lib/woo';
 // Legacy hierarchical WooCommerce category URLs, e.g.
 //   /product-category/health-beauty/personal-care/cosmetics/perfumes-colognes
 // The old site stacked category slugs hierarchically. Resolve the deepest
-// segment that matches a real category and 301 to the catalog filtered
-// by that category (preserves relevance and link equity); fall back to
-// /catalog when nothing matches.
+// segment that matches a real category and 301 to that category's canonical
+// collection page (preserves relevance and link equity); fall back to /catalog
+// when nothing matches.
 export default async function LegacyCategoryRedirect({
   params,
 }: {
@@ -21,7 +21,7 @@ export default async function LegacyCategoryRedirect({
     const slugs = new Set(cats.map((c) => c.slug));
     for (let i = segments.length - 1; i >= 0; i--) {
       if (slugs.has(segments[i])) {
-        destination = `/catalog?category=${segments[i]}`;
+        destination = `/collections/${segments[i]}`;
         break;
       }
     }
