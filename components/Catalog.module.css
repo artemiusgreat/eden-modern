@@ -141,7 +141,6 @@
 }
 .checkCount {
   color: var(--muted);
-  font-size: 0.78rem;
 }
 .checkLabel {
   overflow: hidden;
