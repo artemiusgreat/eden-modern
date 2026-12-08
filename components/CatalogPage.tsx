@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import {
   getCatalogProducts,
   getCatalogProductsFeaturedFirst,
+  getCatalogFacetCounts,
   getCategories,
   getProductAttributes,
   type CatalogFilters as CatalogQuery,
@@ -285,10 +286,17 @@ export default async function CatalogPage({
 
   // "Featured" is a real sort now (featured products first, then the rest),
   // not the old menu_order mapping that showed non-featured items on top.
-  const { products, total, totalPages } =
+  // The faceted filter counts are fetched alongside the grid page: they
+  // count the actual grid-eligible products (published, priced > $0)
+  // scoped to the other active filters, so a count never promises
+  // products the grid cannot show. If the facet fetch fails, the stored
+  // term/category counts are used instead (see below).
+  const [{ products, total, totalPages }, facets] = await Promise.all([
     orderbyKey === 'featured'
-      ? await getCatalogProductsFeaturedFirst(filters)
-      : await getCatalogProducts(filters);
+      ? getCatalogProductsFeaturedFirst(filters)
+      : getCatalogProducts(filters),
+    getCatalogFacetCounts(filters, attributes),
+  ]);
   if (page > totalPages && totalPages > 0) {
     const p = new URLSearchParams(flat);
     p.set('page', String(totalPages));
@@ -340,7 +348,28 @@ export default async function CatalogPage({
   if (filters.onSale && !presetOnSale) chips.push({ label: 'On sale', href: withoutFilter(basePath, flat, 'on_sale') });
   if (filters.inStock) chips.push({ label: 'In stock', href: withoutFilter(basePath, flat, 'in_stock') });
 
-  const topCats = categories.filter((c) => c.parent === 0);
+  // ---- Faceted counts for the sidebar ----
+  // The stored term/category `count` is global and counts $0-price
+  // products, so it can promise products the grid cannot show. When the
+  // facet fetch succeeded, replace it with the faceted count (0 when the
+  // term/category has no matching product in the current context). The
+  // override is applied to copies only: the shared attributes/categories
+  // (also used by the sitemap's >= 10 brand rule) keep their stored
+  // counts. When the facet fetch failed, the stored counts stand.
+  const facetAttributes = facets.ok
+    ? attributes.map((attr) => ({
+        ...attr,
+        terms: attr.terms.map((t) => ({
+          ...t,
+          count: facets.attributeCounts.get(attr.taxonomy)?.get(t.id) ?? 0,
+        })),
+      }))
+    : attributes;
+  const facetCategories = facets.ok
+    ? categories.map((c) => ({ ...c, count: facets.categoryCounts.get(c.id) ?? 0 }))
+    : categories;
+
+  const topCats = facetCategories.filter((c) => c.parent === 0);
   const from = total === 0 ? 0 : (page - 1) * perPage + 1;
   const to = Math.min(page * perPage, total);
 
@@ -358,9 +387,9 @@ export default async function CatalogPage({
         from={from}
         to={to}
         params={flat}
-        categories={categories}
+        categories={facetCategories}
         topCats={topCats}
-        attributes={attributes}
+        attributes={facetAttributes}
         chips={chips}
         search={search || null}
         selectedCategoryIds={categoryIds}

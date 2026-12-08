@@ -533,6 +533,165 @@ export async function getCatalogProductsFeaturedFirst(f: CatalogFilters): Promis
   return { products: [...featuredOnPage, ...rest], total, totalPages };
 }
 
+/* ---------------- Faceted filter counts ---------------- */
+
+/**
+ * The sidebar counts come from the Store API's stored term/category
+ * `count`, which is WRONG in two ways:
+ *   1. It counts published products regardless of price, so a brand
+ *      whose products are all $0 (unpriced) shows e.g. 5 while the
+ *      grid - which always floors min_price at 1 - shows 0. (14 brands
+ *      were affected: Benefit, Clinique, ILIA, MAC, Urban Decay, ...).
+ *   2. It is global, not scoped to the other active filters: with
+ *      category=Perfumes & Colognes selected, Adagio - Black showed 1
+ *      (its only product is a blow dryer, in Hair Styling Tools) while
+ *      the grid correctly showed 0.
+ * The fix is to count the actual grid-eligible products (published,
+ * priced > $0 - the Store API returns published only, and min_price=1
+ * floors the price, exactly like the grid) scoped to the other active
+ * filters, i.e. standard faceted counts. The Store API has no faceted
+ * count endpoint (the terms endpoint ignores a ?category= param), so
+ * the counts are computed from a bulk product fetch: _fields keeps each
+ * product to id + categories + attributes, and the pages are fetched in
+ * parallel and cached for 5 minutes like the rest of the catalog.
+ * If the bulk fetch fails, the caller falls back to the stored counts
+ * (ok=false) so the catalog still renders.
+ */
+
+/** Lightweight product shape for facet counting (via _fields). */
+interface FacetProduct {
+  id: number;
+  categories: { id: number }[];
+  attributes: { taxonomy: string; terms: { id: number }[] }[];
+}
+
+/** Store API params for one facet base set, mirroring the grid's
+ * restrictions exactly (min_price floored at 1, published-only via the
+ * Store API). `includeCategory` / `includeAttributes` choose which of
+ * the two filter kinds the base respects. */
+function facetParams(
+  f: CatalogFilters,
+  opts: { includeCategory: boolean; includeAttributes: boolean }
+): Record<string, string | number | undefined> {
+  const params: Record<string, string | number | undefined> = {};
+  if (opts.includeCategory && f.categoryIds.length) params.category = f.categoryIds.join(',');
+  if (f.search) params.search = f.search;
+  // Same floor as the grid: listings never show unpriced ($0) products.
+  params.min_price = f.minPrice !== undefined ? Math.max(f.minPrice, 1) : 1;
+  if (f.maxPrice !== undefined) params.max_price = f.maxPrice;
+  if (f.rating) params.rating = f.rating;
+  if (f.onSale) params.on_sale = 'true';
+  if (f.inStock) params.stock_status = 'instock';
+  if (opts.includeAttributes) {
+    f.attributes.forEach((attr, i) => {
+      params[`attributes[${i}][attribute]`] = attr.taxonomy;
+      params[`attributes[${i}][term_id]`] = attr.termIds.join(',');
+    });
+    if (f.attributes.length) params.attribute_relation = 'and';
+  }
+  return params;
+}
+
+/** Fetch EVERY product matching `params` (all pages), keeping only the
+ * fields facet counting needs. Pages after the first are fetched in
+ * parallel in small batches so a 3,000-product base set costs roughly
+ * one round trip, not thirty. */
+async function getAllFacetProducts(
+  params: Record<string, string | number | undefined>
+): Promise<FacetProduct[]> {
+  const base = { ...params, per_page: 100, _fields: 'id,attributes,categories' };
+  const first = await wooGetPaged<FacetProduct[]>('/products', { ...base, page: 1 });
+  const all = [...first.data];
+  const totalPages = first.totalPages;
+  const BATCH = 8;
+  for (let start = 2; start <= totalPages; start += BATCH) {
+    const batch = await Promise.all(
+      Array.from({ length: Math.min(BATCH, totalPages - start + 1) }, (_, i) =>
+        wooGetPaged<FacetProduct[]>('/products', { ...base, page: start + i }).then((r) => r.data)
+      )
+    );
+    for (const page of batch) all.push(...page);
+  }
+  return all;
+}
+
+/** Does a facet product match every attribute filter in `filters`?
+ * Mirrors the Store API: within one attribute, any of the term ids
+ * matches (OR); across attributes, all must match (AND). A product
+ * with no value for an attribute never matches that attribute. */
+function matchesAttributes(
+  p: FacetProduct,
+  filters: { taxonomy: string; termIds: number[] }[]
+): boolean {
+  return filters.every((a) => {
+    const entry = p.attributes.find((x) => x.taxonomy === a.taxonomy);
+    return entry?.terms.some((t) => a.termIds.includes(t.id)) ?? false;
+  });
+}
+
+export interface CatalogFacetCounts {
+  /** Per attribute taxonomy, per term id -> products matching all active
+   * filters except that attribute's own selection. */
+  attributeCounts: Map<string, Map<number, number>>;
+  /** Per category id -> products matching all active filters except the
+   * category filter. */
+  categoryCounts: Map<number, number>;
+  /** False when the facet fetch failed; the caller falls back to the
+   * stored term/category counts so the catalog still renders. */
+  ok: boolean;
+}
+
+export async function getCatalogFacetCounts(
+  f: CatalogFilters,
+  attributes: CatalogAttribute[]
+): Promise<CatalogFacetCounts> {
+  const empty: CatalogFacetCounts = { attributeCounts: new Map(), categoryCounts: new Map(), ok: false };
+  try {
+    // Attribute base: every active filter EXCEPT the attribute filters.
+    // Category base: every active filter EXCEPT the category filter.
+    // When no category/attribute filter is active the two bases are the
+    // same set, so fetch it once.
+    const attrParams = facetParams(f, { includeCategory: true, includeAttributes: false });
+    const catParams = facetParams(f, { includeCategory: false, includeAttributes: true });
+    const sameBase = JSON.stringify(attrParams) === JSON.stringify(catParams);
+    const attrBase = await getAllFacetProducts(attrParams);
+    const catBase = sameBase ? attrBase : await getAllFacetProducts(catParams);
+
+    // Attribute counts, faceted: for attribute T, count the attribute-base
+    // products that match every OTHER attribute's active selection,
+    // grouped by T's terms. (The base excludes all attribute filters,
+    // so the other attributes are re-applied here in memory.)
+    const attributeCounts = new Map<string, Map<number, number>>();
+    for (const attr of attributes) {
+      const others = f.attributes.filter((a) => a.taxonomy !== attr.taxonomy);
+      const counts = new Map<number, number>();
+      for (const p of attrBase) {
+        if (!matchesAttributes(p, others)) continue;
+        const entry = p.attributes.find((a) => a.taxonomy === attr.taxonomy);
+        for (const term of entry?.terms ?? []) {
+          counts.set(term.id, (counts.get(term.id) ?? 0) + 1);
+        }
+      }
+      attributeCounts.set(attr.taxonomy, counts);
+    }
+
+    // Category counts, faceted: count the category-base products by
+    // category. (The base excludes the category filter, so every
+    // category's count is within the other active filters. A product in
+    // several categories counts toward each, like the stored count.)
+    const categoryCounts = new Map<number, number>();
+    for (const p of catBase) {
+      for (const c of p.categories) {
+        categoryCounts.set(c.id, (categoryCounts.get(c.id) ?? 0) + 1);
+      }
+    }
+
+    return { attributeCounts, categoryCounts, ok: true };
+  } catch {
+    return empty;
+  }
+}
+
 /** All product attributes that actually have terms (e.g. Brand, Gender). */
 export async function getProductAttributes(): Promise<CatalogAttribute[]> {
   const attrs = await wooGet<{ id: number; name: string; taxonomy: string }[]>('/products/attributes');
