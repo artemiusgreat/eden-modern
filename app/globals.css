@@ -163,8 +163,8 @@ html:not([data-theme='dark']) main {
    over product photos the backdrop blur (on the card button) frosts the
    image behind them. Dark mode keeps the pale gold gradient with dark text. */
 html:not([data-theme='dark']) {
-  --gold-btn-bg: rgba(18, 27, 46, 0.72);
-  --gold-btn-bg-hover: rgba(18, 27, 46, 0.85);
+  --gold-btn-bg: #121b2eEE;
+  --gold-btn-bg-hover: #121b2eCC;
   --gold-btn-text: #ffffff;
   --gold-btn-border: #202e4d;
   --gold-btn-border-hover: #202e4d;
