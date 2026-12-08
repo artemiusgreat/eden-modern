@@ -45,7 +45,7 @@ interface MenuEntry {
 const MENU: MenuEntry[] = [
   {
     name: 'Fragrances',
-    href: '/catalog?category=perfumes-colognes',
+    href: '/product-category/perfumes-colognes',
     groups: [
       {
         label: null,
@@ -54,7 +54,7 @@ const MENU: MenuEntry[] = [
           { name: 'Perfumes for men', href: '/catalog?category=perfumes-colognes&pa_gender=men' },
           { name: 'Perfumes for women', href: '/catalog?category=perfumes-colognes&pa_gender=women' },
           { name: 'Unisex', href: '/catalog?category=perfumes-colognes&pa_gender=unisex' },
-          { name: 'Home Fragrances', href: '/catalog?category=home-fragrances' },
+          { name: 'Home Fragrances', href: '/product-category/home-fragrances' },
           { name: 'Shop all fragrances', href: '/catalog?category=89,92', highlight: true },
         ],
       },
@@ -62,24 +62,24 @@ const MENU: MenuEntry[] = [
   },
   {
     name: 'Skincare',
-    href: '/catalog?category=skin-care-cosmetics',
+    href: '/product-category/skin-care-cosmetics',
     groups: [
       {
         label: 'Face',
         links: [
-          { name: 'All Skincare', href: '/catalog?category=skin-care-cosmetics' },
-          { name: 'Facial Cleansers', href: '/catalog?category=facial-cleansers' },
-          { name: 'Eye Creams', href: '/catalog?category=eye-creams' },
-          { name: 'Masks & Peels', href: '/catalog?category=skin-care-masks-peels' },
-          { name: 'Lip Treatments', href: '/catalog?category=lip-balms-treatments' },
+          { name: 'All Skincare', href: '/product-category/skin-care-cosmetics' },
+          { name: 'Facial Cleansers', href: '/product-category/facial-cleansers' },
+          { name: 'Eye Creams', href: '/product-category/eye-creams' },
+          { name: 'Masks & Peels', href: '/product-category/skin-care-masks-peels' },
+          { name: 'Lip Treatments', href: '/product-category/lip-balms-treatments' },
         ],
       },
       {
         label: 'Body',
         links: [
-          { name: 'Bath & Body', href: '/catalog?category=bath-body' },
-          { name: 'Lotions & Moisturizers', href: '/catalog?category=lotions-moisturizers' },
-          { name: 'Shop all skincare', href: '/catalog?category=skin-care-cosmetics', highlight: true },
+          { name: 'Bath & Body', href: '/product-category/bath-body' },
+          { name: 'Lotions & Moisturizers', href: '/product-category/lotions-moisturizers' },
+          { name: 'Shop all skincare', href: '/product-category/skin-care-cosmetics', highlight: true },
         ],
       },
     ],

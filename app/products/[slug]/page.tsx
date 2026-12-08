@@ -76,7 +76,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       ? [
           {
             label: product.categories[0].name,
-            href: `/catalog?category=${product.categories[0].slug}`,
+            href: `/product-category/${product.categories[0].slug}`,
           },
         ]
       : []),
