@@ -33,11 +33,26 @@ const nextConfig = {
       // Legacy WooCommerce endpoints -> headless equivalents (301).
       { source: '/my-account/:path*', destination: '/account', permanent: true },
       { source: '/shop/:path*', destination: '/catalog', permanent: true },
-      // Single-segment /product-category/<slug> URLs are real landing pages
-      // (app/product-category/[slug]/page.tsx) - no redirect. Multi-segment
-      // hierarchical legacy URLs fall through to
-      // app/product-category/[[...path]]/page.tsx, which resolves the deepest
-      // valid slug from the path and redirects to that category page.
+      // Pretty collection / brand URLs redirect to the catalog with a
+      // query string (301). The catalog page (CatalogPage) derives the
+      // title, description and canonical from those query params, so
+      // the filtered views keep their SEO titles and still rank - the
+      // pretty URL itself is only a shortcut, not a page. Specific
+      // collection names come first: /collections/sale must not match
+      // the :slug rule below (there is no category called "sale").
+      { source: '/collections/sale', destination: '/catalog?on_sale=1', permanent: true },
+      { source: '/collections/bestsellers', destination: '/catalog?orderby=popularity', permanent: true },
+      { source: '/collections/gifts-under-50', destination: '/catalog?max_price=50', permanent: true },
+      { source: '/collections/:slug/:gender', destination: '/catalog?category=:slug&pa_gender=:gender', permanent: true },
+      { source: '/collections/:slug', destination: '/catalog?category=:slug', permanent: true },
+      { source: '/brands/:slug', destination: '/catalog?pa_brand=:slug', permanent: true },
+      { source: '/product-category/:slug/:gender', destination: '/catalog?category=:slug&pa_gender=:gender', permanent: true },
+      { source: '/product-category/:slug', destination: '/catalog?category=:slug', permanent: true },
+      // Single-segment /product-category/<slug> URLs are handled by the
+      // redirect above. Multi-segment hierarchical legacy URLs fall
+      // through to app/product-category/[[...path]]/page.tsx, which
+      // resolves the deepest valid slug from the path and redirects to
+      // the catalog with that category.
       // Legacy WP blog taxonomy archives -> magazine (301).
       { source: '/category/:slug', destination: '/magazine/:slug', permanent: true },
       { source: '/tag/:slug', destination: '/magazine/:slug', permanent: true },
