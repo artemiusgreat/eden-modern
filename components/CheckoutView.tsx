@@ -52,27 +52,37 @@ const PAYMENT_LABELS: Record<string, string> = {
 /**
  * Stripe Payment Element appearance, per theme. The Element lives in a
  * Stripe iframe the site's CSS cannot reach, so its look comes only from
- * these variables. In light mode the payment-method rows match the Pay
- * button: the Pay button is rgba(20,20,20,0.72) over the white summary
- * card, which renders as solid #565656, so the rows use that solid
- * grey (white text, 2px radius). In dark mode they keep the night navy
- * that matches the dark surface. The frosted glass + blur of the site
- * button cannot be reproduced inside Stripe's iframe, so the solid
- * grey is the closest equivalent - and the background must be solid,
- * not translucent: a translucent value would composite over the light
- * page behind the iframe and wash out.
+ * these variables. In light mode the payment-method rows match the
+ * standard dark button (ink #161e2e, white text, 2px radius) and sit
+ * flat with no box shadow, like the site's own buttons; in dark mode
+ * they keep the night navy that matches the dark surface, with Stripe's
+ * default tab shadow. The frosted glass + blur of the site button
+ * cannot be reproduced inside Stripe's iframe, so the solid ink is the
+ * closest equivalent - and the background must be solid, not
+ * translucent: a translucent value would composite over the light page
+ * behind the iframe and wash out.
  */
 function stripeAppearance(theme: 'light' | 'dark') {
   return {
     theme: 'night' as const,
     variables: {
       colorPrimary: '#c9a35f',
-      colorBackground: theme === 'dark' ? '#121b2e' : '#565656',
+      colorBackground: theme === 'dark' ? '#121b2e' : '#161e2e',
       colorText: theme === 'dark' ? '#f2f2f2' : '#ffffff',
       colorDanger: '#e0655f',
       fontFamily: 'Inter, system-ui, sans-serif',
       borderRadius: theme === 'dark' ? '3px' : '2px',
     },
+    // Light mode only: strip the tab shadow so the rows sit flat.
+    ...(theme === 'light'
+      ? {
+          rules: {
+            '.Tab': { boxShadow: 'none' },
+            '.Tab--selected': { boxShadow: 'none' },
+            '.AccordionItem': { boxShadow: 'none' },
+          },
+        }
+      : {}),
   };
 }
 
