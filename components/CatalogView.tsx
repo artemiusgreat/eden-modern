@@ -47,10 +47,6 @@ interface Props {
   heroTitle?: string;
   heroCaption?: string;
   heroCrumbs?: HeroCrumb[];
-  /** Show the full hero band (title + caption). The plain catalog
-      keeps just the breadcrumb strip; the pretty brand/category
-      routes show their name as the page heading. */
-  heroFull?: boolean;
 }
 
 export default function CatalogView(props: Props) {
@@ -81,7 +77,6 @@ export default function CatalogView(props: Props) {
     heroTitle = 'Our Catalog',
     heroCaption = 'Every piece, in one place - filter by what matters to you.',
     heroCrumbs,
-    heroFull = false,
   } = props;
 
   return (
@@ -95,7 +90,6 @@ export default function CatalogView(props: Props) {
         }
         title={heroTitle}
         caption={heroCaption}
-        full={heroFull}
       />
 
       <MDBContainer className={styles.wrap}>

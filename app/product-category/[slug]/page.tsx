@@ -56,7 +56,6 @@ export default async function CategoryPage({
         { label: 'Catalog', href: '/catalog' },
         { label: category.name },
       ]}
-      heroFull
     />
   );
 }

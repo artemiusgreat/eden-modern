@@ -44,9 +44,6 @@ interface CatalogPageProps {
   heroTitle: string;
   heroCaption: string;
   heroCrumbs: HeroCrumb[];
-  /** Show the full hero band (title + caption). The plain catalog
-      keeps just the breadcrumb strip. */
-  heroFull?: boolean;
 }
 
 type OrderbyKey = (typeof ORDERBYS)[number];
@@ -135,7 +132,6 @@ export default async function CatalogPage({
   heroTitle,
   heroCaption,
   heroCrumbs,
-  heroFull = false,
 }: CatalogPageProps) {
   const sp = searchParams;
 
@@ -331,7 +327,6 @@ export default async function CatalogPage({
         heroTitle={heroTitle}
         heroCaption={heroCaption}
         heroCrumbs={heroCrumbs}
-        heroFull={heroFull}
       />
     </Suspense>
   );

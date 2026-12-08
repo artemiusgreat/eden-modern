@@ -56,7 +56,6 @@ export default async function BrandPage({
         { label: 'Catalog', href: '/catalog' },
         { label: brand.name },
       ]}
-      heroFull
     />
   );
 }
