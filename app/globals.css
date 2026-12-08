@@ -157,17 +157,29 @@ html:not([data-theme='dark']) main {
 }
 /* Light mode only: primary buttons use a dark smoked frosted-glass
    effect instead of the gold gradient, with crisp white text. The
-   background is a translucent dark (rgba(20,20,20,0.72)) with a
-   subtle light rim, so the buttons stand out cleanly against white
-   card backgrounds without looking flat or heavy; over product
-   photos the backdrop blur (on the card button) frosts the image
-   behind them. Dark mode keeps the pale gold gradient with dark text. */
+   background is the night navy #121b2e kept semi-transparent
+   (rgba(18,27,46,0.72)) with a #202e4d rim, so the buttons stand out
+   cleanly against white card backgrounds without looking flat or heavy;
+   over product photos the backdrop blur (on the card button) frosts the
+   image behind them. Dark mode keeps the pale gold gradient with dark text. */
 html:not([data-theme='dark']) {
-  --gold-btn-bg: rgba(20, 20, 20, 0.72);
-  --gold-btn-bg-hover: rgba(20, 20, 20, 0.85);
+  --gold-btn-bg: rgba(18, 27, 46, 0.72);
+  --gold-btn-bg-hover: rgba(18, 27, 46, 0.85);
   --gold-btn-text: #ffffff;
-  --gold-btn-border: rgba(255, 255, 255, 0.28);
-  --gold-btn-border-hover: rgba(255, 255, 255, 0.35);
+  --gold-btn-border: #202e4d;
+  --gold-btn-border-hover: #202e4d;
+}
+
+/* Light mode only: the standard dark buttons that otherwise set
+   border: none/0 get the #202e4d rim (via the border token). Buttons
+   that already use var(--gold-btn-border) pick it up from the token. */
+html:not([data-theme='dark']) .btn-gold.btn-gold,
+html:not([data-theme='dark']) .newsletter-shell button,
+html:not([data-theme='dark']) .prose-wp button,
+html:not([data-theme='dark']) .prose-wp .wp-block-button__link,
+html:not([data-theme='dark']) .prose-wp .add_to_cart_button,
+html:not([data-theme='dark']) .prose-wp .single_add_to_cart_button {
+  border: 1px solid var(--gold-btn-border);
 }
 
 .font-serif,

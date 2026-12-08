@@ -487,12 +487,12 @@ html:not([data-theme='dark']) .ghostBtn:focus {
 }
 
 /* Light mode: the thank-you "Continue shopping" button looks like the
-   standard dark button (frosted dark glass, white text, no border)
-   instead of the transparent ghost style. It is deliberately NOT in the
-   transparent lists above. */
+   standard dark button (frosted dark glass, white text) with the
+   #202e4d rim instead of the transparent ghost style. It is
+   deliberately NOT in the transparent lists above. */
 html:not([data-theme='dark']) .goldBtn {
   background: var(--gold-btn-bg);
-  border: none;
+  border: 1px solid var(--gold-btn-border);
   color: var(--gold-btn-text);
   text-decoration: none;
   box-shadow: none;
@@ -527,7 +527,7 @@ html:not([data-theme='dark']) .calcBtn:hover:not(:disabled) {
    .cartBtn in AddToCartButton.module.css). */
 html:not([data-theme='dark']) main .placeBtn.placeBtn.placeBtn {
   background: var(--gold-btn-bg);
-  border: none;
+  border: 1px solid var(--gold-btn-border);
   color: var(--gold-btn-text);
   --mdb-btn-color: var(--gold-btn-text);
   --mdb-btn-hover-color: var(--gold-btn-text);
