@@ -36,10 +36,11 @@ export async function generateMetadata({
   ]);
   if (!category || !genderTerm) return { title: 'Category not found' };
   const title = displayTitle(category.name, genderTerm.name);
-  // Canonical: page 1 is the bare nested URL, page 2+ self-canonicalizes
-  // (same rule as the catalog and category pages).
+  // This route stays for compatibility, but the canonical collection URL
+  // is /collections/<slug>/<gender>. Page 1 is the bare nested URL,
+  // page 2+ self-canonicalizes (same rule as the catalog page).
   const page = Math.max(1, parseInt(pageParam ?? '1', 10) || 1);
-  const base = `/product-category/${slug}/${genderTerm.slug}`;
+  const base = `/collections/${slug}/${genderTerm.slug}`;
   const canonical = page > 1 ? `${base}?page=${page}` : base;
   return {
     title,

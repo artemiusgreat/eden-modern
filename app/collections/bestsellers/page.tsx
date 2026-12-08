@@ -12,7 +12,7 @@ export async function generateMetadata({
   // Canonical: page 1 is the bare URL, page 2+ self-canonicalizes
   // (same rule as the catalog and category pages).
   const page = Math.max(1, parseInt(pageParam ?? '1', 10) || 1);
-  const canonical = page > 1 ? `/bestsellers?page=${page}` : '/bestsellers';
+  const canonical = page > 1 ? `/collections/bestsellers?page=${page}` : '/collections/bestsellers';
   return {
     title: 'Best Sellers',
     description: 'Our most-loved scents, ranked by popularity.',
@@ -29,7 +29,7 @@ export default async function BestSellersPage({
   return (
     <CatalogPage
       searchParams={sp}
-      basePath="/bestsellers"
+      basePath="/collections/bestsellers"
       presetOrderby="popularity"
       heroTitle="Best Sellers"
       heroCaption="Our most-loved scents, ranked by popularity."

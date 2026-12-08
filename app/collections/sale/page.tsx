@@ -12,7 +12,7 @@ export async function generateMetadata({
   // Canonical: page 1 is the bare URL, page 2+ self-canonicalizes
   // (same rule as the catalog and category pages).
   const page = Math.max(1, parseInt(pageParam ?? '1', 10) || 1);
-  const canonical = page > 1 ? `/sale?page=${page}` : '/sale';
+  const canonical = page > 1 ? `/collections/sale?page=${page}` : '/collections/sale';
   return {
     title: 'On Sale',
     description: 'Discounted scents and skincare, while they last.',
@@ -29,7 +29,7 @@ export default async function SalePage({
   return (
     <CatalogPage
       searchParams={sp}
-      basePath="/sale"
+      basePath="/collections/sale"
       presetOnSale
       heroTitle="On Sale"
       heroCaption="Discounted scents and skincare, while they last."

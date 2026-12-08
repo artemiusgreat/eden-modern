@@ -19,9 +19,9 @@ import CatalogView, { type ActiveChip } from '@/components/CatalogView';
  * them into the catalog page.
  *
  * - `basePath` is the URL the catalog lives at: '/catalog' for the
- *   plain catalog, '/product-category/<slug>' and '/brands/<slug>'
- *   for the pretty routes. All filter / sort / pagination links are
- *   built on it, so interacting with the catalog stays on the route.
+ *   plain catalog, '/collections/<slug>' and '/brands/<slug>' for the
+ *   pretty routes. All filter / sort / pagination links are built on
+ *   it, so interacting with the catalog stays on the route.
  * - `presetCategoryIds` / `presetBrandSlug` pin the route's filter:
  *   the category or brand the URL itself stands for. It is merged
  *   into the effective filters, shown selected in the sidebar, and

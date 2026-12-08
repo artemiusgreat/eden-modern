@@ -127,7 +127,7 @@ export default function ProductView({
             ? [
               {
                 label: product.categories[0].name,
-                href: `/product-category/${product.categories[0].slug}`,
+                href: `/collections/${product.categories[0].slug}`,
               },
             ]
             : []),

@@ -40,9 +40,24 @@ export async function generateMetadata({
       title = `${cat.name} | Catalog`;
       const catDesc = stripHtml(cat.description || '').slice(0, 160);
       if (catDesc) description = catDesc;
-      // A single-category filter is the same page as the pretty
-      // category route, so it canonicalizes to it.
-      canonical = `/product-category/${cat.slug}${pageQs}`;
+      // A single-category filter is the same page as the canonical
+      // collection route, so it canonicalizes to it. A category +
+      // gender filter canonicalizes to the nested collection route.
+      const genderParam = (first(sp.pa_gender) ?? '')
+        .split(',')
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean);
+      if (genderParam.length === 1) {
+        const genderAttr = attributes.find((a) => a.taxonomy === 'pa_gender');
+        const genderTerm = genderAttr?.terms.find((t) => t.slug.toLowerCase() === genderParam[0]);
+        if (genderTerm) {
+          canonical = `/collections/${cat.slug}/${genderTerm.slug}${pageQs}`;
+        } else {
+          canonical = `/collections/${cat.slug}${pageQs}`;
+        }
+      } else {
+        canonical = `/collections/${cat.slug}${pageQs}`;
+      }
     }
   } else if (brandParam.length === 1) {
     const brandAttr = attributes.find((a) => a.taxonomy === 'pa_brand');

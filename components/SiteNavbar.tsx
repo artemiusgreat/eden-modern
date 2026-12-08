@@ -45,41 +45,41 @@ interface MenuEntry {
 const MENU: MenuEntry[] = [
   {
     name: 'Fragrances',
-    href: '/product-category/perfumes-colognes',
+    href: '/collections/perfumes-colognes',
     groups: [
       {
         label: null,
         links: [
-          { name: 'Perfumes for kids', href: '/product-category/perfumes-colognes/kids' },
-          { name: 'Perfumes for men', href: '/product-category/perfumes-colognes/men' },
-          { name: 'Perfumes for women', href: '/product-category/perfumes-colognes/women' },
-          { name: 'Unisex', href: '/product-category/perfumes-colognes/unisex' },
-          { name: 'Home Fragrances', href: '/product-category/home-fragrances' },
-          { name: 'Shop all fragrances', href: '/product-category/perfumes-colognes', highlight: true },
+          { name: 'Perfumes for kids', href: '/collections/perfumes-colognes/kids' },
+          { name: 'Perfumes for men', href: '/collections/perfumes-colognes/men' },
+          { name: 'Perfumes for women', href: '/collections/perfumes-colognes/women' },
+          { name: 'Unisex', href: '/collections/perfumes-colognes/unisex' },
+          { name: 'Home Fragrances', href: '/collections/home-fragrances' },
+          { name: 'Shop all fragrances', href: '/collections/perfumes-colognes', highlight: true },
         ],
       },
     ],
   },
   {
     name: 'Skincare',
-    href: '/product-category/skin-care-cosmetics',
+    href: '/collections/skin-care-cosmetics',
     groups: [
       {
         label: 'Face',
         links: [
-          { name: 'All Skincare', href: '/product-category/skin-care-cosmetics' },
-          { name: 'Facial Cleansers', href: '/product-category/facial-cleansers' },
-          { name: 'Eye Creams', href: '/product-category/eye-creams' },
-          { name: 'Masks & Peels', href: '/product-category/skin-care-masks-peels' },
-          { name: 'Lip Treatments', href: '/product-category/lip-balms-treatments' },
+          { name: 'All Skincare', href: '/collections/skin-care-cosmetics' },
+          { name: 'Facial Cleansers', href: '/collections/facial-cleansers' },
+          { name: 'Eye Creams', href: '/collections/eye-creams' },
+          { name: 'Masks & Peels', href: '/collections/skin-care-masks-peels' },
+          { name: 'Lip Treatments', href: '/collections/lip-balms-treatments' },
         ],
       },
       {
         label: 'Body',
         links: [
-          { name: 'Bath & Body', href: '/product-category/bath-body' },
-          { name: 'Lotions & Moisturizers', href: '/product-category/lotions-moisturizers' },
-          { name: 'Shop all skincare', href: '/product-category/skin-care-cosmetics', highlight: true },
+          { name: 'Bath & Body', href: '/collections/bath-body' },
+          { name: 'Lotions & Moisturizers', href: '/collections/lotions-moisturizers' },
+          { name: 'Shop all skincare', href: '/collections/skin-care-cosmetics', highlight: true },
         ],
       },
     ],

@@ -40,10 +40,10 @@ const BRANDS = [
    WooCommerce attribute terms (917 / 1,383 products), and max_price=50 is
    a supported catalog filter. Images reuse existing local assets. */
 const COLLECTIONS = [
-  { name: 'Best Sellers', image: '/images/ambient-perfume.jpg', href: '/bestsellers', sub: 'Our most-loved scents' },
-  { name: 'Fragrances for men', image: '/images/categories/men-perfumes.jpg', href: '/product-category/perfumes-colognes/men', sub: 'Woody · Spicy · Fresh' },
-  { name: 'Fragrances for women', image: '/images/categories/women-perfumes.jpg', href: '/product-category/perfumes-colognes/women', sub: 'Floral · Fruity · Musky' },
-  { name: 'Gifts under $50', image: '/images/categories/presents.jpg', href: '/gifts-under-50', sub: 'Thoughtful gifts · Under $50' },
+  { name: 'Best Sellers', image: '/images/ambient-perfume.jpg', href: '/collections/bestsellers', sub: 'Our most-loved scents' },
+  { name: 'Fragrances for men', image: '/images/categories/men-perfumes.jpg', href: '/collections/perfumes-colognes/men', sub: 'Woody · Spicy · Fresh' },
+  { name: 'Fragrances for women', image: '/images/categories/women-perfumes.jpg', href: '/collections/perfumes-colognes/women', sub: 'Floral · Fruity · Musky' },
+  { name: 'Gifts under $50', image: '/images/categories/presents.jpg', href: '/collections/gifts-under-50', sub: 'Thoughtful gifts · Under $50' },
 ];
 
 function NewsletterCta() {
@@ -184,7 +184,7 @@ export default function HomeView({
               <b className={styles.strong}>100% authentic</b> perfumes from the brands you already love. <br /><b className={styles.strong}>Discounts</b> up to 50% automatically applied. 
               </p>
               <div className={styles.heroCtas}>
-                <Link href="/bestsellers" className={styles.heroBtn}>
+                <Link href="/collections/bestsellers" className={styles.heroBtn}>
                   Bestsellers <MDBIcon fas icon="arrow-right" className="ms-3" />
                 </Link>
                 <Link href="/product-finder" className={styles.heroLink}>
