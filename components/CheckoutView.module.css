@@ -309,6 +309,10 @@
   color: var(--ink);
   white-space: nowrap;
   font-size: 0.95rem;
+  /* Do not stretch to the full row height (the flex default): the stretched
+     price box covers the Remove button below it on narrow screens and
+     intercepts its taps. Pin it to the top so it only occupies its own line. */
+  align-self: flex-start;
 }
 .totals {
   margin: 1rem 0 0;
