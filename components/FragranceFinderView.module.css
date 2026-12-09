@@ -51,7 +51,6 @@
   outline: none;
   border-color: var(--gold-soft);
 }
-
 html:not([data-theme='dark']) .searchInput.searchInput {
   background: #ffffff;
   color: #202a3d;
@@ -59,6 +58,17 @@ html:not([data-theme='dark']) .searchInput.searchInput {
 }
 html:not([data-theme='dark']) .searchInput.searchInput::placeholder {
   color: #6a7892;
+}
+/* Standard inline validation (see lib/validation.ts): invalid field gets
+   the red border, the message sits under the field. */
+.searchInput.searchInput[aria-invalid="true"] {
+  border-color: #e0655f;
+}
+.fieldError {
+  flex: 1 1 100%;
+  color: #e8a0a0;
+  font-size: 0.82rem;
+  margin: 0.1rem 0 0;
 }
 .searchBtn.searchBtn {
   text-transform: none;

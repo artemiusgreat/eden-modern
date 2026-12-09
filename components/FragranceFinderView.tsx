@@ -29,10 +29,22 @@ export default function FragranceFinderView() {
   const [mode, setMode] = useState<string>('llm');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [error, setError] = useState('');
+  const [queryError, setQueryError] = useState('');
 
   async function runSearch(q: string) {
     const text = q.trim();
-    if (text.length < 3 || loading) return;
+    if (loading) return;
+    // Standard inline validation (lib/validation.ts): never fail silently -
+    // flag the field and put the message under it.
+    if (!text) {
+      setQueryError('Please describe what you are looking for.');
+      return;
+    }
+    if (text.length < 3) {
+      setQueryError('Please add a little more detail so we can match you.');
+      return;
+    }
+    setQueryError('');
     setLoading(true);
     setError('');
     try {
@@ -78,6 +90,7 @@ export default function FragranceFinderView() {
           </p>
           <form
             className={styles.searchForm}
+            noValidate
             onSubmit={(e) => {
               e.preventDefault();
               runSearch(query);
@@ -91,10 +104,12 @@ export default function FragranceFinderView() {
               onChange={(e) => setQuery(e.target.value)}
               maxLength={300}
               aria-label="Describe what you are looking for"
+              aria-invalid={!!queryError}
             />
             <MDBBtn type="submit" color="dark" className={styles.searchBtn} disabled={loading}>
               {loading ? <MDBSpinner size="sm" role="status" /> : 'Find'}
             </MDBBtn>
+            {queryError && <p className={styles.fieldError}>{queryError}</p>}
           </form>
           <div className={styles.chips}>
             {EXAMPLES.map((ex) => (
