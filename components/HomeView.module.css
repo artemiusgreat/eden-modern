@@ -744,6 +744,23 @@ html:not([data-theme='dark']) .ctaBand {
 .ctaBand :global(.newsletter-shell) input::placeholder {
   color: var(--faint);
 }
+/* Autofill on the band's email field, same pattern as the account and
+   checkout forms: theme text in the main rule, and the paint-over
+   shadow standalone with !important - the CSS compiler drops the
+   prefixed shadow from a shared block, and the MDB stylesheet's
+   global white autofill shadow is itself !important. */
+.ctaBand :global(.newsletter-shell) input:-webkit-autofill,
+.ctaBand :global(.newsletter-shell) input:-webkit-autofill:hover,
+.ctaBand :global(.newsletter-shell) input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  transition: background-color 5000s ease-in-out 0s;
+}
+.ctaBand :global(.newsletter-shell) input:-webkit-autofill,
+.ctaBand :global(.newsletter-shell) input:-webkit-autofill:hover,
+.ctaBand :global(.newsletter-shell) input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important;
+}
 .ctaBand :global(.newsletter-shell) button {
   background: var(--gold-btn-bg);
   color: var(--gold-btn-text);
