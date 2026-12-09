@@ -49,17 +49,42 @@ html:not([data-theme='dark']) .field textarea::placeholder {
   border-color: var(--gold);
 }
 
-/* Chrome paints autofilled fields with its own background; paint over it
-   with an inset shadow in the field's white background so the dark text
-   stays readable. */
+/* Chrome paints autofilled fields with its own pale background. Dark
+   theme: paint over it with the theme background (standalone prefixed
+   shadow below) and keep the theme text color. Light theme: dark text
+   on Chrome's pale paint is readable as-is - no shadow there (it read
+   as an unneeded inset shadow). The long transition delays Chrome's
+   own background-color change. */
 .field input:-webkit-autofill,
 .field input:-webkit-autofill:hover,
 .field input:-webkit-autofill:focus,
 .field textarea:-webkit-autofill,
 .field textarea:-webkit-autofill:hover,
 .field textarea:-webkit-autofill:focus {
-  -webkit-text-fill-color: #202a3d;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
   transition: background-color 5000s ease-in-out 0s;
+}
+html:not([data-theme='dark']) .field input:-webkit-autofill,
+html:not([data-theme='dark']) .field input:-webkit-autofill:hover,
+html:not([data-theme='dark']) .field input:-webkit-autofill:focus,
+html:not([data-theme='dark']) .field textarea:-webkit-autofill,
+html:not([data-theme='dark']) .field textarea:-webkit-autofill:hover,
+html:not([data-theme='dark']) .field textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: #202a3d;
+}
+/* The prefixed shadow gets its own rule on purpose (same as the account
+   forms): in a shared block the CSS compiler merges -webkit-box-shadow
+   into the unprefixed box-shadow and drops the prefixed one - and
+   Chrome only honors the prefixed shadow on autofilled fields. Dark
+   theme only: in light mode the shadow is unwanted (see above). */
+html[data-theme='dark'] .field input:-webkit-autofill,
+html[data-theme='dark'] .field input:-webkit-autofill:hover,
+html[data-theme='dark'] .field input:-webkit-autofill:focus,
+html[data-theme='dark'] .field textarea:-webkit-autofill,
+html[data-theme='dark'] .field textarea:-webkit-autofill:hover,
+html[data-theme='dark'] .field textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
 }
 
 .field input[aria-invalid="true"],
