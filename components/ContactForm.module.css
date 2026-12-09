@@ -59,8 +59,6 @@ html:not([data-theme='dark']) .field textarea::placeholder {
 .field textarea:-webkit-autofill:hover,
 .field textarea:-webkit-autofill:focus {
   -webkit-text-fill-color: #202a3d;
-  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
-  box-shadow: 0 0 0 1000px #ffffff inset;
   transition: background-color 5000s ease-in-out 0s;
 }
 
