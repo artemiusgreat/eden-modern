@@ -179,11 +179,19 @@
 .input.input:-webkit-autofill,
 .input.input:-webkit-autofill:hover,
 .input.input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
-  box-shadow: 0 0 0 1000px var(--bg) inset;
   -webkit-text-fill-color: var(--ink);
   caret-color: var(--ink);
   transition: background-color 5000s ease-in-out 0s;
+}
+/* The prefixed shadow gets its own rule on purpose: in a shared block
+   the CSS compiler merges -webkit-box-shadow into the unprefixed
+   box-shadow and drops the prefixed one - and Chrome only honors the
+   prefixed shadow on autofilled fields, so the merged rule left the
+   fields white. Standalone, the declaration survives the build. */
+.input.input:-webkit-autofill,
+.input.input:-webkit-autofill:hover,
+.input.input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
 }
 
 .input.input:focus {
