@@ -187,11 +187,15 @@
    the CSS compiler merges -webkit-box-shadow into the unprefixed
    box-shadow and drops the prefixed one - and Chrome only honors the
    prefixed shadow on autofilled fields, so the merged rule left the
-   fields white. Standalone, the declaration survives the build. */
+   fields white. Standalone, the declaration survives the build. The
+   !important is load-bearing too: the MDB stylesheet ships a global
+   autofill rule that paints every autofilled field with a white inset
+   shadow !important (a 20px spread that does not even cover wide
+   fields) - only an !important shadow with higher specificity wins. */
 .input.input:-webkit-autofill,
 .input.input:-webkit-autofill:hover,
 .input.input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important;
 }
 
 .input.input:focus {
