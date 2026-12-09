@@ -171,9 +171,11 @@
   font-size: 0.95rem;
 }
 
-/* Browser autofill paints its own background (dark when the browser/OS is
-   in dark mode); paint over it with an inset shadow in the theme
-   background so the theme text stays readable. */
+/* Browser autofill paints its own background (pale in a light browser
+   theme, dark in a dark one); paint over it with an inset shadow in the
+   theme background so the theme text stays readable, and hold Chrome's
+   own repaint off with the 5000s transition (same belt-and-suspenders
+   pattern as the contact and checkout forms). */
 .input.input:-webkit-autofill,
 .input.input:-webkit-autofill:hover,
 .input.input:-webkit-autofill:focus {
@@ -181,6 +183,7 @@
   box-shadow: 0 0 0 1000px var(--bg) inset;
   -webkit-text-fill-color: var(--ink);
   caret-color: var(--ink);
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 .input.input:focus {
