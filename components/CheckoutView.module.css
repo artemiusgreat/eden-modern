@@ -81,7 +81,9 @@
 /* The prefixed shadow gets its own rule on purpose (same as the account
    forms): in a shared block the CSS compiler merges -webkit-box-shadow
    into the unprefixed box-shadow and drops the prefixed one - and
-   Chrome only honors the prefixed shadow on autofilled fields. */
+   Chrome only honors the prefixed shadow on autofilled fields. The
+   !important counters the MDB stylesheet's global white autofill
+   shadow, which is itself !important. */
    .field select:-webkit-autofill,
    .field select:-webkit-autofill:hover,
    .field select:-webkit-autofill:active,
@@ -89,7 +91,7 @@
    .field input:-webkit-autofill:hover,
    .field input:-webkit-autofill:active,
    .field input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important;
 }
 .field select option {
   background: var(--surface);
