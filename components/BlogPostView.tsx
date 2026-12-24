@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { MDBContainer, MDBRow, MDBCol, MDBIcon } from 'mdb-react-ui-kit';
 import PageHero from './PageHero';
+import MagazineCard from './MagazineCard';
 import type { WpPost } from '@/lib/woo';
 import styles from './BlogPostView.module.css';
 
@@ -52,17 +53,7 @@ export default function BlogPostView({ post, related }: { post: WpPost; related:
           <MDBRow>
             {related.map((p) => (
               <MDBCol md="4" className="mb-4" key={p.id}>
-                <Link href={`/magazine/${p.slug}`} className="journal-card-dark">
-                  <div className="journal-media-dark">
-                    {p.image && <img src={p.image} alt={p.title} loading="lazy" />}
-                  </div>
-                  <div className="p-4">
-                    <h3 className={"font-serif " + styles.cardTitle}>{p.title}</h3>
-                    <span className={"text-gold mt-3 d-block " + styles.readMore}>
-                      Read story <MDBIcon fas icon="arrow-right" className="ms-1" />
-                    </span>
-                  </div>
-                </Link>
+                <MagazineCard post={p} />
               </MDBCol>
             ))}
           </MDBRow>

@@ -6,6 +6,7 @@ import { MDBContainer, MDBRow, MDBCol, MDBIcon } from 'mdb-react-ui-kit';
 import type { StoreProduct, StoreCategory, WpPost } from '@/lib/woo';
 import { emailError } from '@/lib/validation';
 import ProductCard from './ProductCard';
+import MagazineCard from './MagazineCard';
 import HeroParallax from './HeroParallax';
 import styles from './HomeView.module.css';
 
@@ -115,38 +116,6 @@ function NewsletterCta() {
         )}
       </MDBContainer>
     </section>
-  );
-}
-
-function MagazineCard({ post }: { post: WpPost }) {
-  const date = new Date(post.date).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  });
-  return (
-    <Link href={`/magazine/${post.slug}`} className="journal-card-dark">
-      <div className="journal-media-dark">
-        {post.image ? (
-          <img src={post.image} alt={post.title} loading="lazy" />
-        ) : (
-          <div className="w-100 h-100 d-flex align-items-center justify-content-center">
-            <MDBIcon fas icon="pen-nib" size="2x" className={styles.goldIcon} />
-          </div>
-        )}
-      </div>
-      <div className="p-4">
-        <p className={"kicker mb-2 " + styles.kickerSm}>{date}</p>
-        <h2 className={"mb-2 " + styles.h2Md}>{post.title}</h2>
-        <div
-          className={"prose-wp small " + styles.clamp3}
-          dangerouslySetInnerHTML={{ __html: post.excerpt }}
-        />
-        <span className={"text-gold mt-3 d-block " + styles.readMore}>
-          Read story <MDBIcon fas icon="arrow-right" className="ms-1" />
-        </span>
-      </div>
-    </Link>
   );
 }
 
